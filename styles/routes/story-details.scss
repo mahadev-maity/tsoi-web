@@ -1,0 +1,719 @@
+@reference 'tailwindcss';
+@reference '../../app/theme.css';
+
+// Figma: Thashortofit---MSS "03-Thashortofit - Story Details" (1920px frame).
+// Desktop (>= 1200px) root is 62.5% (1rem = 10px), so Figma px / 10 = rem.
+
+@mixin story-container {
+  @apply mx-auto w-full max-w-[192rem] px-4;
+
+  @media (min-width: 768px) {
+    @apply px-8;
+  }
+
+  @media (min-width: 1200px) {
+    @apply px-30;
+  }
+}
+
+@mixin brand-fade-line($direction) {
+  background: linear-gradient($direction, rgb(239 109 48 / 0), #ef6d30 50%, rgb(239 109 48 / 0));
+}
+
+html:has(.story-page) {
+  scrollbar-gutter: auto;
+
+  body {
+    scrollbar-gutter: auto;
+  }
+
+  @media (min-width: 1200px) {
+    @apply text-[62.5%];
+  }
+}
+
+.story-page {
+  // Black band that sits under the translucent sticky header (header height + Figma extra).
+  --story-strip: 9.6rem;
+
+  @apply relative isolate mt-[-9.6rem] overflow-x-clip pt-(--story-strip) pb-20 text-black;
+  background: linear-gradient(#000, #000) top / 100% var(--story-strip) no-repeat, #fff;
+
+  @media (min-width: 1200px) {
+    --story-strip: 13.2rem;
+
+    @apply -mt-30.75 pb-25;
+  }
+
+  // Soft orange glows (Figma "Ellipse 2886" / "Frame 1597881136").
+  &::before,
+  &::after {
+    content: '';
+    @apply pointer-events-none absolute -z-10 hidden bg-no-repeat;
+
+    @media (min-width: 1200px) {
+      @apply block;
+    }
+  }
+
+  &::before {
+    background-image: url('/images/story-details/glow-right.svg');
+    background-size: 100% 100%;
+    @apply top-133 left-[calc(50%+41.2rem)] size-[108.2rem];
+  }
+
+  &::after {
+    background-image: url('/images/story-details/glow-left.svg');
+    background-size: 100% 100%;
+    @apply top-346.25 left-0 h-[124.8rem] w-[86.1rem] -scale-x-100;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Breadcrumb band                                                             */
+/* -------------------------------------------------------------------------- */
+
+.story-crumbs {
+  @apply flex h-14 items-center bg-brand/10;
+
+  @media (min-width: 1200px) {
+    @apply h-18;
+  }
+
+  &__inner {
+    @include story-container;
+  }
+
+  &__list {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[1.4rem] leading-5 font-normal text-black;
+
+    @media (min-width: 1200px) {
+      @apply gap-3.25 text-[1.8rem] leading-6.25;
+    }
+  }
+
+  &__slash {
+    @apply font-light;
+  }
+
+  &__current {
+    @apply font-semibold text-brand;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Cover art                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.story-art {
+  @apply relative m-0 overflow-hidden bg-[#051023];
+
+  // Sprite sheets are laid out as absolute layers, mirroring the Figma image stack.
+  --layer-h: 32.9373rem;
+
+  &__layer {
+    @apply absolute top-0 left-0 block w-full overflow-hidden;
+    height: var(--layer-h);
+  }
+
+  &__sprite,
+  &__poster {
+    @apply pointer-events-none absolute max-w-none;
+  }
+
+  &__sprite {
+    @apply top-[-20.98%] h-[141.96%] w-[633.24%];
+  }
+
+  &--one &__layer {
+    @apply left-[-0.5%] w-[100.5%];
+  }
+
+  &--one &__sprite {
+    @apply top-[-20.78%] left-[-8.72%] w-[631.4%];
+  }
+
+  &--two &__sprite {
+    @apply left-[-112.35%];
+  }
+
+  &--three &__sprite {
+    @apply left-[-215.28%];
+  }
+
+  &--four &__sprite {
+    @apply left-[-421.28%];
+  }
+
+  &--poster &__poster {
+    @apply -top-4.5 left-0 h-92.5 w-full object-fill object-bottom;
+  }
+
+  &--hero {
+    --layer-h: 45.204rem;
+
+    @apply h-[64.5771rem] w-full max-w-110 rounded-[2.7449rem];
+
+    @media (min-width: 1200px) {
+      @apply -ml-0.5 w-110 max-w-none;
+    }
+  }
+
+  // Card art fills the card; the card itself clips and rounds it.
+  &--card {
+    @apply absolute inset-0 bg-transparent;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Summary (cover + facts + access)                                            */
+/* -------------------------------------------------------------------------- */
+
+.story-summary {
+  @include story-container;
+  @apply grid grid-cols-1 gap-y-8 pt-8;
+
+  @media (min-width: 1200px) {
+    @apply grid-cols-[44rem_minmax(0,1fr)] gap-x-32 pt-[6.3rem];
+  }
+
+  &__main {
+    @apply min-w-0;
+  }
+
+  &__header {
+    @apply flex flex-col gap-4;
+
+    @media (min-width: 1200px) {
+      @apply flex-row items-start justify-between gap-8;
+    }
+  }
+
+  &__genre {
+    @apply m-0 inline-flex h-[2.9rem] items-center rounded-[2rem] border border-transparent pb-0.5 pr-[4.6rem] pl-3.25 text-[1.4rem] leading-[1.72rem] font-medium whitespace-nowrap text-brand;
+    // Figma: 1px stroke fading from brand orange (left) to transparent (right).
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(90deg, rgb(239 109 48 / 0.6), rgb(239 109 48 / 0)) border-box;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.6rem];
+    }
+  }
+
+  &__title {
+    @apply m-0 mt-3.75 text-[3.2rem] leading-10 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[4.5rem] leading-13.5;
+    }
+  }
+
+  &__author {
+    @apply m-0 mt-2 text-[1.6rem] leading-5 font-normal text-[#404040];
+
+    @media (min-width: 1200px) {
+      @apply mt-[1.4rem] text-[2rem];
+    }
+
+    strong {
+      @apply font-bold text-brand;
+    }
+  }
+
+  &__rating {
+    @apply flex shrink-0 items-center gap-4 whitespace-pre;
+
+    @media (min-width: 1200px) {
+      @apply mt-[5.75rem] -mr-0.25;
+    }
+
+    p {
+      @apply m-0 text-[1.6rem] leading-[2.3333rem] font-semibold text-black;
+
+      @media (min-width: 1200px) {
+        @apply text-[1.8rem];
+      }
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+  }
+
+  &__pencils {
+    @apply h-[1.8983rem] w-28.5 max-w-none shrink-0;
+  }
+
+  &__rating-divider {
+    @apply mx-[0.65rem] font-semibold text-border-100;
+  }
+}
+
+/* Facts panel ---------------------------------------------------------------- */
+
+.story-info {
+  @apply mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-[#e5e5e5] py-8;
+
+  @media (min-width: 1200px) {
+    @apply relative mt-6.75 h-72.5 w-[104.5rem] max-w-full grid-cols-[284fr_391fr_370fr] gap-0 border-0 py-0;
+
+    // Top and bottom hairlines fade from grey to transparent (Figma "Line 38" / "Line 54").
+    &::before,
+    &::after {
+      content: '';
+      @apply absolute left-0 h-px w-full;
+      background: linear-gradient(90deg, #d4d4d4, rgb(212 212 212 / 0));
+    }
+
+    &::before {
+      @apply top-0;
+    }
+
+    &::after {
+      @apply top-[28.9rem];
+    }
+  }
+
+  &__col {
+    @apply m-0 contents list-none p-0;
+
+    @media (min-width: 1200px) {
+      @apply relative flex flex-col;
+
+      &:nth-child(1) {
+        @apply pt-7.5 pr-[2.4rem];
+      }
+
+      &:nth-child(2) {
+        @apply pt-7.5 pr-3.75 pl-2.5;
+      }
+
+      &:nth-child(3) {
+        @apply pt-12.5 pr-23.25 pl-6.75;
+      }
+
+      // Vertical dividers sit on the left edge of the 2nd and 3rd columns.
+      &:nth-child(n + 2)::before {
+        content: '';
+        @apply absolute left-0 h-[22.2rem] w-px;
+        @include brand-fade-line(180deg);
+      }
+
+      &:nth-child(2)::before {
+        @apply top-7.5;
+      }
+
+      &:nth-child(3)::before {
+        @apply top-8.75;
+      }
+    }
+  }
+
+  &__cell {
+    @apply m-0 flex list-none flex-col items-center text-center;
+
+    @media (min-width: 1200px) {
+      &:first-child::after {
+        content: '';
+        @apply mt-[2.15rem] block h-px w-full;
+        @include brand-fade-line(90deg);
+      }
+
+      &:last-child {
+        @apply mt-[2.3rem];
+      }
+    }
+  }
+
+  &__col:nth-child(3) &__cell {
+    @media (min-width: 1200px) {
+      &:first-child::after {
+        @apply mt-[2.25rem];
+      }
+
+      &:last-child {
+        @apply mt-5.5;
+      }
+    }
+  }
+
+  &__icon {
+    @apply block h-[2.9rem] w-auto max-w-none;
+  }
+
+  &__label {
+    @apply mt-4 text-[1.2rem] leading-4 font-medium tracking-[0.03rem] text-[#525252] uppercase;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.6rem];
+    }
+  }
+
+  &__value {
+    @apply mt-[0.85rem] text-[1.6rem] leading-5 font-semibold whitespace-nowrap text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[2rem];
+    }
+  }
+}
+
+/* About / themes ------------------------------------------------------------ */
+
+.story-about {
+  @apply mt-8;
+
+  @media (min-width: 1200px) {
+    @apply mt-[2.65rem];
+  }
+
+  &__title {
+    @apply m-0 text-[2rem] leading-7 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[2.5rem];
+    }
+  }
+
+  &__text {
+    @apply m-0 mt-2 text-[1.6rem] leading-6 font-normal text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-2 text-[2rem] leading-7.5;
+    }
+  }
+}
+
+.story-themes {
+  @apply relative mt-6 flex flex-col gap-3 border-t border-[#e5e5e5] pt-6;
+
+  @media (min-width: 1200px) {
+    @apply mt-[2.45rem] flex-row gap-0 border-0 pt-[2.85rem];
+
+    &::before {
+      content: '';
+      @apply absolute top-0 left-0 h-px w-[104.5rem] max-w-full;
+      background: linear-gradient(90deg, #d4d4d4, rgb(212 212 212 / 0));
+    }
+  }
+
+  &__title {
+    @apply m-0 shrink-0 text-[2rem] leading-7 font-semibold whitespace-nowrap text-black;
+
+    @media (min-width: 1200px) {
+      @apply w-27.5 text-[2.5rem];
+    }
+  }
+
+  &__list {
+    @apply m-0 flex list-none flex-wrap gap-2.5 p-0;
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.15rem];
+    }
+  }
+
+  &__tag {
+    @apply inline-flex h-8 items-center justify-center rounded-full border border-[#a3a3a3] bg-white px-4 text-[1.6rem] leading-5 font-normal whitespace-nowrap text-[#6f6f6f];
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem];
+    }
+  }
+}
+
+/* Free preview / full story ------------------------------------------------- */
+
+.story-access {
+  @apply mt-8 grid grid-cols-1 gap-6;
+
+  @media (min-width: 1200px) {
+    @apply mt-7.5 grid-cols-[repeat(2,minmax(0,54.4rem))] justify-start gap-x-[2.3rem];
+  }
+
+  &__card {
+    @apply flex flex-col items-center rounded-[2rem] border border-border-100 bg-white/10 px-6 pt-8 pb-8 text-center shadow-[0_0.4rem_2rem_#d4d4d4];
+
+    @media (min-width: 1200px) {
+      @apply h-71.5 px-[3.8rem] pt-11.75 pb-11.25;
+    }
+
+    &--brand {
+      @apply border-brand bg-white shadow-[0_0.4rem_2rem_#ef6d3069];
+    }
+  }
+
+  &__title {
+    @apply m-0 text-[2.4rem] leading-7 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[3.2rem];
+    }
+  }
+
+  &__text {
+    @apply m-0 mt-4 text-[1.6rem] leading-6 font-normal text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-6.75;
+
+      &--free {
+        @apply mt-8;
+      }
+
+      &--full {
+        @apply mt-6.25 max-w-106.25;
+      }
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+  }
+
+  &__cta {
+    @apply mt-6 inline-flex h-13.75 w-full cursor-pointer items-center justify-center rounded-full border-0 px-6.25 py-3.75 text-[1.8rem] leading-6.5 font-medium text-white no-underline;
+
+    @media (min-width: 1200px) {
+      @apply mt-auto text-[2rem];
+    }
+
+    &--dark {
+      @apply max-w-[45.9rem] bg-black;
+    }
+
+    &--brand {
+      @apply max-w-116.75 bg-brand;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Section titles                                                              */
+/* -------------------------------------------------------------------------- */
+
+.story-section-title {
+  @apply m-0 text-center text-[3.2rem] leading-10 font-semibold text-black;
+
+  @media (min-width: 1200px) {
+    @apply text-[4.5rem] leading-13.5;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* About the writer                                                            */
+/* -------------------------------------------------------------------------- */
+
+.story-writer {
+  @include story-container;
+  @apply mt-16;
+
+  @media (min-width: 1200px) {
+    @apply mt-22.5;
+  }
+
+  &__card {
+    @apply mt-8 flex flex-col items-center gap-6 rounded-[2rem] bg-black px-6 py-10 text-white;
+
+    @media (min-width: 1200px) {
+      @apply mt-15.5 h-115.5 flex-row items-start gap-0 px-0 pt-[8.1rem] pr-[17.7rem] pb-0 pl-40;
+    }
+  }
+
+  &__avatar {
+    @apply flex size-30 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-[#2f2e2e] text-[4rem] leading-none font-bold text-brand;
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.7rem] size-44.5 text-[6rem];
+    }
+  }
+
+  &__rule {
+    @apply hidden;
+
+    @media (min-width: 1200px) {
+      @apply mx-7.75 mt-[0.7rem] block h-43.75 w-px shrink-0;
+      background: linear-gradient(
+        180deg,
+        rgb(239 109 48 / 0),
+        rgb(239 109 48 / 0.6) 20.14%,
+        #ef6d30 50%,
+        rgb(239 109 48 / 0.6) 75.4%,
+        rgb(239 109 48 / 0)
+      );
+    }
+  }
+
+  &__info {
+    @apply flex min-w-0 flex-col items-center text-center;
+
+    @media (min-width: 1200px) {
+      @apply w-[110.2rem] items-start text-left;
+    }
+  }
+
+  &__name {
+    @apply m-0 text-[2.4rem] leading-8 font-semibold text-white;
+
+    @media (min-width: 1200px) {
+      @apply text-[3rem] leading-10;
+    }
+  }
+
+  &__country {
+    @apply m-0 mt-2 flex items-center gap-[0.56rem] text-[1.4rem] leading-7 font-normal text-[#b5b5b5];
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.89rem] text-[1.6rem];
+    }
+
+    img {
+      @apply h-[1.3989rem] w-[1.1191rem] max-w-none;
+    }
+  }
+
+  &__genres {
+    @apply m-0 mt-1 text-[1.4rem] leading-5 font-normal text-[#b5b5b5];
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.41rem] text-[1.6rem];
+    }
+
+    strong {
+      @apply font-medium text-brand;
+    }
+  }
+
+  &__line {
+    @apply m-0 mt-4 h-px w-full border-0;
+    background: linear-gradient(90deg, #ef6d30, rgb(239 109 48 / 0.88) 56.16%, rgb(239 109 48 / 0));
+
+    @media (min-width: 1200px) {
+      @apply mt-3.75;
+    }
+  }
+
+  &__bio {
+    @apply m-0 mt-4 text-[1.6rem] leading-6 font-normal text-white;
+
+    @media (min-width: 1200px) {
+      @apply mt-[1.25rem] text-[2rem] leading-7.5;
+    }
+  }
+
+  &__cta {
+    @apply mt-6 inline-flex h-13.75 w-[22.7rem] cursor-pointer items-center justify-center rounded-[2.75rem] border-0 bg-brand text-[1.8rem] leading-6.5 font-medium text-white;
+
+    @media (min-width: 1200px) {
+      @apply mt-[3.75rem] text-[2rem];
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* More stories by the writer                                                  */
+/* -------------------------------------------------------------------------- */
+
+.story-related {
+  @include story-container;
+  @apply mt-16;
+
+  @media (min-width: 1200px) {
+    @apply mt-[8.7rem];
+  }
+
+  &__list {
+    @apply mt-8 grid grid-cols-1 gap-6;
+
+    @media (min-width: 640px) {
+      @apply grid-cols-2;
+    }
+
+    @media (min-width: 900px) {
+      @apply grid-cols-3;
+    }
+
+    @media (min-width: 1200px) {
+      @apply mt-15.5 grid-cols-5 gap-x-[1.94rem];
+    }
+  }
+
+  &__cta {
+    @apply mx-auto mt-10 flex h-13.75 w-full max-w-82.75 items-center justify-center rounded-[2.75rem] bg-brand text-[1.8rem] leading-6.5 font-medium text-white no-underline;
+
+    @media (min-width: 1200px) {
+      @apply mt-[7.05rem] pl-[0.3rem] text-[2rem];
+    }
+  }
+}
+
+.related-card {
+  @apply relative h-[47.053rem] overflow-hidden rounded-[2rem] bg-[#051023] text-white;
+
+  &__genre {
+    @apply absolute top-[1.6748rem] left-[1.9rem] z-1 inline-flex h-[2.4642rem] items-center justify-center rounded-[6.8451rem] border-[0.0685rem] border-[#ffffff75] px-[1.7113rem] text-[1.1963rem] leading-[1.7797rem] font-bold whitespace-nowrap text-white;
+  }
+
+  &__body {
+    @apply absolute top-[34.24rem] left-[1.9rem] z-1 w-[28.03rem];
+  }
+
+  &__title {
+    @apply m-0 text-[2.8rem] leading-[3.7648rem] font-bold whitespace-nowrap text-white;
+  }
+
+  // Stretch the title link across the whole card.
+  &__link {
+    @apply text-white no-underline;
+
+    &::after {
+      content: '';
+      @apply absolute inset-0;
+    }
+  }
+
+  &__line {
+    @apply m-0 mt-[0.875rem] h-[0.0685rem] w-[19.6453rem] border-0;
+    background: linear-gradient(90deg, #fff, rgb(255 255 255 / 0));
+  }
+
+  &__author {
+    @apply m-0 mt-[1.02rem] text-[1.8rem] leading-[1.401rem] font-medium whitespace-nowrap text-white;
+  }
+
+  &__footer {
+    @apply relative mt-[2.14rem] flex items-start;
+  }
+
+  &__pencils {
+    @apply h-[1.2656rem] w-[7.6rem] max-w-none shrink-0;
+  }
+
+  &__rating {
+    @apply m-0 ml-[1.2rem] translate-y-[-0.25rem] text-[1.276rem] leading-[1.401rem] font-medium text-white;
+  }
+
+  &__read-time {
+    @apply absolute left-[21.228rem] m-0 translate-y-[-0.25rem] text-[1.276rem] leading-[1.401rem] font-medium whitespace-nowrap text-white;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Optical alignment                                                           */
+/* -------------------------------------------------------------------------- */
+
+// Figma positions text by its cap-height box; browsers center the full line box.
+// A 1px lift on large type matches the rendered glyph position in the design.
+.story-crumbs__list,
+.story-summary__title,
+.story-summary__rating,
+.story-info__value,
+.story-about__title,
+.story-about__text,
+.story-access__title,
+.story-section-title,
+.story-writer__name,
+.related-card__author {
+  @apply relative -top-0.25;
+}

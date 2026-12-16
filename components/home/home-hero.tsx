@@ -85,13 +85,9 @@ export function HomeHero() {
                 className="home-hero__all-genres"
               >
                 All Genres
-                <Image
-                  src="/icons/home/genre-arrow.svg"
-                  alt=""
-                  width={14}
-                  height={26}
-                  className="home-hero__genre-arrow"
-                />
+                <span aria-hidden className="home-hero__genre-arrow">
+                  <Image src="/icons/home/genre-arrow.svg" alt="" width={14} height={26} />
+                </span>
               </button>
             </div>
           </OverlayScroll>

@@ -8,13 +8,9 @@ import {
   activeFilterTags,
   filterGroups,
   stories,
-  type DiscoverStory,
   type FilterGroup,
-  type StoryCover,
 } from '@/lib/discover/stories';
-
-const SPRITE_SRC = '/images/home/story-wave.png';
-const POSTER_SRC = '/images/home/story-cover-5.png';
+import { StoryCard } from '@/components/story/story-card';
 
 function FilterCheckbox({ label, checked }: { label: string; checked: boolean }) {
   const [selected, setSelected] = useState(checked);
@@ -45,79 +41,6 @@ function FilterSection({ group }: { group: FilterGroup }) {
         ) : null}
       </div>
     </section>
-  );
-}
-
-function StoryCoverArt({ cover }: { cover: StoryCover }) {
-  return (
-    <figure className={`discover-story-card__cover discover-story-card__cover--${cover}`}>
-      {cover === 'poster' ? (
-        <Image src={POSTER_SRC} alt="" width={1024} height={342} sizes="24rem" className="discover-story-card__poster" />
-      ) : (
-        <span className="discover-story-card__layer">
-          <Image src={SPRITE_SRC} alt="" width={2172} height={724} sizes="1520px" className="discover-story-card__sprite" />
-        </span>
-      )}
-    </figure>
-  );
-}
-
-function StoryCard({ story }: { story: DiscoverStory }) {
-  const pencilsSrc = `/icons/discover/pencils-${story.rating.replace('.', '-')}.svg`;
-
-  return (
-    <article className="discover-story-card">
-      <StoryCoverArt cover={story.cover} />
-      <div className="discover-story-card__body">
-        <div className="discover-story-card__top">
-          <span className="discover-story-card__genre">{story.genre}</span>
-          <p className="discover-story-card__meta">
-            <span>{story.language}</span>
-            <span aria-hidden className="discover-story-card__dot" />
-            <span>{story.audience}</span>
-          </p>
-        </div>
-
-        <h3 className="discover-story-card__title">{story.title}</h3>
-
-        <div className="discover-story-card__byline">
-          <p className="discover-story-card__author">
-            by <strong>{story.author}</strong>
-          </p>
-          <span aria-hidden className="discover-story-card__separator" />
-          <Image
-            src={pencilsSrc}
-            alt=""
-            width={95}
-            height={16}
-            className="discover-story-card__pencils"
-          />
-          <p className="discover-story-card__rating">
-            <span className="sr-only">Rated </span>
-            {story.rating}
-          </p>
-        </div>
-
-        <hr className="discover-story-card__line" />
-
-        <p className="discover-story-card__description">
-          {story.description}{' '}
-          <button type="button" className="discover-story-card__more">
-            Read More
-          </button>
-        </p>
-
-        <div className="discover-story-card__footer">
-          <button type="button" className="discover-story-card__cta">
-            View Story
-          </button>
-          <p className="discover-story-card__read-time">
-            <Image src="/icons/discover/clock.svg" alt="" width={19} height={19} />
-            {story.readTime}
-          </p>
-        </div>
-      </div>
-    </article>
   );
 }
 

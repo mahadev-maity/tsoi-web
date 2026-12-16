@@ -10,20 +10,28 @@ export const genres = [
   'Historical',
 ] as const;
 
-export type StoryCover =
-  | { src: '/images/home/story-wave.png'; left: string; top: string; width: string }
-  | { src: '/images/home/story-cover-5.png'; cover: true };
+export type StoryWaveLayer = { left: string; top: string; width: string };
 
 export type TrendingStory = {
   genre: string;
   title: string;
   author: string;
   rating: string;
+  /** Filled pencils shown beside the rating (Figma uses 5, 3 or 4). */
+  pencils: 3 | 4 | 5;
   readTime: string;
-  cover: StoryCover;
+  /** Wave crops stacked on top of each other, bottom layer first. */
+  waves: StoryWaveLayer[];
+  /** Full-bleed artwork drawn over the waves (extends past the cover edge). */
+  overlay?: string;
 };
 
-const wave = '/images/home/story-wave.png' as const;
+const waveBase: StoryWaveLayer = { left: '-8.72%', top: '-20.78%', width: '631.4%' };
+const waveSecond: StoryWaveLayer = { left: '-112.35%', top: '-20.98%', width: '633.24%' };
+const waveThird: StoryWaveLayer = { left: '-215.28%', top: '-20.98%', width: '633.24%' };
+const waveFourth: StoryWaveLayer = { left: '-421.28%', top: '-20.98%', width: '633.24%' };
+
+export const trendingStoryWaveSrc = '/images/home/story-wave.png';
 
 export const trendingStories: TrendingStory[] = [
   {
@@ -31,42 +39,54 @@ export const trendingStories: TrendingStory[] = [
     title: 'The Last Ferry Home',
     author: 'Daniel Bennett',
     rating: '4.8',
+    pencils: 5,
     readTime: '12 min read',
-    cover: { src: wave, left: '-8.72%', top: '-20.78%', width: '631.4%' },
+    waves: [waveBase],
   },
   {
     genre: 'Animation',
     title: 'Inception',
     author: 'Christopher Nolan',
     rating: '4.7',
+    pencils: 5,
     readTime: '12 min read',
-    cover: { src: wave, left: '-112.35%', top: '-20.98%', width: '633.24%' },
+    waves: [waveBase, waveSecond],
   },
   {
     genre: 'Comedy',
     title: 'Stranger Things',
     author: 'Duffer Brothers',
     rating: '3.1',
+    pencils: 3,
     readTime: '15 min read',
-    cover: { src: wave, left: '-215.28%', top: '-20.98%', width: '633.24%' },
+    waves: [waveBase, waveSecond, waveThird],
   },
   {
     genre: 'Crime & Mystery',
     title: 'Spirited Away',
     author: 'Hayao Miyazaki',
     rating: '4.5',
+    pencils: 4,
     readTime: '18 min read',
-    cover: { src: wave, left: '-421.28%', top: '-20.98%', width: '633.24%' },
+    waves: [waveBase, waveFourth],
   },
   {
     genre: 'Drama',
     title: 'Portal 2',
     author: 'Erik Wolpaw',
     rating: '4.6',
+    pencils: 4,
     readTime: '10 min read',
-    cover: { src: '/images/home/story-cover-5.png', cover: true },
+    waves: [waveBase, waveSecond],
+    overlay: '/images/home/story-cover-5.png',
   },
 ];
+
+export type AudiencePoint = {
+  text: string;
+  /** Figma wraps this bullet inside a 649px box; every other bullet stays on one line. */
+  wraps?: boolean;
+};
 
 export const audiences = [
   {
@@ -78,11 +98,11 @@ export const audiences = [
     action: 'Share Your Stories',
     href: '/login',
     points: [
-      'Build your profile. Set up your writer page so readers can find you.',
-      'Upload your stories. Safe in our secure, view-only reader.',
-      'Grow your audience. Earn pencil ratings and get noticed by industry buyers.',
-      'Earn royalties as people read.',
-      'Flexible Plans. Start free or unlock more with simple plans.',
+      { text: 'Build your profile. Set up your writer page so readers can find you.' },
+      { text: 'Upload your stories. Safe in our secure, view-only reader.' },
+      { text: 'Grow your audience. Earn pencil ratings and get noticed by industry buyers.' },
+      { text: 'Earn royalties as people read.' },
+      { text: 'Flexible Plans. Start free or unlock more with simple plans.' },
     ],
     imageSide: 'left' as const,
   },
@@ -95,11 +115,11 @@ export const audiences = [
     action: 'Start Reading',
     href: '/discover-stories',
     points: [
-      'Set your tastes. Create a free account and pick your favorite genres.',
-      'Discover and read. Browse original short stories filtered by what you love.',
-      'Follow favorite writers. Get notified whenever they share a new stories.',
-      'Rate and discuss. Award up to five pencils and share your thoughts in the Chatter Box.',
-      'Whether you come to read, showcase, or discover, TSOI is your home for short stories.',
+      { text: 'Set your tastes. Create a free account and pick your favorite genres.' },
+      { text: 'Discover and read. Browse original short stories filtered by what you love.' },
+      { text: 'Follow favorite writers. Get notified whenever they share a new stories.' },
+      { text: 'Rate and discuss. Award up to five pencils and share your thoughts in the Chatter Box.' },
+      { text: 'Whether you come to read, showcase, or discover, TSOI is your home for short stories.', wraps: true },
     ],
     imageSide: 'right' as const,
   },
@@ -112,11 +132,11 @@ export const audiences = [
     action: 'Explore Buyer Access',
     href: '/login',
     points: [
-      'Explore standout stories. Filter short stories by genre and ratings.',
-      'Real audience proof. Spot breakout stories backed by reader ratings and buzz.',
-      'Team collaboration. Highlight passages and share private team notes.',
-      'Protected scouting. Review storys inside our secure, view-only reader.',
-      'Connect with writers directly. Reach out about stories you love.',
+      { text: 'Explore standout stories. Filter short stories by genre and ratings.' },
+      { text: 'Real audience proof. Spot breakout stories backed by reader ratings and buzz.' },
+      { text: 'Team collaboration. Highlight passages and share private team notes.' },
+      { text: 'Protected scouting. Review storys inside our secure, view-only reader.' },
+      { text: 'Connect with writers directly. Reach out about stories you love.' },
     ],
     imageSide: 'left' as const,
   },

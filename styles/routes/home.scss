@@ -33,7 +33,14 @@ html:has(.home-page) {
   }
 
   @media (min-width: 1200px) {
-    @apply text-[8.6rem] leading-22.25 tracking-[-0.172rem];
+    @apply relative top-[-1.4rem] text-[8.6rem] leading-22.25 tracking-[-0.172rem];
+  }
+}
+
+// Figma sets this heading 1px up / 1px left of the shared title position.
+.trending-stories .home-section-title {
+  @media (min-width: 1200px) {
+    @apply -top-3.75 -left-px;
   }
 }
 
@@ -41,7 +48,7 @@ html:has(.home-page) {
   @apply mt-4 text-center text-[1.8rem] leading-6.5 text-[#595959];
 
   @media (min-width: 1200px) {
-    @apply mt-[2.4rem] text-[2rem] leading-7.75;
+    @apply mt-3.75 text-[2rem] leading-7.75;
   }
 }
 
@@ -64,7 +71,7 @@ html:has(.home-page) {
     @apply relative pt-[16.9rem] pb-14.25;
 
     @media (min-width: 1200px) {
-      @apply pt-49;
+      @apply pt-44.75 pb-13.25;
     }
   }
 
@@ -87,13 +94,17 @@ html:has(.home-page) {
 
   &__title-mark {
     @apply inline-block px-2;
+
+    @media (min-width: 1200px) {
+      @apply px-[2.45rem];
+    }
   }
 
   &__story-circle {
     @apply pointer-events-none absolute top-1/2 left-1/2 h-16 w-45 max-w-none -translate-x-1/2 -translate-y-1/2;
 
     @media (min-width: 1200px) {
-      @apply h-27 w-78.25;
+      @apply top-[calc(50%+0.5rem)] left-[calc(50%+0.3rem)] h-27 w-78.25;
     }
   }
 
@@ -101,7 +112,7 @@ html:has(.home-page) {
     @apply mx-auto mt-4 max-w-[87.6rem] text-center text-[1.6rem] leading-6 text-[#999];
 
     @media (min-width: 1200px) {
-      @apply mt-2 text-[2rem] leading-7.75;
+      @apply mt-4 text-[2rem] leading-7.75;
     }
   }
 
@@ -109,7 +120,7 @@ html:has(.home-page) {
     @apply mx-auto mt-8 flex h-16 w-full max-w-[64.6rem] items-center rounded-full bg-white pr-[0.6rem] pl-[2.4rem];
 
     @media (min-width: 1200px) {
-      @apply mt-7.75 h-[7.6rem] pl-7.5;
+      @apply relative right-0.5 mt-10 h-[7.6rem] pl-7.5;
     }
   }
 
@@ -141,7 +152,7 @@ html:has(.home-page) {
     @apply mt-10 flex items-center gap-4;
 
     @media (min-width: 1200px) {
-      @apply mt-[7.6rem];
+      @apply mt-[7.6rem] gap-[1.55rem];
     }
   }
 
@@ -149,7 +160,7 @@ html:has(.home-page) {
     @apply hidden shrink-0 text-[2.2rem] leading-6.5 font-semibold text-[#a3a3a3];
 
     @media (min-width: 1200px) {
-      @apply block;
+      @apply relative top-[-0.3rem] block;
     }
   }
 
@@ -158,23 +169,27 @@ html:has(.home-page) {
   }
 
   &__genre-list {
-    @apply flex items-center gap-3;
+    @apply flex items-center gap-[1.244rem];
   }
 
   &__genre {
-    @apply inline-flex h-10.5 shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] px-5 bg-transparent text-[1.8rem] leading-6.25 font-medium text-white;
+    @apply inline-flex h-10.5 shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] bg-transparent px-[1.96rem] pb-0.5 text-[1.8rem] leading-6.25 font-medium text-white;
 
     &--active {
-      @apply border-brand bg-brand text-white;
+      @apply min-w-16.75 border-brand bg-brand text-white;
     }
   }
 
   &__all-genres {
-    @apply inline-flex h-10.5 w-45 shrink-0 items-center justify-center gap-3.25 rounded-full border-[0.1193rem] border-brand bg-black px-5 text-[2rem] leading-6.5 font-medium text-brand;
+    @apply inline-flex h-10.5 w-45 shrink-0 items-center justify-start gap-4.5 rounded-full border-[0.1193rem] border-brand bg-black pr-5 pl-[1.931rem] text-[2rem] leading-6.5 font-medium text-brand;
   }
 
   &__genre-arrow {
-    @apply h-[1.4rem] w-6.5 -rotate-90 -scale-y-100;
+    @apply flex h-[1.4rem] w-6.5 shrink-0 items-center justify-center;
+
+    img {
+      @apply h-6.5 w-[1.4rem] max-w-none flex-none -rotate-90 -scale-y-100;
+    }
   }
 }
 
@@ -182,7 +197,7 @@ html:has(.home-page) {
   @apply relative scroll-mt-35 bg-white pt-25 pb-25;
 
   @media (min-width: 1200px) {
-    @apply pb-[4.6rem];
+    @apply pb-[4.65rem];
   }
 
   &__carousel,
@@ -191,35 +206,31 @@ html:has(.home-page) {
   }
 
   &__carousel {
-    @apply mt-17.5;
+    @apply mt-[6.3rem];
   }
 
   &__track {
-    @apply flex gap-5;
+    @apply flex gap-[1.94rem];
   }
 
   &__arrow {
-    @apply absolute top-1/2 z-10 hidden size-17.5 -translate-y-1/2;
+    @apply absolute top-1/2 z-10 hidden size-17.5 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_0_2rem_rgba(0,0,0,0.15)];
 
     @media (min-width: 1200px) {
-      @apply block;
+      @apply flex;
     }
 
     &--previous {
-      @apply left-5;
+      @apply left-[8.6rem];
     }
 
     &--next {
-      @apply right-5;
+      @apply right-20.75;
     }
   }
 
   &__arrow-icon {
-    @apply size-17.5 max-w-none;
-
-    &--flipped {
-      @apply -scale-x-100;
-    }
+    @apply h-auto w-[4.2095rem] max-w-none;
   }
 
   &__view-all {
@@ -235,74 +246,61 @@ html:has(.home-page) {
   @apply relative h-[47.05rem] w-[32.06rem] shrink-0 overflow-hidden rounded-[2rem] bg-[#051023] text-white;
 
   &__cover {
-    @apply relative h-[32.94rem] overflow-hidden;
+    @apply relative h-[32.9373rem];
   }
 
-  &__cover-image {
-    @apply absolute inset-0 h-full w-full object-cover object-bottom;
+  &__wave-layer {
+    @apply absolute inset-0 overflow-hidden;
+
+    // Figma nudges the base layer 0.5% to the left.
+    &:first-of-type {
+      @apply left-[-0.5%];
+    }
   }
 
-  &__cover-wave {
+  &__wave {
     @apply absolute h-[141.96%] max-w-none;
   }
 
-  &__cover-wave--1 {
-    @apply w-[631.4%] left-[-8.72%] top-[-20.78%];
-  }
-
-  &__cover-wave--2,
-  &__cover-wave--3,
-  &__cover-wave--4 {
-    @apply w-[633.24%] top-[-20.98%];
-  }
-
-  &__cover-wave--2 {
-    @apply left-[-112.35%];
-  }
-
-  &__cover-wave--3 {
-    @apply left-[-215.28%];
-  }
-
-  &__cover-wave--4 {
-    @apply left-[-421.28%];
+  &__overlay {
+    @apply pointer-events-none absolute -top-4.5 left-0 h-92.5 w-80 max-w-none object-bottom;
   }
 
   &__genre {
-    @apply absolute top-[1.67rem] left-[1.9rem] inline-flex h-[2.46rem] items-center rounded-full border-[0.0685rem] border-white/45 px-[1.7rem] text-[1.196rem] leading-none font-bold;
+    @apply absolute top-[1.67rem] left-[1.9rem] inline-flex h-[2.46rem] items-center rounded-full border-[0.0685rem] border-white/45 px-[1.7113rem] text-[1.196rem] leading-none font-bold;
   }
 
   &__body {
-    @apply px-[1.9rem] pt-5.25;
+    @apply relative px-[1.9rem] pt-[1.4rem];
   }
 
   &__title {
-    @apply text-[2.8rem] leading-[3.76rem] font-bold;
-  }
-
-  &__author {
-    @apply mt-[2.8rem] text-[1.8rem] leading-[1.4rem] font-medium;
+    @apply relative -top-px text-[2.8rem] leading-[3.7648rem] font-bold;
   }
 
   &__divider {
-    @apply mt-[1.2rem] h-px w-49 bg-white/40;
+    @apply mt-[0.695rem] h-px w-[19.6453rem] bg-linear-to-r from-white/60 to-transparent;
+  }
+
+  &__author {
+    @apply mt-[1.005rem] text-[1.8rem] leading-[1.401rem] font-medium;
   }
 
   &__meta {
-    @apply mt-[1.4rem] flex items-center justify-between;
+    @apply mt-[1.995rem] flex items-center;
   }
 
   &__rating,
   &__read-time {
-    @apply text-[1.276rem] leading-[1.4rem] font-medium;
+    @apply text-[1.276rem] leading-[1.401rem] font-medium;
   }
 
   &__rating {
-    @apply flex items-center gap-[1.2rem];
+    @apply flex w-[21.228rem] shrink-0 items-center gap-[1.2rem];
   }
 
   &__pencils {
-    @apply h-[1.266rem] w-[7.6rem];
+    @apply relative top-px h-[1.2656rem] w-[7.6rem] max-w-none;
   }
 }
 
@@ -317,15 +315,15 @@ html:has(.home-page) {
     @apply pointer-events-none absolute rounded-full;
 
     &--one {
-      @apply -left-25 top-[14.5rem] size-[71.2rem] bg-brand/25 blur-[8rem];
+      @apply left-[-4.3rem] top-13.5 size-195.5 bg-brand/15 blur-[7.5rem];
     }
 
     &--two {
-      @apply -right-30 top-[84rem] size-200 bg-brand/20 blur-[8rem];
+      @apply left-[calc(66.67%-4.1rem)] top-[81.1rem] size-203.75 bg-brand/15 blur-[7.5rem];
     }
 
     &--three {
-      @apply -left-30 top-[140rem] size-200 bg-brand/20 blur-[8rem];
+      @apply left-[-4.3rem] top-[122.8rem] size-203.75 bg-brand/15 blur-[7.5rem];
     }
   }
 
@@ -337,23 +335,25 @@ html:has(.home-page) {
     @apply mx-auto mt-2.5 max-w-200.5 text-center text-[1.8rem] leading-7 text-[#595959];
 
     @media (min-width: 1200px) {
-      @apply text-[2rem] leading-7.75;
+      // Figma left-aligns this line at x=604 (44px right of the page centre).
+      @apply relative left-11 -mt-1 max-w-none text-[2rem] leading-7.75 whitespace-nowrap;
     }
   }
 
   &__audiences {
-    @apply mt-[6.5rem] flex flex-col gap-27.5;
+    @apply mt-16.25 flex flex-col gap-27.5;
   }
 
   &__audience {
     @apply grid scroll-mt-35 items-start gap-10;
 
     @media (min-width: 1200px) {
-      @apply grid-cols-2 gap-30;
+      @apply grid-cols-[80.2rem_minmax(0,1fr)] gap-[12.1rem];
     }
-    &:nth-child(2) {
-      .how-it-works__audience {
-        @apply mt-[3rem];
+
+    &--image-right {
+      @media (min-width: 1200px) {
+        @apply grid-cols-[minmax(0,1fr)_80.2rem] gap-30;
       }
     }
   }
@@ -377,7 +377,7 @@ html:has(.home-page) {
   }
 
   &__audience-title {
-    @apply mt-6 text-[3.2rem] leading-none font-bold;
+    @apply mt-7 text-[3.2rem] leading-none font-bold;
 
     @media (min-width: 1200px) {
       @apply text-[4.5rem];
@@ -385,31 +385,54 @@ html:has(.home-page) {
   }
 
   &__points {
-    @apply mt-[5rem] flex flex-col gap-2.75;
+    @apply mt-[5.1rem] flex flex-col gap-2.75;
   }
 
   &__point {
-    @apply flex items-start gap-5.25;
+    @apply flex items-start gap-6.25;
   }
 
   &__pencil {
-    @apply mt-2 size-5 shrink-0;
+    @apply mt-1.25 size-6.25 shrink-0;
+  }
+
+  // Figma nudges the first pencil 4px to the right of the rest.
+  &__point:first-child &__pencil {
+    @apply relative left-1;
+  }
+
+  // On the left-aligned text column Figma sits the pencils 1px further right.
+  &__audience--image-right &__pencil {
+    @media (min-width: 1200px) {
+      @apply ml-px;
+    }
   }
 
   &__point-text {
-    @apply text-[1.8rem] leading-[3.3rem] font-normal;
+    @apply relative -top-px text-[1.8rem] leading-[3.3rem] font-normal;
+
+    // Figma keeps every bullet on a single line.
+    @media (min-width: 1200px) {
+      @apply whitespace-nowrap;
+    }
+
+    &--wraps {
+      @media (min-width: 1200px) {
+        @apply mb-[-3.3rem] max-w-162.25 whitespace-normal;
+      }
+    }
   }
 
   &__action {
-    @apply mt-[6rem] inline-flex h-[4.6rem] items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
+    @apply mt-16.75 inline-flex h-[4.6rem] items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
   }
 }
 
 .tsoi-values {
-  @apply bg-[#FCF7F3] pt-[8.5rem] pb-[10rem];
+  @apply bg-[#FCF7F3] pt-[10.1rem] pb-25;
 
   &__description {
-    @apply mx-auto mt-3 max-w-[69.6rem] text-center text-[1.8rem] leading-7 text-[#595959];
+    @apply mx-auto -mt-1 max-w-[69.6rem] text-center text-[1.8rem] leading-7 text-[#595959];
 
     @media (min-width: 1200px) {
       @apply text-[2rem] leading-7.75;
@@ -417,17 +440,17 @@ html:has(.home-page) {
   }
 
   &__cards {
-    @apply mt-[6.7rem] grid gap-8;
+    @apply mt-16.25 grid gap-8;
 
     @media (min-width: 1200px) {
       @apply grid-cols-3 gap-[4.8rem];
     }
     .tsoi-values__card {
       &:first-child {
-        @apply pt-[6.2rem];
+        @apply pt-15.5;
       }
       &:last-child {
-        @apply pt-[6.2rem];
+        @apply pt-15.5;
       }
     }
   }
@@ -460,7 +483,7 @@ html:has(.home-page) {
     }
 
     &--02 {
-      @apply top-0 left-[-4rem] text-[#424242];
+      @apply -top-6.25 -left-10 text-[#424242];
     }
 
     &--03 {
@@ -472,20 +495,30 @@ html:has(.home-page) {
     @apply relative text-[3rem] leading-10 font-semibold;
 
     &--offset {
-      @apply mt-37;
+      @apply mt-42.5;
     }
   }
 
   &__items {
-    @apply relative mt-5;
+    @apply relative mt-5.5 w-full max-w-105.25;
   }
 
   &__item {
-    @apply border-t border-white/30 py-4 first:border-t-0;
+    @apply relative pt-[1.25rem] pb-[1.55rem];
+
+    // Figma draws each divider as a white-to-transparent gradient line.
+    &:not(:first-child)::before {
+      content: '';
+      @apply absolute top-0 left-0 h-px w-full bg-linear-to-r from-white to-transparent;
+    }
   }
 
   &__item-text {
     @apply flex items-start gap-5 text-[1.8rem] leading-6.25 font-medium;
+
+    > span {
+      @apply max-w-[38.3rem];
+    }
   }
 
   &__pencil {
@@ -494,34 +527,68 @@ html:has(.home-page) {
 }
 
 .chatter-box {
-  @apply relative scroll-mt-35 bg-black text-white;
+  @apply relative scroll-mt-35 overflow-hidden bg-black text-white;
 
-  &__background {
-    @apply absolute inset-0 overflow-hidden;
+  @media (min-width: 1200px) {
+    @apply h-[97.2rem];
   }
 
-  &__background-image {
+  &__background {
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  // Each layer mirrors the Figma "ChatBox BG" stack (1920 x 1058 frames inside the 972px band).
+  &__layer {
+    @apply absolute top-0 left-0 h-[105.8rem] w-full;
+
+    &--backdrop::after {
+      content: '';
+      @apply absolute inset-y-0 left-0 w-[34.95%] bg-[#0e0000];
+    }
+  }
+
+  &__layer-image {
     @apply object-cover;
   }
 
-  &__background-overlay {
+  &__shade {
     @apply absolute inset-0 bg-black/20;
   }
 
+  &__backdrop-crop {
+    @apply absolute top-1/2 right-[-0.16%] left-[-0.16%] aspect-1926/1058 -translate-y-1/2 overflow-hidden;
+  }
+
+  &__backdrop-image {
+    @apply absolute top-0 left-[-26.77%] h-[104.82%] w-[153.55%] max-w-none;
+  }
+
   &__bubbles {
-    @apply pointer-events-none absolute top-15 right-0 w-[min(85.8rem,70vw)] opacity-30;
+    @apply absolute top-[11.097rem] left-[84.3rem] hidden h-[86.5723rem] w-[85.8rem] overflow-hidden opacity-30;
+
+    @media (min-width: 1200px) {
+      @apply block;
+    }
+  }
+
+  &__bubbles-image {
+    @apply absolute top-[-0.02%] left-[-22.84%] h-[100.04%] w-[158.28%] max-w-none;
   }
 
   &__inner {
-    @apply relative grid items-center gap-12 py-30;
+    @apply relative grid items-start gap-12 py-30;
 
     @media (min-width: 1200px) {
-      @apply grid-cols-[minmax(0,1fr)_71rem] py-45;
+      @apply h-full grid-cols-[minmax(0,1fr)_71rem] gap-x-0 pt-25 pb-0;
     }
   }
 
   &__copy {
     @apply max-w-[82.8rem];
+
+    @media (min-width: 1200px) {
+      @apply pt-16;
+    }
   }
 
   &__title {
@@ -532,7 +599,7 @@ html:has(.home-page) {
     }
 
     @media (min-width: 1200px) {
-      @apply text-[8.6rem] leading-23.25;
+      @apply text-[8.6rem] leading-[10.82rem];
     }
   }
 
@@ -540,7 +607,7 @@ html:has(.home-page) {
     @apply mt-8 text-[3.6rem] leading-none font-medium text-brand;
 
     @media (min-width: 1200px) {
-      @apply mt-13.75 text-[6rem];
+      @apply mt-6.5 text-[6rem];
     }
   }
 
@@ -548,60 +615,146 @@ html:has(.home-page) {
     @apply mt-6 max-w-177.5 text-[1.8rem] leading-7.5 font-medium;
 
     @media (min-width: 1200px) {
-      @apply text-[2rem] leading-[3.3rem];
+      @apply mt-[1.7rem] text-[2rem] leading-[3.3rem];
+    }
+
+    p {
+      font: inherit;
     }
   }
 
   &__action {
-    @apply mt-10 inline-flex h-[4.6rem] items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
+    @apply mt-11.75 inline-flex h-11.25 items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
   }
 
   &__card-wrap {
     @apply relative mx-auto w-full max-w-177.5;
+
+    @media (min-width: 1200px) {
+      @apply h-[77.217rem] w-177.5;
+    }
   }
 
+  // Pencil rails (Figma image 15-22): 8 pieces around the card, desktop only.
   &__frame {
-    @apply pointer-events-none absolute z-20 h-[4.8rem] max-w-none object-fill;
+    @apply pointer-events-none absolute z-20 hidden;
 
-    &--top {
-      @apply top-0 left-0 w-full;
+    @media (min-width: 1200px) {
+      @apply block;
     }
 
-    &--bottom {
-      @apply bottom-0 left-0 w-full;
+    &--top-start,
+    &--top-end,
+    &--bottom-start,
+    &--bottom-end {
+      @apply h-[2.5062rem] w-[31.9273rem];
     }
 
-    &--left {
-      @apply top-1/2 left-0 w-170 origin-center -translate-x-79 -translate-y-1/2 -rotate-90;
+    &--top-start {
+      @apply top-[3.154rem] left-[4.235rem];
     }
 
-    &--right {
-      @apply top-1/2 right-0 w-170 origin-center translate-x-79 -translate-y-1/2 rotate-90;
+    &--top-end {
+      @apply top-[3.154rem] left-[34.96rem];
+    }
+
+    &--bottom-start {
+      @apply top-[71.54rem] left-[4.235rem];
+    }
+
+    &--bottom-end {
+      @apply top-[71.557rem] left-[34.96rem];
+    }
+
+    &--start-top,
+    &--start-bottom,
+    &--end-top,
+    &--end-bottom {
+      @apply h-[34.4266rem] w-[2.7024rem];
+    }
+
+    &--start-top {
+      @apply top-[4.325rem] left-[3.154rem];
+    }
+
+    &--start-bottom {
+      @apply top-[38.473rem] left-[3.154rem];
+    }
+
+    &--end-top {
+      @apply top-[4.415rem] left-[65.144rem];
+    }
+
+    &--end-bottom {
+      @apply top-[38.383rem] left-[65.144rem];
+    }
+  }
+
+  &__frame-image {
+    @apply absolute h-full w-full max-w-none object-fill;
+  }
+
+  &__frame--start-top,
+  &__frame--start-bottom,
+  &__frame--end-top,
+  &__frame--end-bottom {
+    .chatter-box__frame-image {
+      @apply top-1/2 left-1/2 h-[2.7024rem] w-[34.4266rem] -translate-x-1/2 -translate-y-1/2 rotate-90;
     }
   }
 
   &__card {
     @apply relative m-6.5 rounded-[1.8rem] bg-white px-10 py-11 text-black;
+
+    @media (min-width: 1200px) {
+      @apply m-0 h-full rounded-[1.802rem] p-0;
+    }
   }
 
   &__story {
     @apply flex gap-6;
+
+    @media (min-width: 1200px) {
+      @apply contents;
+    }
   }
 
   &__cover {
     @apply h-[10.7rem] w-23.75 rounded-xl object-cover;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[7.1rem] left-[7.8rem];
+    }
+  }
+
+  &__story-copy {
+    @media (min-width: 1200px) {
+      @apply contents;
+    }
   }
 
   &__genre {
-    @apply inline-flex rounded-[0.9rem] border border-[#737373] px-1.25 py-1 text-[1.08rem] leading-[1.44rem] font-semibold text-[#737373];
+    @apply inline-flex rounded-[0.901rem] border-[0.0901rem] border-[#737373] p-[0.4505rem] text-[1.0812rem] leading-[1.4416rem] font-semibold text-[#737373];
+
+    @media (min-width: 1200px) {
+      @apply absolute top-21 left-51.5;
+    }
   }
 
   &__story-title {
     @apply mt-2 text-[3.15rem] leading-none font-semibold;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[11.53rem] left-51.5 mt-0 text-[3.1536rem] leading-[2.1624rem];
+    }
   }
 
   &__author {
     @apply mt-2 text-[1.62rem] leading-4.5 font-medium;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[15.05rem] left-51.5 mt-0 text-[1.6218rem] leading-[1.802rem] whitespace-pre;
+    }
   }
 
   &__author-name {
@@ -610,33 +763,103 @@ html:has(.home-page) {
 
   &__divider {
     @apply mt-6 h-px bg-border-divider;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[19.2rem] left-13.75 mt-0 h-0.5 w-150 bg-brand;
+    }
+  }
+
+  &__rules {
+    @apply hidden max-w-none;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[22.47rem] left-11.25 block h-[47.1054rem] w-155.25;
+    }
   }
 
   &__comments {
     @apply mt-4 flex flex-col gap-6;
+
+    @media (min-width: 1200px) {
+      @apply contents;
+    }
   }
 
   &__comment {
     @apply grid grid-cols-[5.6rem_minmax(0,1fr)_auto] items-start gap-4;
+
+    @media (min-width: 1200px) {
+      @apply contents;
+    }
+
+    // Row anchors from Figma, relative to the card (cap top of name / quote, line width of the quote).
+    &:nth-child(1) {
+      --row-top: 20.8rem;
+      --quote-top: 24.2rem;
+      --quote-width: 40.4rem;
+    }
+
+    &:nth-child(2) {
+      --row-top: 33rem;
+      --quote-top: 36.2rem;
+      --quote-width: 41.9rem;
+    }
+
+    &:nth-child(3) {
+      --row-top: 44.8rem;
+      --quote-top: 47.9rem;
+      --quote-width: 40.6rem;
+    }
+
+    &:nth-child(4) {
+      --row-top: 56.7rem;
+      --quote-top: 59.8rem;
+      --quote-width: 40.6rem;
+    }
   }
 
   &__avatar {
     @apply size-[5.6rem] rounded-full object-cover;
+
+    @media (min-width: 1200px) {
+      @apply absolute left-[7.8rem];
+      top: var(--row-top);
+    }
   }
 
   &__comment-copy {
+    @media (min-width: 1200px) {
+      @apply contents;
+    }
   }
 
   &__comment-name {
     @apply text-[1.6rem] leading-7.5 font-bold text-brand capitalize;
+
+    @media (min-width: 1200px) {
+      @apply absolute left-41.5 leading-[2.9734rem];
+      top: calc(var(--row-top) - 0.95rem);
+    }
   }
 
   &__comment-quote {
     @apply max-w-105 text-[1.6rem] leading-7.5 font-medium capitalize;
+
+    @media (min-width: 1200px) {
+      @apply absolute left-41.5 leading-[2.9734rem];
+      top: calc(var(--quote-top) - 0.95rem);
+      max-width: none;
+      width: var(--quote-width);
+    }
   }
 
   &__likes {
     @apply flex items-center gap-2 text-[1.08rem] leading-[1.44rem] font-medium;
+
+    @media (min-width: 1200px) {
+      @apply absolute left-[60.4rem] gap-1 text-[1.0823rem] leading-[1.4431rem];
+      top: calc(var(--row-top) + 0.7rem - 0.72rem);
+    }
   }
 
   &__heart {
@@ -645,30 +868,49 @@ html:has(.home-page) {
 
   &__card-action {
     @apply mt-8 flex justify-center;
+
+    @media (min-width: 1200px) {
+      @apply absolute top-[66.05rem] left-43.25 mt-0 block;
+    }
   }
 
   &__card-action-button {
     @apply inline-flex h-[4.05rem] items-center justify-center rounded-full bg-black px-8 text-[1.35rem] leading-5.5 font-semibold text-[#fdfdf8];
+
+    @media (min-width: 1200px) {
+      @apply h-[4.0546rem] w-[36.3835rem] px-0 text-[1.3507rem] leading-[2.1948rem];
+    }
   }
 }
 
-.join-banner {
-  @apply relative z-10 -mb-32.5 bg-transparent mt-[10rem];
+.home-page .join-banner {
+  @apply relative z-10 -mb-32.5 bg-transparent mt-25;
 
   &__card {
     @apply mx-auto grid max-w-[135.8rem] gap-8 rounded-[4rem] bg-black px-8 py-12 text-white;
 
     @media (min-width: 1200px) {
-      @apply h-82.75 grid-cols-2 items-center px-0;
+      @apply h-82.75 grid-cols-[67.6rem_minmax(0,1fr)] items-center gap-0 px-0 py-0;
     }
   }
 
+  // Figma places the copy off-centre: left block centred on x=642.5, right block on x=1274.5.
   &__side {
     @apply text-center;
 
+    @media (min-width: 1200px) {
+      @apply flex flex-col items-center justify-center pb-[0.65rem];
+    }
+
+    &--join {
+      @media (min-width: 1200px) {
+        @apply pl-12.25;
+      }
+    }
+
     &--app {
       @media (min-width: 1200px) {
-        @apply border-l border-white;
+        @apply h-52.5 border-l border-white pr-11.75;
       }
     }
   }
@@ -677,7 +919,7 @@ html:has(.home-page) {
     @apply text-[3.2rem] leading-10 font-semibold;
 
     @media (min-width: 1200px) {
-      @apply text-[4rem] leading-11.25;
+      @apply relative -top-0.5 text-[4rem] leading-11.25;
     }
   }
 
@@ -685,16 +927,20 @@ html:has(.home-page) {
     @apply mt-4 text-[1.8rem] leading-6.5;
 
     @media (min-width: 1200px) {
-      @apply text-[2.2rem] leading-7.5;
+      @apply relative -top-0.25 mt-[1.65rem] text-[2.2rem] leading-7.5;
     }
   }
 
   &__actions {
     @apply mt-8 flex items-center justify-center gap-[1.2rem];
+
+    @media (min-width: 1200px) {
+      @apply mt-6.5;
+    }
   }
 
   &__pill {
-    @apply inline-flex h-[4.6rem] items-center justify-center rounded-full px-[2.5rem] text-[2rem] leading-[2.6rem] font-medium;
+    @apply inline-flex h-[4.6rem] items-center justify-center rounded-full px-6.25 text-[2rem] leading-6.5 font-medium;
 
     &--brand {
       @apply bg-brand text-white;
@@ -707,17 +953,21 @@ html:has(.home-page) {
 
   &__stores {
     @apply mt-8 flex flex-wrap items-center justify-center gap-4;
+
+    @media (min-width: 1200px) {
+      @apply mt-6.5 gap-[1.44rem];
+    }
   }
 
   &__store {
     @apply inline-flex h-[4.6rem] items-center justify-center gap-3 rounded-full;
 
     &--apple {
-      @apply w-[18.25rem] border border-white;
+      @apply w-[18.26rem] border border-white;
     }
 
     &--google {
-      @apply w-47 bg-white;
+      @apply w-[18.83rem] bg-white;
     }
   }
 
@@ -735,5 +985,78 @@ html:has(.home-page) {
 
   &__google-label {
     @apply h-[1.89rem] w-auto;
+  }
+}
+
+// The Figma home frame draws a taller footer (557px) than the other frames, so it is only
+// restyled while the home page is mounted; every other route keeps the shared footer.
+html:has(.home-page) .site-footer {
+  @media (min-width: 1200px) {
+    @apply h-139.25;
+
+    .site-footer__glow {
+      @apply -top-38.5 -left-20.75 h-[173.5rem] w-[208.6rem] translate-x-0;
+    }
+
+    .site-footer__main {
+      @apply pt-40.75;
+    }
+
+    .site-footer__grid {
+      @apply grid-cols-[41.3rem_0.1rem_42.6rem_0.1rem_42.3rem_0.1rem_minmax(0,1fr)];
+    }
+
+    .site-footer__tagline {
+      @apply mt-0.25;
+    }
+
+    .site-footer__email {
+      @apply mt-8;
+    }
+
+    .site-footer__divider {
+      @apply mx-0 mt-8.75 h-[23.4rem] bg-white/10;
+    }
+
+    .site-footer__column > div:last-child {
+      @apply pt-11.75;
+    }
+
+    .site-footer__column:nth-child(2) > div:last-child {
+      @apply pl-[14.2rem];
+    }
+
+    .site-footer__column:nth-child(3) > div:last-child {
+      @apply pl-26.25;
+    }
+
+    .site-footer__column:nth-child(4) > div:last-child {
+      @apply pl-34.75;
+    }
+
+    .site-footer__link-list {
+      @apply mt-1.25;
+    }
+
+    .site-footer__bottom {
+      @apply absolute inset-x-0 bottom-0 mt-0 h-23.5 border-t-0 bg-black;
+    }
+
+    .site-footer__bottom-inner {
+      @apply relative h-full items-start;
+    }
+
+    .site-footer__bottom-inner::before {
+      content: '';
+      @apply pointer-events-none absolute -top-px left-0 h-px w-full bg-white/10;
+    }
+
+    .site-footer__copyright {
+      @apply mt-8.75;
+    }
+
+    .site-footer__social {
+      @apply mt-7.5;
+    }
   }
 }

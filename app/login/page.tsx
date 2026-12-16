@@ -1,7 +1,17 @@
+import type { Metadata } from 'next';
+import { AuthPanel } from '@/components/auth/auth-panel';
+import { PromoPanel } from '@/components/auth/promo-panel';
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+  description: 'Sign in to your Tha Short of It account.',
+};
+
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <h1 className="text-3xl font-semibold">Login</h1>
+    <main className="auth-page">
+      <PromoPanel />
+      <AuthPanel />
     </main>
   );
 }

@@ -4,7 +4,7 @@ export const pageContainer =
 export const primaryNav = [
   { label: 'Home', href: '/' },
   { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Discover Stories', href: '/#stories' },
+  { label: 'Discover Stories', href: '/discover-stories' },
   { label: 'Writers', href: '/#writers' },
   { label: 'Chatter Box', href: '/#chatter' },
 ] as const;
@@ -14,7 +14,7 @@ export const footerColumns = [
     title: 'Quick Links',
     links: [
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Featured Stories', href: '/#stories' },
+      { label: 'Featured Stories', href: '/discover-stories' },
       { label: 'Chatter Box', href: '/#chatter' },
       { label: 'Join TSOI', href: '/login' },
     ],

@@ -105,7 +105,7 @@ export function TrendingStories() {
 
       <div className="trending-stories__view-all">
         <Link
-          href="/#stories"
+          href="/discover-stories"
           className="trending-stories__view-all-button"
         >
           View all stories

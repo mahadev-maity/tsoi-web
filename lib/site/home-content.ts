@@ -93,7 +93,7 @@ export const audiences = [
     image: '/images/home/readers.jpg',
     imageAlt: 'Hands turning the page of an open book',
     action: 'Start Reading',
-    href: '/#stories',
+    href: '/discover-stories',
     points: [
       'Set your tastes. Create a free account and pick your favorite genres.',
       'Discover and read. Browse original short stories filtered by what you love.',

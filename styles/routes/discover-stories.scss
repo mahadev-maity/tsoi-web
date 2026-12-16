@@ -1,6 +1,9 @@
 @reference 'tailwindcss';
 @reference '../../app/theme.css';
 
+// Figma: Thashortofit---MSS "02-Thashortofit - Discover Stories" (1920px frame).
+// Desktop (>= 1200px) root is 62.5% (1rem = 10px), so Figma px / 10 = rem.
+
 html:has(.discover-page) {
   scrollbar-gutter: auto;
 
@@ -14,300 +17,385 @@ html:has(.discover-page) {
 }
 
 .discover-page {
-  @apply min-h-full bg-white text-black;
+  @apply relative isolate flow-root min-h-full bg-white text-black;
+
+  // Soft orange glow on the right edge (Figma "Frame 1597881136").
+  &::before {
+    content: '';
+    background: url('/images/discover/results-glow.svg') no-repeat center / 100% 100%;
+    @apply pointer-events-none absolute top-146.75 right-0 -z-10 hidden h-[121rem] w-[86.1rem];
+
+    @media (min-width: 1200px) {
+      @apply block;
+    }
+  }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Hero                                                                        */
+/* -------------------------------------------------------------------------- */
+
 .discover-hero {
-  @apply bg-black text-white;
+  @apply relative mt-[-9.6rem] bg-black text-white;
+
+  @media (min-width: 1200px) {
+    @apply -mt-30.75;
+  }
+
+  &__bg {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+
+    &::before {
+      content: '';
+      background: url('/images/discover/hero-glow.svg') no-repeat center / 100% 100%;
+      @apply absolute -top-94.25 left-1/2 size-[134.5rem] max-w-none -translate-x-1/2;
+    }
+  }
 
   &__inner {
-    @apply mx-auto flex h-[14rem] max-w-[192rem] flex-col items-center px-4 pt-[3.2rem];
+    @apply relative z-1 mx-auto flex w-full max-w-[192rem] flex-col items-center px-4 pt-32;
 
     @media (min-width: 768px) {
       @apply px-8;
     }
 
-    @media (min-width: 1920px) {
-      @apply px-[12rem];
+    @media (min-width: 1200px) {
+      @apply pt-[16.7rem];
     }
   }
 
   h1 {
-    @apply m-0 text-center text-[4.2rem] leading-[4.8rem] font-semibold;
+    @apply m-0 text-center text-[3.2rem] leading-10 font-semibold tracking-[-0.02em] [word-spacing:0.5em];
+
+    @media (min-width: 1200px) {
+      @apply text-[4.5rem] leading-14;
+    }
+  }
+
+  &__subtitle {
+    @apply mt-2 max-w-full text-center text-[1.6rem] leading-6 text-[#999];
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.65rem] text-[2rem] leading-7.75;
+    }
   }
 
   &__search {
-    @apply mt-[1.2rem] flex h-16 w-full max-w-[64.6rem] items-center rounded-full bg-white px-[0.6rem] pl-[2.4rem];
+    @apply relative mt-6 -mb-8 flex h-16 w-full max-w-[125.4rem] items-center rounded-full border border-brand bg-white pr-[0.6rem] pl-6;
 
     @media (min-width: 1200px) {
-      @apply h-[7.6rem] pl-7.5;
+      @apply mt-[4.25rem] -mb-7.75 h-19 pr-2 pl-[3.3rem];
     }
 
     input {
-      @apply h-full min-w-0 flex-1 border-0 bg-transparent text-[1.8rem] text-black outline-none placeholder:text-[#777];
+      @apply h-full min-w-0 flex-1 border-0 bg-transparent text-[1.6rem] leading-6 text-black outline-none placeholder:text-black;
 
       @media (min-width: 1200px) {
-        @apply text-[2rem];
+        @apply text-[2rem] leading-7.75;
       }
     }
 
     button {
-      @apply inline-flex size-13 shrink-0 items-center justify-center rounded-full border-0 bg-brand p-0;
+      @apply inline-flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-brand p-0;
 
       @media (min-width: 1200px) {
-        @apply h-[6.035rem] w-16;
+        @apply h-[6.0353rem] w-16;
       }
     }
 
     img {
-      @apply size-[2.088rem];
+      @apply size-[2.0884rem];
     }
-  }
-
-  &__sr-only {
-    @apply sr-only;
   }
 }
 
-.discover-results {
-  @apply mx-auto grid max-w-[192rem] grid-cols-1 gap-8 bg-white px-4 py-8;
+/* -------------------------------------------------------------------------- */
+/* Breadcrumb                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.discover-crumbs {
+  @apply mx-auto w-full max-w-[192rem] px-4 pt-[5.6rem];
 
   @media (min-width: 768px) {
     @apply px-8;
   }
 
   @media (min-width: 1200px) {
-    @apply grid-cols-[30rem_minmax(0,1fr)] gap-12 px-[12rem] py-[4.8rem];
+    @apply px-30 pt-16;
+  }
+
+  &__list {
+    @apply m-0 flex list-none items-center gap-2 p-0 text-[1.4rem] leading-5 font-normal;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-6.25;
+    }
+
+    a {
+      @apply text-black;
+    }
+  }
+
+  &__slash {
+    @apply font-light;
+  }
+
+  &__current {
+    @apply font-semibold text-brand;
+  }
+
+  &__line {
+    @apply mt-6.25 mb-0 h-px border-0 bg-border-soft;
+
+    @media (min-width: 1200px) {
+      @apply -ml-3.25;
+    }
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Results layout                                                              */
+/* -------------------------------------------------------------------------- */
+
+.discover-results {
+  @apply relative mx-auto grid w-full max-w-[192rem] grid-cols-1 items-start gap-8 px-4 pt-6 pb-16;
+
+  @media (min-width: 768px) {
+    @apply px-8;
+  }
+
+  @media (min-width: 1200px) {
+    @apply grid-cols-[clamp(28rem,20.94vw,40.2rem)_minmax(0,1fr)] gap-x-[2.4rem] px-30 pt-13.75 pb-28.5;
+  }
+
+  &__load-more {
+    @apply mx-auto mt-8 flex h-13.75 w-[19.9rem] cursor-pointer items-center justify-center rounded-full border border-[#a3a3a3] bg-white text-[2rem] leading-6.5 font-medium text-[#a3a3a3] transition-colors hover:border-brand hover:text-brand;
+
+    @media (min-width: 1200px) {
+      @apply mt-13.75;
+    }
+  }
+}
+
+.discover-empty {
+  @apply m-0 py-12 text-center text-[1.8rem] leading-6.5 text-[#595959];
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sidebar filters                                                             */
+/* -------------------------------------------------------------------------- */
+
 .discover-sidebar {
-  @apply hidden;
+  @apply hidden rounded-[2rem] border border-border-100 bg-white;
 
   @media (min-width: 1200px) {
     @apply block;
   }
+
+  &__header {
+    @apply flex h-[6.6rem] items-start justify-between border-b border-border-100 pt-3.75 pr-5 pl-6.5;
+
+    h2 {
+      @apply m-0 text-[3rem] leading-10 font-semibold text-black;
+    }
+
+    button {
+      @apply mt-[0.6rem] cursor-pointer border-0 bg-transparent p-0 text-[1.4rem] leading-5 font-bold text-brand underline;
+    }
+  }
 }
 
 .discover-filter {
-  @apply border-b border-border-divider py-5 first:pt-0;
+  @apply relative pl-6.5;
+
+  --filter-pt: 2.2rem;
+  --filter-pb: 2.6rem;
+  padding-top: var(--filter-pt);
+  padding-bottom: var(--filter-pb);
+
+  // Figma uses slightly different vertical padding per group; mirror it exactly.
+  &:nth-of-type(1) {
+    --filter-pt: 2.2rem;
+    --filter-pb: 2.3rem;
+  }
+
+  &:nth-of-type(2) {
+    --filter-pt: 2.4rem;
+    --filter-pb: 2.6rem;
+  }
+
+  &:nth-of-type(3) {
+    --filter-pt: 2.1rem;
+    --filter-pb: 2.6rem;
+  }
+
+  &:nth-of-type(4) {
+    --filter-pt: 1.5rem;
+    --filter-pb: 3.1rem;
+  }
+
+  &:nth-of-type(5) {
+    --filter-pt: 1.7rem;
+    --filter-pb: 3.1rem;
+  }
+
+  // Gradient divider between groups (Figma "Line 38").
+  &:not(:last-of-type)::after {
+    content: '';
+    @apply pointer-events-none absolute right-0 bottom-0 left-0 h-px;
+    background: linear-gradient(90deg, #d4d4d4 0%, rgb(212 212 212 / 0.5) 52.4%, rgb(212 212 212 / 0) 100%);
+  }
 
   &__title {
-    @apply mb-3 text-[1.8rem] leading-6 font-bold;
+    @apply relative m-0 flex h-[6.6rem] items-center pl-5 text-[3rem] leading-6.5 font-normal text-black;
+
+    // Figma "Line 36": vertical accent that fades out at both ends.
+    &::before {
+      content: '';
+      @apply absolute top-0 left-0 h-full w-0.5 bg-linear-to-b from-transparent via-brand to-transparent;
+    }
   }
 
   &__items {
-    @apply flex flex-col gap-2;
+    @apply mt-[1.9rem] flex flex-col gap-5;
   }
 
-  &__checkbox {
-    @apply flex cursor-pointer items-center gap-2 text-[1.4rem] leading-5 text-[#454545];
+  &__option {
+    @apply flex h-5.25 cursor-pointer items-center gap-[2.538rem] text-[2rem] leading-[2.6055rem] text-[#404040];
+
+    &[data-checked='true'] {
+      @apply text-black;
+    }
 
     input {
       @apply sr-only;
     }
   }
 
-  &__box {
-    @apply flex size-4 shrink-0 items-center justify-center rounded-[0.2rem] border border-[#8a8a8a] bg-white;
+  &:nth-of-type(5) &__option {
+    @apply gap-[2.84rem];
   }
 
-  &__checkbox:has(input:checked) {
-    .discover-filter__box {
-      @apply border-brand bg-brand;
-      background-image: linear-gradient(45deg, transparent 45%, white 45%, white 55%, transparent 55%);
-    }
+  &__box {
+    @apply size-5.25 shrink-0 rounded-[0.7rem] border border-[#afaeae] bg-white;
+  }
+
+  &__option input:focus-visible + &__box {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  &__option[data-checked='true'] &__box {
+    @apply border-brand bg-brand bg-center bg-no-repeat;
+    background-image: url('/icons/discover/check.svg');
+    background-size: 2.1rem 2.1rem;
+  }
+
+  &__more {
+    @apply ml-[4.638rem] flex h-5.25 cursor-pointer items-center border-0 bg-transparent p-0 text-left text-[2rem] leading-[2.6055rem] font-bold text-brand;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Toolbar + active filters                                                    */
+/* -------------------------------------------------------------------------- */
 
 .discover-content {
   @apply min-w-0;
 }
 
 .discover-toolbar {
-  @apply flex h-[4.8rem] items-center justify-between border-b border-border-divider pb-4;
+  @apply flex flex-wrap items-center justify-between gap-4;
+
+  @media (min-width: 1200px) {
+    @apply h-14.25 items-start;
+  }
 
   h2 {
-    @apply m-0 text-[2.4rem] leading-7 font-medium;
-
-    strong {
-      @apply font-bold;
-    }
+    @apply m-0 text-[2.4rem] leading-7 font-bold text-black capitalize;
 
     @media (min-width: 1200px) {
-      @apply text-[2.2rem];
+      @apply mt-[-0.175rem] text-[4.5rem] leading-11.25;
     }
   }
 
   &__actions {
-    @apply flex items-center gap-3;
-  }
+    @apply flex items-center gap-4;
 
-  &__sort {
-    @apply inline-flex h-[3.6rem] items-center gap-2 rounded-full border border-border-divider bg-white px-4 text-[1.4rem] font-medium;
-
-    img {
-      @apply h-3 w-2 -rotate-90;
+    @media (min-width: 1200px) {
+      @apply h-14.25 gap-6.5;
     }
   }
 
-  &__layout {
-    @apply grid size-[3.6rem] grid-cols-2 gap-1 rounded-[0.6rem] border border-border-divider bg-white p-2;
+  &__label {
+    @apply text-[1.4rem] leading-5 text-[#595959];
 
-    span {
-      @apply rounded-[0.1rem] border border-[#777];
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-7.5;
+    }
+  }
+
+  &__sort {
+    @apply inline-flex h-10.5 cursor-pointer items-center justify-between gap-4 rounded-full border border-black bg-white pr-[1.2rem] pl-5 text-[1.4rem] leading-5 text-black;
+
+    @media (min-width: 1200px) {
+      @apply h-14.25 w-[16.7rem] pr-2.25 pl-[2.4rem] text-[1.8rem] leading-7.5;
+    }
+  }
+
+  &__chevron {
+    @apply flex h-3.25 w-3.75 shrink-0 rotate-180 items-center justify-center;
+
+    img {
+      @apply h-[1.2rem] w-[1.354rem];
     }
   }
 }
 
 .discover-tags {
-  @apply flex flex-wrap items-center gap-2 pt-3 pb-4;
+  @apply m-0 mt-4 flex list-none flex-wrap items-center gap-2.5 p-0;
 
-  button {
-    @apply inline-flex h-[3.2rem] items-center rounded-full border border-[#f2b59d] bg-white px-3 text-[1.2rem] leading-none text-[#6a6a6a];
+  @media (min-width: 1200px) {
+    @apply mt-[2.3rem];
   }
 
+  &__tag,
   &__clear {
-    @apply border-0 bg-transparent text-red;
+    @apply inline-flex h-10.5 cursor-pointer items-center rounded-full border-[0.1193rem] border-brand text-[1.4rem] leading-5 font-medium whitespace-nowrap;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-6.25;
+    }
   }
 
-  &__more {
-    @apply border-0 bg-transparent text-[#777];
-  }
-}
+  &__tag {
+    @apply gap-2.5 bg-white pr-4 pl-4 text-brand;
 
-.discover-story-list {
-  @apply flex flex-col gap-5;
-}
-
-.discover-story-card {
-  @apply grid h-[28.6rem] overflow-hidden rounded-[1.8rem] border border-border-divider bg-white;
-
-  @media (min-width: 768px) {
-    @apply grid-cols-[12.4rem_minmax(0,1fr)];
-  }
-
-  &__cover {
-    @apply relative h-[24rem] overflow-hidden;
-
-    @media (min-width: 768px) {
-      @apply m-4 h-[20.6rem] w-[12.4rem] rounded-[1.2rem];
+    @media (min-width: 1200px) {
+      @apply pr-[1.9rem] pl-4.5;
     }
 
     img {
-      @apply object-cover;
-    }
-
-    &--one img,
-    &--two img,
-    &--three img,
-    &--four img,
-    &--five img,
-    &--six img,
-    &--seven img,
-    &--eight img,
-    &--nine img,
-    &--ten img,
-    &--eleven img {
-      @apply h-[141.96%] w-[633.24%] max-w-none;
-    }
-
-    &--one img {
-      @apply left-[-8.72%] top-[-20.78%];
-    }
-
-    &--two img {
-      @apply left-[-112.35%] top-[-20.98%];
-    }
-
-    &--three img {
-      @apply left-[-215.28%] top-[-20.98%];
-    }
-
-    &--four img {
-      @apply left-[-421.28%] top-[-20.98%];
-    }
-
-    &--five img {
-      @apply left-[-317%] top-[-20.98%];
-    }
-
-    &--six img,
-    &--seven img,
-    &--eight img,
-    &--nine img,
-    &--ten img,
-    &--eleven img {
-      @apply left-[-421.28%] top-[-20.98%];
+      @apply size-[0.8754rem] shrink-0;
     }
   }
 
-  &__body {
-    @apply flex min-w-0 flex-col px-6 py-5;
+  &__clear {
+    @apply bg-brand px-4 text-white;
 
-    @media (min-width: 768px) {
-      @apply px-5 py-5;
-    }
-  }
-
-  &__genre {
-    @apply inline-flex h-[2.8rem] w-fit items-center rounded-full border border-[#f2b59d] px-3 text-[1.2rem] leading-none text-[#a34e32];
-  }
-
-  &__heading {
-    @apply mt-3 flex items-start justify-between gap-5;
-
-    h3 {
-      @apply m-0 text-[2.4rem] leading-[3rem] font-semibold;
-    }
-  }
-
-  &__author {
-    @apply mt-1 text-[1.6rem] leading-5;
-
-    strong {
-      @apply text-brand;
-    }
-  }
-
-  &__rating {
-    @apply flex shrink-0 items-center gap-3 pt-8 text-[1.8rem];
-  }
-
-  &__pencils {
-    @apply inline-flex items-center;
-  }
-
-  &__pencil {
-    @apply text-[1.8rem] leading-none text-[#d8d8d8];
-  }
-
-  &__pencil--filled {
-    @apply text-brand;
-  }
-
-  &__description {
-    @apply mt-5 max-w-[74rem] text-[1.6rem] leading-6 text-[#484848];
-  }
-
-  &__footer {
-    @apply mt-auto flex items-end justify-between pt-5;
-
-    button {
-      @apply inline-flex h-[4.6rem] w-[16.6rem] items-center justify-center rounded-full border-0 bg-brand text-[1.8rem] font-medium text-white;
-    }
-
-    p {
-      @apply flex items-center gap-2 text-[1.2rem] text-[#777];
-
-      img {
-        @apply h-4 w-3;
-        transform: rotate(180deg);
-      }
+    @media (min-width: 1200px) {
+      @apply ml-[0.3rem] px-[1.95rem];
     }
   }
 }
 
-.discover-results__load-more {
-  @apply mx-auto mt-12 flex h-[4.6rem] w-[16rem] items-center justify-center rounded-full border border-brand bg-white text-[1.6rem] font-medium text-brand;
+/* -------------------------------------------------------------------------- */
+/* Story list                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.discover-story-list {
+  @apply mt-6 flex flex-col gap-5;
+
+  @media (min-width: 1200px) {
+    @apply mt-13.75;
+  }
 }

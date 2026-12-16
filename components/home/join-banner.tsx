@@ -1,10 +1,11 @@
+import { pageContainer } from '@/lib/site/layout';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export function JoinBanner() {
   return (
     <section className="join-banner">
-      <div className="home-container">
+      <div className={pageContainer}>
         <div className="join-banner__card">
           <div className="join-banner__side join-banner__side--join">
             <h2 className="join-banner__title">

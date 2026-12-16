@@ -1,3 +1,4 @@
+import type { AudiencePoint } from '@/lib/site/home-content';
 import { audiences } from '@/lib/site/home-content';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,7 +23,7 @@ export function HowItWorks() {
             <article
               id={audience.id}
               key={audience.id}
-              className="how-it-works__audience"
+              className={`how-it-works__audience${audience.imageSide === 'right' ? ' how-it-works__audience--image-right' : ''}`}
             >
               <figure className={audience.imageSide === 'right' ? 'how-it-works__figure--right' : undefined}>
                 <Image
@@ -39,10 +40,12 @@ export function HowItWorks() {
                 </p>
                 <h3 className="how-it-works__audience-title">{audience.title}</h3>
                 <ul className="how-it-works__points">
-                  {audience.points.map((point) => (
-                    <li key={point} className="how-it-works__point">
+                  {audience.points.map((point: AudiencePoint) => (
+                    <li key={point.text} className="how-it-works__point">
                       <Image src="/icons/home/pencil.svg" alt="" width={25} height={25} className="how-it-works__pencil" />
-                      <p className="how-it-works__point-text">{point}</p>
+                      <p className={`how-it-works__point-text${point.wraps ? ' how-it-works__point-text--wraps' : ''}`}>
+                        {point.text}
+                      </p>
                     </li>
                   ))}
                 </ul>

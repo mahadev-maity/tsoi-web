@@ -1,169 +1,22 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import {
+  STORIES_PAGE_SIZE,
+  activeFilterTags,
+  filterGroups,
+  stories,
+  type FilterGroup,
+} from '@/lib/discover/stories';
+import { StoryCard } from '@/components/story/story-card';
 
-const genres = [
-  'Animation',
-  'Comedy',
-  'Crime & Mystery',
-  'Drama',
-  'Faith & Family',
-  'Fantasy',
-  'Historical',
-];
-
-const subgenres = [
-  'Espionage & Spy',
-  'Martial Arts',
-  'Military & War',
-  'Survival',
-  'Swashbuckler & Pirate',
-  'Treasure Hunt',
-  'Adult Animation',
-  "Children's",
-];
-
-const stories = [
-  {
-    genre: 'Action & Adventure',
-    title: 'The Last Ferry Home',
-    author: 'Daniel Bennett',
-    rating: '4.8',
-    readTime: '12 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'one',
-    description:
-      'An engineer discovers that the experimental machine she built is opening doors she never intended, and each crossing brings her something she cannot explain.',
-  },
-  {
-    genre: 'Animation',
-    title: 'Inception',
-    author: 'Christopher Nolan',
-    rating: '4.7',
-    readTime: '14 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'two',
-    description:
-      'A radio operator begins receiving messages from a future that has not happened yet, and must decide whether to trust the voice warning her about tomorrow.',
-  },
-  {
-    genre: 'Comedy',
-    title: 'Stranger Things',
-    author: 'Duffer Brothers',
-    rating: '3.1',
-    readTime: '14 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'three',
-    description:
-      'One hour disappears from every clock in the city, and a lone investigator realises it will remember it ever existed. Read More',
-  },
-  {
-    genre: 'Crime & Mystery',
-    title: 'Spirited Away',
-    author: 'Hayao Miyazaki',
-    rating: '4.5',
-    readTime: '14 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'four',
-    description:
-      'A city archive turns one of its oldest rooms into a locked room mystery, and a quiet bookbinder discovers every missing page points toward her family.',
-  },
-  {
-    genre: 'Drama',
-    title: 'Portal 2',
-    author: 'Erik Wolpaw',
-    rating: '4.6',
-    readTime: '14 min read',
-    cover: '/images/home/story-cover-5.png',
-    coverClass: 'cover',
-    description:
-      'When two estranged sisters are forced to return to their childhood home, a single forgotten room reveals the one promise neither of them broke.',
-  },
-  {
-    genre: 'Fantasy',
-    title: 'The Paper Kingdom',
-    author: 'Amelia Hart',
-    rating: '4.4',
-    readTime: '16 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'five',
-    description:
-      'The kingdom folds itself shut every winter, except for the one letter a lonely mapmaker has been waiting to receive.',
-  },
-  {
-    genre: 'Historical',
-    title: 'The Long Crossing',
-    author: 'Marcus Lee',
-    rating: '4.2',
-    readTime: '18 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'six',
-    description:
-      'Three passengers share a carriage across the border and discover that each of them is carrying the same unfinished story.',
-  },
-  {
-    genre: 'Faith & Family',
-    title: 'A Place to Begin',
-    author: 'Noah Williams',
-    rating: '4.1',
-    readTime: '11 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'seven',
-    description:
-      'A father and daughter reopen the town library and find a stack of overdue letters that may change where they belong.',
-  },
-  {
-    genre: 'Comedy',
-    title: 'Second Take',
-    author: 'Sofia Grant',
-    rating: '3.9',
-    readTime: '9 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'eight',
-    description:
-      'A local theatre actor gets one last chance to perfect the speech she has rehearsed every night of her life.',
-  },
-  {
-    genre: 'Crime & Mystery',
-    title: 'The Silent Station',
-    author: 'Harper Quinn',
-    rating: '4.3',
-    readTime: '17 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'nine',
-    description:
-      'At a station with no departures, a night clerk sees the same photograph arrive on every train.',
-  },
-  {
-    genre: 'Drama',
-    title: 'Still Waters',
-    author: 'Ethan Cole',
-    rating: '4.0',
-    readTime: '13 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'ten',
-    description:
-      'An old fisherman teaches his grandson to read the lake, unaware that the next storm will change both of their futures.',
-  },
-  {
-    genre: 'Animation',
-    title: 'Beyond the Blue',
-    author: 'Mina Park',
-    rating: '4.6',
-    readTime: '10 min read',
-    cover: '/images/home/story-wave.png',
-    coverClass: 'eleven',
-    description:
-      'A small comet decides that the stars have not seen enough of the world, so she begins a journey toward morning.',
-  },
-] as const;
-
-function FilterCheckbox({ label, checked = false }: { label: string; checked?: boolean }) {
+function FilterCheckbox({ label, checked }: { label: string; checked: boolean }) {
   const [selected, setSelected] = useState(checked);
 
   return (
-    <label className="discover-filter__checkbox">
+    <label className="discover-filter__option" data-checked={selected}>
       <input type="checkbox" checked={selected} onChange={(event) => setSelected(event.target.checked)} />
       <span className="discover-filter__box" aria-hidden />
       <span>{label}</span>
@@ -171,47 +24,30 @@ function FilterCheckbox({ label, checked = false }: { label: string; checked?: b
   );
 }
 
-function FilterSection({
-  title,
-  items,
-  initiallySelected,
-}: {
-  title: string;
-  items: readonly string[];
-  initiallySelected?: readonly string[];
-}) {
+function FilterSection({ group }: { group: FilterGroup }) {
   return (
-    <section className="discover-filter">
-      <h2 className="discover-filter__title">{title}</h2>
+    <section className="discover-filter" aria-labelledby={`discover-filter-${group.title}`}>
+      <h2 className="discover-filter__title" id={`discover-filter-${group.title}`}>
+        {group.title}
+      </h2>
       <div className="discover-filter__items">
-        {items.map((item) => (
-          <FilterCheckbox key={item} label={item} checked={initiallySelected?.includes(item)} />
+        {group.items.map((item) => (
+          <FilterCheckbox key={item} label={item} checked={group.selected.includes(item)} />
         ))}
+        {group.moreLabel ? (
+          <button type="button" className="discover-filter__more">
+            {group.moreLabel}
+          </button>
+        ) : null}
       </div>
     </section>
-  );
-}
-
-function Pencils({ rating }: { rating: string }) {
-  return (
-    <span className="discover-story-card__pencils" aria-label={`${rating} rating`}>
-      {[1, 2, 3, 4, 5].map((pencil) => (
-        <span
-          key={pencil}
-          className={`discover-story-card__pencil${
-            Number(rating) >= pencil ? ' discover-story-card__pencil--filled' : ''
-          }`}
-        >
-          /
-        </span>
-      ))}
-    </span>
   );
 }
 
 export function DiscoverStories() {
   const [query, setQuery] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(STORIES_PAGE_SIZE);
 
   const filteredStories = useMemo(() => {
     const normalized = appliedQuery.trim().toLowerCase();
@@ -222,26 +58,35 @@ export function DiscoverStories() {
     );
   }, [appliedQuery]);
 
+  const visibleStories = filteredStories.slice(0, visibleCount);
+  const canLoadMore = visibleCount < filteredStories.length;
+
   return (
     <main className="discover-page">
-      <section className="discover-hero">
+      <section className="discover-hero" aria-labelledby="discover-title">
+        <div className="discover-hero__bg" aria-hidden />
         <div className="discover-hero__inner">
-          <h1>Discover Stories</h1>
+          <h1 id="discover-title">Discover stories</h1>
+          <p className="discover-hero__subtitle">
+            Explore original short stories across genres and discover your next great read.
+          </p>
           <form
             className="discover-hero__search"
+            role="search"
             onSubmit={(event) => {
               event.preventDefault();
               setAppliedQuery(query);
+              setVisibleCount(STORIES_PAGE_SIZE);
             }}
           >
-            <label className="discover-hero__sr-only" htmlFor="discover-search">
+            <label className="sr-only" htmlFor="discover-search">
               Search stories
             </label>
             <input
               id="discover-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search"
+              placeholder="Search Stories"
             />
             <button type="submit" aria-label="Search stories">
               <Image src="/icons/home/search.svg" alt="" width={21} height={21} />
@@ -250,85 +95,83 @@ export function DiscoverStories() {
         </div>
       </section>
 
-      <section className="discover-results">
+      <nav className="discover-crumbs" aria-label="Breadcrumb">
+        <ol className="discover-crumbs__list">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden className="discover-crumbs__slash">
+            /
+          </li>
+          <li aria-current="page" className="discover-crumbs__current">
+            Discover Stories
+          </li>
+        </ol>
+        <hr className="discover-crumbs__line" />
+      </nav>
+
+      <div className="discover-results">
         <aside className="discover-sidebar" aria-label="Story filters">
-          <FilterSection title="Genre" items={genres} initiallySelected={['Animation', 'Comedy', 'Crime & Mystery', 'Drama']} />
-          <FilterSection title="Subgenre" items={subgenres} />
-          <FilterSection title="Language" items={['English', 'French', 'Spanish']} initiallySelected={['English']} />
-          <FilterSection title="Audience Rating" items={['All Ages', 'Teens 13+', 'Older Teens 16+', 'Mature 18+']} initiallySelected={['All Ages']} />
-          <FilterSection title="Minimum Rating" items={['Any Rating', '3 pencils and above', '4 pencils and above']} initiallySelected={['Any Rating']} />
+          <div className="discover-sidebar__header">
+            <h2>Filters</h2>
+            <button type="button">Clear All Filters</button>
+          </div>
+          {filterGroups.map((group) => (
+            <FilterSection key={group.title} group={group} />
+          ))}
         </aside>
 
-        <div className="discover-content">
+        <section className="discover-content" aria-label="Story results">
           <header className="discover-toolbar">
-            <h2>
-              <strong>{filteredStories.length}</strong> Stories Found
-            </h2>
+            <h2>{filteredStories.length} stories found</h2>
             <div className="discover-toolbar__actions">
+              <span className="discover-toolbar__label">Sort by:</span>
               <button type="button" className="discover-toolbar__sort">
-                Sort
-                <Image src="/icons/home/genre-arrow.svg" alt="" width={14} height={26} />
-              </button>
-              <button type="button" className="discover-toolbar__layout" aria-label="Grid layout">
-                <span />
-                <span />
-                <span />
-                <span />
+                Relevance
+                <span className="discover-toolbar__chevron" aria-hidden>
+                  <Image src="/icons/discover/sort-chevron.svg" alt="" width={14} height={12} />
+                </span>
               </button>
             </div>
           </header>
 
-          <div className="discover-tags" aria-label="Active filters">
-            <button type="button">Science Fiction ×</button>
-            <button type="button">Thriller ×</button>
-            <button type="button">English ×</button>
-            <button type="button">Teen / PG-13 Themes ×</button>
-            <button type="button" className="discover-tags__clear">Clear All</button>
-            <button type="button" className="discover-tags__more">+ 4 pencils ×</button>
-          </div>
-
-          <div className="discover-story-list">
-            {filteredStories.map((story) => (
-              <article className="discover-story-card" key={story.title}>
-                <div className={`discover-story-card__cover discover-story-card__cover--${story.coverClass}`}>
-                  {story.coverClass === 'cover' ? (
-                    <Image src={story.cover} alt="" fill sizes="32rem" />
-                  ) : (
-                    <Image src={story.cover} alt="" fill sizes="32rem" />
-                  )}
-                </div>
-                <div className="discover-story-card__body">
-                  <span className="discover-story-card__genre">{story.genre}</span>
-                  <div className="discover-story-card__heading">
-                    <div>
-                      <h3>{story.title}</h3>
-                      <p className="discover-story-card__author">
-                        by <strong>{story.author}</strong>
-                      </p>
-                    </div>
-                    <div className="discover-story-card__rating">
-                      <Pencils rating={story.rating} />
-                      <strong>{story.rating}</strong>
-                    </div>
-                  </div>
-                  <p className="discover-story-card__description">{story.description}</p>
-                  <div className="discover-story-card__footer">
-                    <button type="button">View Story</button>
-                    <p>
-                      <Image src="/icons/home/genre-arrow.svg" alt="" width={14} height={26} />
-                      {story.readTime}
-                    </p>
-                  </div>
-                </div>
-              </article>
+          <ul className="discover-tags" aria-label="Active filters">
+            {activeFilterTags.map((tag) => (
+              <li key={tag}>
+                <button type="button" className="discover-tags__tag" aria-label={`Remove ${tag} filter`}>
+                  {tag}
+                  <Image src="/icons/discover/tag-close.svg" alt="" width={9} height={9} />
+                </button>
+              </li>
             ))}
-          </div>
+            <li>
+              <button type="button" className="discover-tags__clear">
+                Clear All
+              </button>
+            </li>
+          </ul>
 
-          {filteredStories.length > 0 ? (
-            <button type="button" className="discover-results__load-more">Load More</button>
+          {visibleStories.length > 0 ? (
+            <div className="discover-story-list">
+              {visibleStories.map((story) => (
+                <StoryCard key={story.title} story={story} />
+              ))}
+            </div>
+          ) : (
+            <p className="discover-empty">No stories match your search.</p>
+          )}
+
+          {canLoadMore ? (
+            <button
+              type="button"
+              className="discover-results__load-more"
+              onClick={() => setVisibleCount((count) => count + STORIES_PAGE_SIZE)}
+            >
+              Load More
+            </button>
           ) : null}
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

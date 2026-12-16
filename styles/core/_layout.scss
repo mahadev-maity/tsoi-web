@@ -4,3 +4,16 @@
 .edit-layout {
   @apply mt-0 flex-1;
 }
+
+// Shared page gutter used by header, footer and sections (see `pageContainer` in `lib/site/layout.ts`).
+.page-container {
+  @apply mx-auto w-full max-w-[192rem] px-4;
+
+  @include up(768px) {
+    @apply px-8;
+  }
+
+  @include up(1920px) {
+    @apply px-30;
+  }
+}

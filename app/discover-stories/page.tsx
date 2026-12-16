@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DiscoverStories } from '@/components/discover/discover-stories';
+import { JoinBanner } from '@/components/home/join-banner';
 
 export const metadata: Metadata = {
   title: 'Discover Stories',
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function DiscoverStoriesPage() {
-  return <DiscoverStories />;
+  return (
+    <>
+      <DiscoverStories />
+      <JoinBanner />
+    </>
+  );
 }

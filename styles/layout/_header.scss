@@ -1,847 +1,103 @@
 @use '../partials/mixins' as *;
-@use '../variables' as v;
 
-.web-header {
-  --motion-duration: #{v.$header-motion-duration};
-  --motion-ease: #{v.$header-motion-ease};
-  --shadow-fade: #{v.$header-shadow-fade-duration};
-
-  @apply fixed inset-x-0 top-0 z-70 h-20 border-b border-transparent bg-surface;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-
-  // Above listing filter collapsed tab ($listing-filter-tab-z: 55) when mobile drawer is open
-  &--nav-open {
-    @apply z-60;
-  }
-  transition:
-    height var(--motion-duration) var(--motion-ease),
-    border-color var(--motion-duration) var(--motion-ease);
-
-  &--revealing {
-    --motion-duration: #{v.$header-motion-duration-reveal};
-    --motion-ease: #{v.$header-motion-ease-reveal};
-    --shadow-fade: #{v.$header-shadow-fade-out-duration};
-  }
-
-  &::after {
-    @apply pointer-events-none empty-content absolute inset-x-0 top-full h-0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    opacity: 0;
-    transition: opacity var(--shadow-fade) var(--motion-ease);
-  }
-
-  &--scrolled {
-    @apply h-16;
-
-    &::after {
-      opacity: 1;
-      transition-delay: 0.07s;
-    }
-    .logo-title {
-      @apply -ml-6.75;
-    }
-    .web-header__logo-figure {
-      @apply w-18;
-    }
-
-    .web-header__support--bar {
-      @apply size-9;
-    }
-
-    .web-header__cta {
-      @apply h-10;
-    }
-
-    .web-header__menu-toggle {
-      @apply size-9;
-    }
-
-    .web-header__avatar,
-    .web-header__user-row .web-header__notification,
-    .web-header__trailing .web-header__notification {
-      @apply size-11;
-    }
-
-    .web-header__user-name {
-      @apply text-base;
-    }
-  }
-
-  &__spacer {
-    @apply h-20 shrink-0;
-  }
+// Site header — Figma "Thashortofit---MSS" (1920px frame). Desktop root is 62.5% (1rem = 10px).
+.site-header {
+  @apply sticky top-0 z-50 bg-black/80 text-white;
 
   &__container {
-    @apply flex h-full items-center justify-between gap-3 px-5;
+    @apply relative flex h-[9.6rem] items-center justify-between gap-3;
+
+    @include up(1200px) {
+      @apply h-30.75;
+    }
   }
 
   &__brand {
-    @apply flex shrink-0 flex-col items-start no-underline;
-  }
+    @apply flex origin-left scale-90 flex-col items-center;
 
-  &--revealing::after {
-    opacity: 0;
-    transition-delay: 0s;
-  }
-
-  &__logo-figure {
-    @apply m-0 ml-5 block w-22 transition-all duration-200;
-  }
-
-  &__logo {
-    width: 100% !important;
-  }
-
-  &__support {
-    @apply relative mx-auto flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent-pale bg-surface-warm no-underline;
-    transition: height var(--motion-duration) var(--motion-ease);
-
-    &--drawer {
-      @apply mt-auto h-11 w-full max-w-full shrink-0 items-stretch justify-start self-stretch rounded-[3rem];
-
-      .web-header__support-left {
-        @apply justify-start gap-1.5 pr-2 pl-3;
-      }
-
-      .web-header__phone-icon {
-        @apply size-5;
-      }
-
-      .web-header__divider {
-        @apply block h-4;
-      }
-
-      .web-header__support-label {
-        @apply inline text-[1.4rem];
-      }
-
-      .web-header__support-phone {
-        @apply flex rounded-r-[3rem] px-3 text-[1.4rem] tracking-normal;
-      }
+    @include up(768px) {
+      @apply scale-100;
     }
   }
 
-  &__support-left {
-    @apply flex shrink-0 items-center justify-center gap-1 p-0;
-  }
-
-  &__phone-icon {
-    @apply size-4.5 shrink-0;
-  }
-
-  &__divider {
-    @apply hidden h-[1.2rem] w-px shrink-0 bg-border;
-  }
-
-  &__support-label {
-    @apply hidden w-auto font-sans text-[1.1rem] font-semibold uppercase leading-none text-text-primary;
-    transition:
-      font-size var(--motion-duration) var(--motion-ease),
-      opacity var(--motion-duration) var(--motion-ease);
-  }
-
-  &__support-phone {
-    @apply hidden h-full min-w-0 flex-1 items-center justify-center self-center rounded-r-[2rem] border border-surface-warm bg-accent-light px-1.5 font-sans text-[1.1rem] font-bold uppercase leading-none tracking-tight text-black whitespace-nowrap;
-    transition: font-size var(--motion-duration) var(--motion-ease);
+  &__tagline {
+    @apply text-center text-[1.5rem] leading-7.75 font-semibold whitespace-nowrap text-brand italic;
   }
 
   &__nav {
-    @apply fixed top-0 left-0 z-60 flex h-dvh w-[min(29rem,86vw)] -translate-x-full flex-col items-center gap-3 overflow-y-auto bg-surface px-6 pt-16 pb-8 shadow-[4px_0_24px_rgba(0,0,0,0.12)];
-    @include custom-scrollbar;
-    pointer-events: none;
-    visibility: hidden;
-    transition:
-      translate var(--motion-duration) var(--motion-ease),
-      visibility 0s linear var(--motion-duration);
+    @apply hidden;
 
-    &--open {
-      @apply translate-x-0;
-      pointer-events: auto;
-      visibility: visible;
-      transition:
-        translate var(--motion-duration) var(--motion-ease),
-        visibility 0s linear 0s;
+    // Figma centres the nav on the 1920px frame, independent of the brand / action widths.
+    @include up(1200px) {
+      @apply absolute top-1/2 left-1/2 block -translate-x-1/2 -translate-y-1/2;
     }
   }
 
-  &__nav-close {
-    @apply absolute top-2.5 right-2.5 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-accent-pale bg-surface-warm p-0 text-black;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease;
-
-    &:hover,
-    &:focus-visible {
-      @apply border-accent bg-accent-light outline-none;
-    }
-
-    &:focus-visible {
-      @apply ring-2 ring-accent ring-offset-2;
-    }
+  &__nav-list {
+    @apply flex items-center gap-8.75;
   }
 
-  &__nav-close-icon {
-    @apply size-3 fill-black;
-  }
+  &__nav-link {
+    @apply text-[2rem] leading-6.5 font-medium text-white;
 
-  &__overlay {
-    // Full viewport — `translateZ(0)` on `.web-header` makes `inset-0` only cover the bar
-    @apply pointer-events-none fixed top-0 left-0 z-55 h-dvh w-screen max-h-dvh bg-black/40 opacity-0;
-    transition: opacity var(--motion-duration) var(--motion-ease);
-
-    &--visible {
-      @apply pointer-events-auto opacity-100;
+    &--active {
+      @apply text-brand;
     }
   }
 
   &__actions {
-    @apply flex w-full flex-col items-center gap-3;
+    @apply flex items-center gap-[1.2rem];
   }
 
-  &__nav-link {
-    @apply inline-flex h-11 w-full items-center justify-center rounded-lg border border-accent bg-transparent px-4 text-center whitespace-nowrap font-sans text-base font-medium text-text-primary no-underline;
-    transition:
-      height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+  &__pill {
+    @apply h-[4.6rem] items-center justify-center rounded-full text-[2rem] leading-6.5 font-medium whitespace-nowrap;
+  }
 
-    &:hover,
-    &:focus-visible {
-      @apply border-accent text-accent outline-none;
+  &__sign-in {
+    @apply hidden border border-white px-6.25 text-white;
+
+    @include up(768px) {
+      @apply inline-flex;
     }
   }
 
-  &__login {
-    @apply relative w-full;
-  }
+  &__join {
+    @apply inline-flex bg-brand px-4 text-[1.6rem] text-white;
 
-  &__cta {
-    @apply inline-flex h-11 w-full items-center justify-center rounded-lg border border-transparent font-sans text-base no-underline;
-    transition:
-      height var(--motion-duration) var(--motion-ease),
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
-
-    &--fleet {
-      @apply inline-flex min-w-0 cursor-pointer bg-accent px-4 font-medium text-black;
-
-      transition:
-        height var(--motion-duration) var(--motion-ease),
-        background-color 0.2s ease,
-        color 0.2s ease;
-
-      &:hover {
-        @apply bg-accent-100;
-      }
+    @include up(768px) {
+      @apply px-6.25 text-[2rem];
     }
-
-    &--login {
-      @apply w-full min-w-0 cursor-pointer gap-1.5 rounded-lg border border-border-muted bg-surface-disabled px-4 font-semibold text-black;
-
-      &:hover,
-      &:focus-visible {
-        @apply bg-[#e2e1e1] outline-none;
-      }
-
-      &-open {
-        @apply rounded-b-none rounded-t-lg border-b-0;
-      }
-
-      &-open .web-header__login-chevron {
-        @apply rotate-180;
-      }
-    }
-  }
-
-  &__login-chevron {
-    @apply w-3.25 h-2.5 shrink-0 fill-black transition-transform duration-200;
-  }
-
-  &__login-menu {
-    @apply absolute top-full left-0 z-50 flex w-full max-w-[calc(100vw-4.8rem)] flex-col gap-3 rounded-tl-[1.1rem] rounded-br-[1.1rem] rounded-bl-[1.1rem] bg-surface px-4 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.25)];
-    animation: login-menu-enter 0.25s ease-out both;
-  }
-
-  @keyframes login-menu-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-0.8rem) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  &__login-menu-item {
-    @apply flex cursor-pointer items-center gap-2.5 no-underline transition-opacity duration-200;
-
-    &:hover,
-    &:focus-visible {
-      @apply outline-none;
-    }
-  }
-
-  &__login-menu-icon {
-    @apply flex size-9 shrink-0 items-center justify-center rounded-[0.9rem];
-
-    &--warm {
-      @apply bg-icon-warm fill-black;
-    }
-
-    &--cyan {
-      @apply bg-icon-cyan fill-black;
-    }
-  }
-
-  &__login-menu-icon-image {
-    @apply size-5.5 object-contain;
-  }
-
-  &__login-menu-text {
-    @apply flex min-w-0 flex-1 flex-col;
-  }
-
-  &__login-menu-title {
-    @apply font-sans text-base font-medium leading-5 text-black;
-    @include transition;
-  }
-
-  &__login-menu-desc {
-    @apply font-sans text-[1.1rem] font-medium leading-normal text-black;
-    @include transition;
-  }
-
-  &__login-menu-divider {
-    @apply block h-px w-full bg-border-light;
-  }
-
-  /* Generated Code Start */
-  &__user {
-    @apply relative w-full;
-  }
-
-  &__user-row {
-    @apply flex w-full items-center justify-center gap-2;
-  }
-
-  &__user-toggle {
-    @apply flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 border-0 bg-transparent p-0;
-  }
-
-  &__avatar,
-  &__user-row .web-header__notification {
-    @apply size-11;
-  }
-
-  &__avatar {
-    @apply flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-accent bg-accent-light;
-    transition:
-      width var(--motion-duration) var(--motion-ease),
-      height var(--motion-duration) var(--motion-ease);
-  }
-
-  &__avatar-photo {
-    @apply size-full max-w-none object-cover;
-  }
-
-  &__avatar-initial {
-    @apply font-sans text-lg font-semibold leading-none text-black capitalize;
-  }
-
-  &__user-name {
-    @apply max-w-40 min-w-0 text-center font-sans text-base font-semibold leading-[1.15] text-text-primary;
-    @include truncate(2);
-    transition: font-size var(--motion-duration) var(--motion-ease);
-  }
-
-  &__user-menu {
-    @apply absolute top-full left-0 z-50 flex w-full max-w-[calc(100vw-4.8rem)] flex-col gap-3 rounded-[1.1rem] bg-surface px-4 py-4 shadow-[0_4px_20px_rgba(0,0,0,0.25)];
-    animation: login-menu-enter 0.25s ease-out both;
-  }
-
-  &__user-menu-item {
-    @apply flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left no-underline transition-opacity duration-200;
-
-    &:hover,
-    &:focus-visible {
-      @apply outline-none;
-    }
-
-    &--active .web-header__user-menu-title {
-      @apply text-accent;
-    }
-  }
-
-  &__user-menu-icon {
-    @apply flex size-9 shrink-0 items-center justify-center rounded-[0.9rem];
-
-    &--warm {
-      @apply bg-icon-warm fill-black;
-    }
-
-    &--cyan {
-      @apply bg-icon-cyan fill-black;
-    }
-
-    svg {
-      @apply fill-black;
-    }
-  }
-
-  &__user-menu-text {
-    @apply flex min-w-0 flex-1 flex-col;
-  }
-
-  &__user-menu-title {
-    @apply font-sans text-base font-medium leading-5 text-black transition-colors duration-200;
-  }
-
-  &__user-menu-desc {
-    @apply font-sans text-[1.1rem] font-medium leading-normal text-black transition-colors duration-200;
-  }
-
-  &__user-menu-divider {
-    @apply block h-px w-full bg-border-light;
-  }
-
-  &__user-menu-item:hover &__user-menu-title,
-  &__user-menu-item:hover &__user-menu-desc {
-    @apply text-accent;
-  }
-  /* Generated Code End */
-
-  &__trailing {
-    @apply flex shrink-0 items-center gap-2;
-  }
-
-  &__trailing .web-header__notification {
-    @apply size-11;
   }
 
   &__menu-toggle {
-    @apply relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-accent-pale bg-surface-warm p-0 text-black;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      width var(--motion-duration) var(--motion-ease),
-      height var(--motion-duration) var(--motion-ease);
+    @apply inline-flex size-[4.6rem] items-center justify-center rounded-full border border-white;
 
-    &:hover,
-    &:focus-visible {
-      @apply border-accent bg-accent-light outline-none;
-    }
-
-    &:focus-visible {
-      @apply ring-2 ring-accent ring-offset-2;
-    }
-  }
-
-  &__menu-toggle-bars {
-    @apply relative flex h-[1.4rem] w-4.5 flex-col justify-between;
-  }
-
-  &__menu-toggle-bar {
-    @apply block h-0.5 w-full rounded-full bg-black;
-  }
-}
-
-.web-header__login-menu-text:hover {
-  .web-header__login-menu-title,
-  .web-header__login-menu-desc {
-    @apply text-accent;
-  }
-}
-
-.logo-title {
-  @apply text-text-secondary font-medium text-[0.8rem] font-sans uppercase mt-2 -ml-5.25 transition-all duration-200 whitespace-nowrap text-center;
-}
-
-@include up(768px) {
-  .logo-title {
-    @apply text-[1rem] -ml-6.5;
-  }
-  .web-header {
-    @apply h-25;
-
-    &__spacer {
-      @apply h-25;
-    }
-
-    &--scrolled {
-      @apply h-18;
-
-      .web-header__logo-figure {
-        @apply w-19;
-      }
-
-      .web-header__support {
-        @apply h-11 w-auto;
-      }
-
-      .web-header__cta {
-        @apply h-11;
-      }
-      .logo-title {
-        @apply text-[0.7rem] mt-1.5 -ml-4.5;
-      }
-    }
-
-    &__logo-figure {
-      @apply w-28 ml-0;
-    }
-
-    &__support {
-      @apply mx-auto h-12.5 w-auto max-w-[min(100%,28rem)] shrink-0 items-stretch justify-start rounded-[3rem];
-
-      &--bar {
-        @apply flex;
-      }
-
-      &--drawer {
-        @apply hidden;
-      }
-    }
-
-    &__support-left {
-      @apply gap-1.5 justify-start pl-4 pr-2;
-    }
-
-    &__phone-icon {
-      @apply size-6;
-    }
-
-    &__divider {
-      @apply block h-4.5;
-    }
-
-    &__support-label {
-      @apply inline text-base;
-    }
-
-    &__support-phone {
-      @apply flex rounded-r-[3rem] px-3 text-base tracking-normal;
-    }
-
-    &__nav {
-      @apply w-[min(36rem,80vw)] gap-8 px-8 pt-16 pb-10;
-    }
-
-    &__actions {
-      @apply gap-4;
-    }
-
-    &__nav-link {
-      @apply h-13 rounded-[1.1rem] text-lg;
-    }
-
-    &__cta {
-      @apply h-13 rounded-[1.1rem] text-lg;
-
-      &--fleet {
-        @apply min-w-0 px-4;
-      }
-
-      &--login {
-        @apply w-full gap-2 rounded-[1.1rem] px-4;
-      }
-    }
-
-    &__login-menu {
-      @apply w-[22.7rem] gap-3.5 px-[1.9rem] py-5;
-    }
-
-    &__login-menu-icon {
-      @apply size-10;
-    }
-
-    &__login-menu-icon-image {
-      @apply size-[2.4rem];
-    }
-
-    &__login-menu-title {
-      @apply text-[1.8rem] leading-6;
-    }
-
-    &__login-menu-desc {
-      @apply text-[1.2rem];
-    }
-
-    &__login-menu-item {
-      @apply gap-2.5;
-    }
-
-    &__avatar,
-    &__user-row .web-header__notification,
-    &__trailing .web-header__notification {
-      @apply size-13;
-    }
-
-    &__user-row .web-header__notification-icon,
-    &__trailing .web-header__notification-icon {
-      @apply size-6;
-    }
-
-    &__user-toggle {
-      @apply flex-none justify-start;
-    }
-
-    &__user-name {
-      @apply max-w-2xs text-left text-lg;
-    }
-
-    &__user-menu {
-      @apply w-60 gap-3.5 px-[1.9rem] py-5;
-    }
-
-    &__user-menu-icon {
-      @apply size-10;
-    }
-
-    &__user-menu-title {
-      @apply text-[1.8rem] leading-6;
-    }
-
-    &__menu-toggle {
-      @apply size-[4.8rem] rounded-[1.1rem];
-    }
-
-    &__menu-toggle-bars {
-      @apply h-4 w-5;
-    }
-
-    &__menu-toggle-bar {
-      @apply h-[0.22rem];
-    }
-
-    &__nav-close {
-      @apply size-11;
-    }
-
-    &__nav-close-icon {
-      @apply size-4.5;
-    }
-  }
-}
-
-@include up(1200px) {
-  .logo-title {
-    @apply text-md mt-2.5 -ml-7.5;
-  }
-  .web-header {
-    @apply h-37.5;
-
-    &__spacer {
-      @apply h-37.5;
-    }
-
-    &--scrolled {
-      @apply h-22.5 shadow-[0px_2px_5px_rgba(0,0,0,0.06)];
-
-      .web-header__logo-figure {
-        @apply w-25;
-      }
-      .logo-title {
-        @apply text-[0.8rem] mt-1 -ml-4;
-      }
-
-      .web-header__support {
-        @apply h-12.5;
-      }
-
-      .web-header__support-label,
-      .web-header__support-phone {
-        @apply text-xl;
-      }
-
-      .web-header__cta {
-        @apply h-[4.8rem];
-      }
-
-      .web-header__menu-toggle {
-        @apply size-10;
-      }
-
-      .web-header__avatar,
-      .web-header__user-row .web-header__notification {
-        @apply size-15;
-      }
-
-      .web-header__user-name {
-        @apply text-xl;
-      }
-    }
-
-    &__container {
-      @apply gap-0;
-    }
-
-    &__logo-figure {
-      @apply w-42.5 ml-0;
-    }
-
-    &__support--bar {
-      @apply relative mx-0 ml-24 flex h-16.25 w-87.5 max-w-full rounded-[4.4rem];
-    }
-
-    &__support--drawer {
+    @include up(1200px) {
       @apply hidden;
     }
+  }
 
-    &__support-left {
-      @apply gap-1.5 pr-2.75 pl-5.5;
-    }
+  &__menu-bars {
+    @apply flex w-4.5 flex-col gap-1;
+  }
 
-    &__phone-icon {
-      @apply size-[2.8rem];
-    }
+  &__menu-bar {
+    @apply h-0.5 bg-white;
+  }
 
-    &__divider {
-      @apply h-5.5;
-    }
+  &__mobile-nav {
+    @apply border-t border-white/15 bg-black;
 
-    &__support-label {
-      @apply w-13.5 text-xl;
-    }
-
-    &__support-phone {
-      @apply flex min-w-52 rounded-r-[4.4rem] px-0 text-xl tracking-normal;
-    }
-
-    &__nav {
-      @apply relative inset-auto z-auto h-auto w-auto translate-x-0 flex-row items-center gap-9 overflow-visible bg-transparent p-0 shadow-none;
-      pointer-events: auto;
-      visibility: visible;
-      transition: none;
-
-      &--open {
-        @apply translate-x-0;
-      }
-    }
-
-    &__nav-close {
+    @include up(1200px) {
       @apply hidden;
     }
+  }
 
-    &__overlay {
-      @apply pointer-events-none hidden opacity-0;
+  &__mobile-list {
+    @apply flex flex-col gap-4 py-6;
+  }
 
-      &--visible {
-        @apply pointer-events-none opacity-0;
-      }
-    }
-
-    &__actions {
-      @apply w-auto flex-row items-center gap-2.5;
-    }
-
-    &__nav-link {
-      @apply h-auto w-auto rounded-none border-0 bg-transparent px-0 text-left text-xl font-medium text-text-primary;
-
-      &:hover,
-      &:focus-visible {
-        @apply border-transparent text-accent;
-      }
-    }
-
-    &__cta {
-      @apply h-15 w-auto rounded-[1.3rem] text-xl;
-
-      &--fleet {
-        @apply inline-flex min-w-52.5 px-2.5;
-      }
-
-      &--login {
-        @apply w-27.5 gap-2.5 rounded-[1.3rem] px-[1.9rem];
-
-        &-open {
-          @apply rounded-t-[1.3rem] rounded-b-none;
-        }
-      }
-    }
-
-    &__login-menu {
-      @apply top-full right-0 left-auto w-[22.7rem] gap-3.5 rounded-tl-[1.3rem] rounded-br-[1.3rem] rounded-bl-[1.3rem] px-[1.9rem] py-5;
-    }
-
-    &__login-menu-item {
-      @apply gap-2.5;
-    }
-
-    &__login-menu-icon {
-      @apply size-10;
-    }
-
-    &__login-menu-icon-image {
-      @apply size-[2.4rem];
-    }
-
-    &__login-menu-title {
-      @apply text-[1.8rem] leading-6;
-    }
-
-    &__login-menu-desc {
-      @apply text-[1.2rem];
-    }
-
-    &__user {
-      @apply w-auto;
-    }
-
-    &__user-row {
-      @apply w-auto gap-2.5;
-    }
-
-    &__user-toggle {
-      @apply flex-none gap-[1.4rem];
-    }
-
-    &__avatar,
-    &__user-row .web-header__notification {
-      @apply size-15;
-    }
-
-    &__user-row .web-header__notification-icon {
-      @apply size-7;
-    }
-
-    &__avatar-initial {
-      @apply text-2xl;
-    }
-
-    &__user-name {
-      @apply max-w-38.75 text-xl;
-    }
-
-    &__user-menu {
-      @apply top-full right-0 left-auto w-60 gap-3.5 rounded-[1.3rem] px-[1.9rem] py-5;
-    }
-
-    &__user-menu-item {
-      @apply gap-2.5;
-    }
-
-    &__user-menu-icon {
-      @apply size-10;
-    }
-
-    &__user-menu-title {
-      @apply text-[1.8rem] leading-6;
-    }
-
-    &__user-menu-desc {
-      @apply text-[1.2rem];
-    }
-
-    &__trailing {
-      @apply hidden;
-    }
-
-    &__menu-toggle {
-      @apply hidden size-11 rounded-lg;
-    }
+  &__mobile-link {
+    @apply text-[2rem] leading-6.5 font-medium;
   }
 }

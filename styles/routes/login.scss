@@ -62,24 +62,24 @@ html:has(.auth-page) body {
 
 .auth-promo__scrim--base {
   @apply top-[6.818%] h-[93.182%];
-  background-image: url('/images/login/scrim-base.png');
+  background-image: url("/images/login/scrim-base.png");
 }
 
 .auth-promo__scrim--top {
   @apply top-0 h-[48.091%];
-  background-image: url('/images/login/scrim-top.png');
+  background-image: url("/images/login/scrim-top.png");
 }
 
 .auth-promo__scrim--mid {
   @apply top-[54.636%] h-[22.636%];
-  background-image: url('/images/login/scrim-mid.png');
+  background-image: url("/images/login/scrim-mid.png");
 }
 
 /* Soft black blob (Figma ellipse 417 × 417 with a 130px layer blur, so the
    export is 677 × 677 and overhangs the ellipse box by 130px on every side). */
 .auth-promo__shade {
   @apply pointer-events-none absolute left-[-0.909%] top-[38.909%] z-[3] h-[61.545%] w-[68.384%] bg-no-repeat;
-  background-image: url('/images/login/scrim-shade.png');
+  background-image: url("/images/login/scrim-shade.png");
   background-size: 100% 100%;
 }
 
@@ -364,7 +364,7 @@ a.auth-promo__dot:hover {
   @apply border-black;
 }
 
-.auth-field__input[aria-invalid='true'] {
+.auth-field__input[aria-invalid="true"] {
   @apply border-[#ff3d3d] shadow-none;
 }
 
@@ -537,15 +537,15 @@ a.auth-promo__dot:hover {
 /* Straight from Figma frame 02-Slider-Login. Every box in the reader frame
    matches the writer frame except three right-panel text colours and the
    badge label, which the designer parked 4px further left for "For Readers". */
-.auth-page[data-type='reader'] {
+.auth-page[data-type="reader"] {
   .auth-promo__badge-label {
     @apply left-[3.5113rem];
   }
 }
 
 /* Right-panel colours shared by the reader and buyer slides (frames 02/03). */
-.auth-page[data-type='reader'],
-.auth-page[data-type='buyer'] {
+.auth-page[data-type="reader"],
+.auth-page[data-type="buyer"] {
   .auth-title {
     @apply text-[#1f2937];
   }
@@ -564,19 +564,19 @@ a.auth-promo__dot:hover {
    (1211 × 1174 at 0,-34), only two scrims remain and they move, the shade
    blob rides 83px higher, the badge is wider for "For Industry Buyers", and
    the whole copy block sits 62px higher with a roomier headline gap. */
-.auth-page[data-type='buyer'] {
+.auth-page[data-type="buyer"] {
   .auth-promo__photo {
     @apply left-0 top-[-3.0909%] h-[106.7273%] w-[122.3232%];
   }
 
   .auth-promo__scrim--base {
     @apply top-[10.0909%] h-[89.9091%];
-    background-image: url('/images/login/scrim-base-buyer.png');
+    background-image: url("/images/login/scrim-base-buyer.png");
   }
 
   .auth-promo__scrim--top {
     @apply top-[-1.1818%] h-[46.7273%];
-    background-image: url('/images/login/scrim-top-buyer.png');
+    background-image: url("/images/login/scrim-top-buyer.png");
   }
 
   /* Frame 03 dropped the third scrim entirely. */

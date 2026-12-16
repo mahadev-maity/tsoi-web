@@ -1,0 +1,30 @@
+// Cropped logo sprite (`/images/home/logo.png`, 4096x4096). Crop offsets are percentages of the box.
+.brand-logo {
+  @apply relative block overflow-hidden;
+
+  &__image {
+    @apply absolute max-w-none;
+  }
+
+  &--header {
+    @apply h-[8.6rem] w-16.75;
+
+    .brand-logo__image {
+      width: 175.79%;
+      height: 137.2%;
+      top: -18.37%;
+      left: -37.75%;
+    }
+  }
+
+  &--footer {
+    @apply h-[11.676rem] w-[8.734rem];
+
+    .brand-logo__image {
+      width: 184.55%;
+      height: 136.87%;
+      top: -18.15%;
+      left: -44.05%;
+    }
+  }
+}

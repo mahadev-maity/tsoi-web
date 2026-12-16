@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
-import { AuthPanel } from '@/components/auth/auth-panel';
-import { PromoPanel, type LoginType } from '@/components/auth/promo-panel';
+import type { Metadata } from "next";
+import { AuthPanel } from "@/components/auth/auth-panel";
+import { type LoginType, PromoPanel } from "@/components/auth/promo-panel";
 
 export const metadata: Metadata = {
-  title: 'Sign In',
-  description: 'Sign in to your Tha Short of It account.',
+  title: "Sign In",
+  description: "Sign in to your Tha Short of It account.",
 };
 
 /* One route for every audience: /login (writers), /login?type=reader,
    /login?type=buyer — the slider dots switch the type by rewriting the same
    query parameter. Unknown values fall back to the writers slide. */
 function readLoginType(value: string | string[] | undefined): LoginType {
-  return value === 'reader' || value === 'buyer' ? value : 'writer';
+  return value === "reader" || value === "buyer" ? value : "writer";
 }
 
 export default async function LoginPage({

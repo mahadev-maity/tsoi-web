@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { apiData, httpService } from '@/lib/api/http';
-import { dispatchAuthChanged, saveCredentials } from '@/lib/auth/credentials';
-import type { CustomerCredentials } from '@/lib/auth/credentials';
-import type { LoginType } from '@/components/auth/promo-panel';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { apiData, httpService } from "@/lib/api/http";
+import type { LoginType } from "@/components/auth/promo-panel";
+import type { CustomerCredentials } from "@/lib/auth/credentials";
+import { saveCredentials, dispatchAuthChanged } from "@/lib/auth/credentials";
 
 type FieldErrors = {
   username?: string;
@@ -20,8 +20,17 @@ type LoginPayload = {
 };
 
 const eyeIcon = (
-  <svg viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <path d="M1 9s4-7 11-7 11 7 11 7-4 7-11 7S1 9 1 9Z" strokeLinejoin="round" />
+  <svg
+    viewBox="0 0 24 18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    aria-hidden="true"
+  >
+    <path
+      d="M1 9s4-7 11-7 11 7 11 7-4 7-11 7S1 9 1 9Z"
+      strokeLinejoin="round"
+    />
     <circle cx="12" cy="9" r="3.2" />
   </svg>
 );
@@ -43,34 +52,34 @@ const checkIcon = (
 /* Figma frame 03 greets buyers with an extra "Welcome back!" — and the longer
    line wraps to two lines, so the buyer slide tightens the gap below it. */
 const subtitles: Record<LoginType, string> = {
-  writer: 'Log in to access your account securely',
-  reader: 'Log in to access your account securely',
-  buyer: 'Welcome back! Log in to access your account securely.',
+  writer: "Log in to access your account securely",
+  reader: "Log in to access your account securely",
+  buyer: "Welcome back! Log in to access your account securely.",
 };
 
 export function AuthPanel({ type }: { type: LoginType }) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [formError, setFormError] = useState('');
+  const [formError, setFormError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    const username = String(data.get('username') ?? '').trim();
-    const password = String(data.get('password') ?? '');
-    const remember = data.get('remember_me') === 'on';
+    const username = String(data.get("username") ?? "").trim();
+    const password = String(data.get("password") ?? "");
+    const remember = data.get("remember_me") === "on";
 
     const nextErrors: FieldErrors = {};
-    if (!username) nextErrors.username = 'Please enter your user name.';
-    if (!password) nextErrors.password = 'Please enter your password.';
+    if (!username) nextErrors.username = "Please enter your user name.";
+    if (!password) nextErrors.password = "Please enter your password.";
 
     setErrors(nextErrors);
-    setFormError('');
+    setFormError("");
     if (nextErrors.username || nextErrors.password) return;
 
     const payload: LoginPayload = {
@@ -82,25 +91,27 @@ export function AuthPanel({ type }: { type: LoginType }) {
     setSubmitting(true);
     try {
       const response = await httpService.post<CustomerCredentials>(
-        'auth/generateToken',
+        "auth/generateToken",
         payload,
         { silent: true },
       );
       const credentials = apiData(response);
       if (!credentials?.access_token) {
-        throw new Error('We could not sign you in. Please check your details and try again.');
+        throw new Error(
+          "We could not sign you in. Please check your details and try again.",
+        );
       }
       saveCredentials(credentials, { login: true });
       dispatchAuthChanged();
 
-      const next = new URLSearchParams(window.location.search).get('next');
-      router.push(next && next.startsWith('/') ? next : '/');
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(next && next.startsWith("/") ? next : "/");
       router.refresh();
     } catch (error) {
       setFormError(
         error instanceof Error && error.message
           ? error.message
-          : 'We could not sign you in. Please try again.',
+          : "We could not sign you in. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -109,8 +120,14 @@ export function AuthPanel({ type }: { type: LoginType }) {
 
   return (
     <section className="auth-panel">
-      <span className="auth-panel__glow auth-panel__glow--top" aria-hidden="true" />
-      <span className="auth-panel__glow auth-panel__glow--bottom" aria-hidden="true" />
+      <span
+        className="auth-panel__glow auth-panel__glow--top"
+        aria-hidden="true"
+      />
+      <span
+        className="auth-panel__glow auth-panel__glow--bottom"
+        aria-hidden="true"
+      />
 
       <div className="auth-panel__inner">
         <nav className="auth-tabs" aria-label="Account">
@@ -139,9 +156,14 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 type="text"
                 placeholder="User ID"
                 autoComplete="username"
-                aria-invalid={errors.username ? 'true' : undefined}
-                aria-describedby={errors.username ? 'auth-username-error' : undefined}
-                onChange={() => errors.username && setErrors((prev) => ({ ...prev, username: undefined }))}
+                aria-invalid={errors.username ? "true" : undefined}
+                aria-describedby={
+                  errors.username ? "auth-username-error" : undefined
+                }
+                onChange={() =>
+                  errors.username &&
+                  setErrors((prev) => ({ ...prev, username: undefined }))
+                }
               />
             </div>
             {errors.username ? (
@@ -160,11 +182,13 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 className="auth-field__input"
                 id="auth-password"
                 name="password"
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 placeholder=""
                 autoComplete="current-password"
-                aria-invalid={errors.password ? 'true' : undefined}
-                aria-describedby={errors.password ? 'auth-password-error' : undefined}
+                aria-invalid={errors.password ? "true" : undefined}
+                aria-describedby={
+                  errors.password ? "auth-password-error" : undefined
+                }
                 onChange={(event) => {
                   setPassword(event.target.value);
                   if (errors.password) {
@@ -172,7 +196,7 @@ export function AuthPanel({ type }: { type: LoginType }) {
                   }
                 }}
               />
-              {password === '' && !showPassword ? (
+              {password === "" && !showPassword ? (
                 <span className="auth-field__dots" aria-hidden="true">
                   <i />
                   <i />
@@ -188,7 +212,7 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 type="button"
                 className="auth-field__toggle"
                 onClick={() => setShowPassword((value) => !value)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
               >
                 {eyeIcon}
@@ -203,7 +227,12 @@ export function AuthPanel({ type }: { type: LoginType }) {
 
           <div className="auth-options">
             <label className="auth-check">
-              <input className="auth-check__input" type="checkbox" name="remember_me" defaultChecked />
+              <input
+                className="auth-check__input"
+                type="checkbox"
+                name="remember_me"
+                defaultChecked
+              />
               <span className="auth-check__box" aria-hidden="true">
                 {checkIcon}
               </span>
@@ -215,11 +244,11 @@ export function AuthPanel({ type }: { type: LoginType }) {
           </div>
 
           <button className="auth-submit" type="submit" disabled={submitting}>
-            {submitting ? 'Logging in…' : 'Log In'}
+            {submitting ? "Logging in…" : "Log In"}
           </button>
 
           <p className="auth-switch">
-            New to TSOI?{' '}
+            New to TSOI?{" "}
             <Link className="auth-switch__button" href="/register">
               Create an Account
             </Link>
@@ -234,11 +263,11 @@ export function AuthPanel({ type }: { type: LoginType }) {
 
         <div className="auth-legal">
           <p className="auth-legal__terms">
-            By continuing, you agree to our{' '}
+            By continuing, you agree to our{" "}
             <Link className="auth-legal__link" href="/#policies">
               Terms of Service
-            </Link>{' '}
-            and{' '}
+            </Link>{" "}
+            and{" "}
             <Link className="auth-legal__link" href="/#policies">
               Policies
             </Link>

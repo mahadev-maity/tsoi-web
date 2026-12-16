@@ -1,0 +1,326 @@
+@reference 'tailwindcss';
+@reference '../../app/theme.css';
+
+// Figma: Thashortofit---MSS "04-Thashortofit - Writer Details" (1920px frame).
+// Desktop (>= 1200px) root is 62.5% (1rem = 10px), so Figma px / 10 = rem.
+
+@mixin writer-container {
+  @apply mx-auto w-full max-w-[192rem] px-4;
+
+  @media (min-width: 768px) {
+    @apply px-8;
+  }
+
+  @media (min-width: 1200px) {
+    @apply px-30;
+  }
+}
+
+html:has(.writer-page) {
+  scrollbar-gutter: auto;
+
+  body {
+    scrollbar-gutter: auto;
+  }
+
+  @media (min-width: 1200px) {
+    @apply text-[62.5%];
+  }
+}
+
+.writer-page {
+  // Black band that sits under the translucent sticky header (header height).
+  --writer-strip: 9.6rem;
+
+  @apply relative isolate mt-[-9.6rem] overflow-x-clip pt-(--writer-strip) pb-25 text-black;
+  background: linear-gradient(#000, #000) top / 100% var(--writer-strip) no-repeat, #fff;
+
+  @media (min-width: 1200px) {
+    --writer-strip: 12.3rem;
+
+    @apply -mt-30.75;
+  }
+
+  // Soft orange glow behind the profile (Figma "Ellipse 2886").
+  &::before {
+    content: '';
+    background: url('/images/writer-details/glow.svg') no-repeat center / 100% 100%;
+    @apply pointer-events-none absolute top-12.75 left-[calc(50%+28.6rem)] -z-10 hidden size-[101.7rem];
+
+    @media (min-width: 1200px) {
+      @apply block;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Breadcrumb band                                                             */
+/* -------------------------------------------------------------------------- */
+
+.writer-crumbs {
+  @apply flex h-14 items-center bg-brand/10;
+
+  @media (min-width: 1200px) {
+    @apply h-18;
+  }
+
+  &__inner {
+    @include writer-container;
+  }
+
+  &__list {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[1.4rem] leading-5 font-normal text-black;
+
+    @media (min-width: 1200px) {
+      @apply relative -top-0.5 gap-0 text-[1.8rem] leading-6.25;
+    }
+  }
+
+  &__slash {
+    @apply font-light;
+
+    // Figma spaces each separator individually (text frames at x181 / x355).
+    @media (min-width: 1200px) {
+      &:nth-child(2) {
+        @apply mr-[1.7rem] ml-2.25;
+      }
+
+      &:nth-child(4) {
+        @apply mr-2.5 ml-2.75;
+      }
+    }
+  }
+
+  &__current {
+    @apply font-semibold text-brand;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Writer profile                                                              */
+/* -------------------------------------------------------------------------- */
+
+.writer-profile {
+  @include writer-container;
+  @apply grid grid-cols-1 justify-items-center gap-8 pt-10;
+
+  @media (min-width: 1200px) {
+    @apply grid-cols-[45rem_minmax(0,1fr)] justify-items-stretch gap-x-29.5 gap-y-0 pt-20;
+  }
+
+  &__avatar {
+    @apply flex size-44 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-[#fffbf9] text-[6rem] leading-none font-bold text-brand;
+
+    @media (min-width: 1200px) {
+      @apply size-112.5 pb-1 text-[8rem];
+    }
+  }
+
+  &__main {
+    @apply flex min-w-0 flex-col items-center text-center;
+
+    @media (min-width: 1200px) {
+      @apply -mt-2.75 items-start text-left;
+    }
+  }
+
+  &__name {
+    @apply m-0 text-[3.2rem] leading-10 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[4.5rem] leading-14;
+    }
+  }
+
+  &__country {
+    @apply m-0 mt-2 flex items-center gap-[1.04rem] text-[1.6rem] leading-5 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-2.25 ml-0.5 text-[1.8rem];
+    }
+
+    img {
+      @apply h-[1.6545rem] w-3.25 max-w-none shrink-0;
+    }
+  }
+
+  &__genres-label {
+    @apply m-0 mt-6 text-[1.4rem] leading-7 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-[2.9rem];
+    }
+  }
+
+  &__genres {
+    @apply m-0 mt-2 flex list-none flex-wrap items-center justify-center gap-x-6 gap-y-4 p-0;
+
+    @media (min-width: 1200px) {
+      @apply mt-2.25 ml-0.5 h-11 flex-nowrap justify-start gap-x-20;
+    }
+
+    li + li {
+      @apply relative;
+
+      @media (min-width: 1200px) {
+        // Figma "Line 51": 44px divider fading out at both ends, centred in the 80px gap.
+        &::before {
+          content: '';
+          background: linear-gradient(180deg, rgb(239 109 48 / 0), #ef6d30 50%, rgb(239 109 48 / 0));
+          @apply absolute top-[-0.7rem] -left-10 h-11 w-px;
+        }
+      }
+    }
+  }
+
+  &__genre {
+    @apply flex h-7.5 items-center gap-3.75 text-[1.6rem] leading-5 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[2rem];
+    }
+
+    img {
+      @apply h-7.5 w-auto max-w-none shrink-0;
+    }
+
+    span {
+      @media (min-width: 1200px) {
+        @apply relative -top-0.25;
+      }
+    }
+  }
+
+  &__line {
+    @apply m-0 mt-6 h-px w-full border-0;
+    // Figma "Line 46": hairline fading to transparent.
+    background: linear-gradient(90deg, #d4d4d4, rgb(212 212 212 / 0));
+
+    @media (min-width: 1200px) {
+      @apply mt-6.5;
+    }
+
+    &--bottom {
+      @media (min-width: 1200px) {
+        @apply mt-[1.95rem];
+      }
+    }
+  }
+
+  &__about-title {
+    @apply m-0 mt-6 text-[2rem] leading-7 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-[2.15rem] text-[2.5rem];
+    }
+  }
+
+  &__bio {
+    @apply m-0 mt-3 text-[1.6rem] leading-6 font-normal text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-[1.4rem] max-w-[99.4rem] text-[2rem] leading-7.5;
+    }
+  }
+
+  &__count {
+    @apply mt-8 inline-flex h-20 w-fit items-center justify-center gap-6.25 rounded-[1rem] border border-brand px-6.25 py-3.75 text-[1.8rem] leading-6.5 font-medium whitespace-nowrap text-black;
+
+    @media (min-width: 1200px) {
+      @apply mt-10 w-61.5 text-[2rem];
+    }
+
+    img {
+      @apply h-[2.1507rem] w-[2.8125rem] max-w-none shrink-0;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Other stories by the writer                                                 */
+/* -------------------------------------------------------------------------- */
+
+.writer-stories {
+  @include writer-container;
+  @apply mt-16;
+
+  @media (min-width: 1200px) {
+    @apply mt-25;
+  }
+
+  &__title {
+    @apply m-0 text-center text-[2.8rem] leading-9 font-semibold text-black;
+
+    @media (min-width: 1200px) {
+      @apply text-[4.5rem] leading-7;
+    }
+  }
+
+  &__subtitle {
+    @apply m-0 mt-3 text-center text-[1.6rem] leading-6 text-[#595959];
+
+    @media (min-width: 1200px) {
+      @apply mt-6.25 text-[2rem] leading-7.75;
+    }
+  }
+
+  &__list {
+    @apply mt-8 flex flex-col gap-5;
+
+    @media (min-width: 1200px) {
+      --story-card-pr: 4.5rem;
+
+      @apply mt-[5.3rem];
+    }
+
+    // Figma "Group 1597881231" differs from the Discover card by 1-4px in a few spots.
+    @media (min-width: 1200px) {
+      .story-card__body {
+        @apply pt-2.75;
+      }
+
+      .story-card__genre {
+        @apply mt-0.25 ml-0.25 pr-11 pl-3.25;
+      }
+
+      .story-card__meta {
+        @apply relative -top-0.25;
+      }
+
+      .story-card__title {
+        @apply mt-6.25;
+      }
+
+      .story-card__byline {
+        @apply mt-3.75;
+      }
+
+      .story-card__separator {
+        @apply mr-4.5 ml-2.75;
+      }
+
+      .story-card__line {
+        @apply mt-[2.4rem];
+      }
+
+      .story-card__cta {
+        @apply ml-0.25;
+      }
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Optical alignment                                                           */
+/* -------------------------------------------------------------------------- */
+
+// Figma positions text by its cap-height box; browsers centre the full line box.
+@media (min-width: 1200px) {
+  .writer-profile__name {
+    @apply relative top-[-0.15rem];
+  }
+
+  .writer-profile__genres-label {
+    @apply relative -top-0.25;
+  }
+}

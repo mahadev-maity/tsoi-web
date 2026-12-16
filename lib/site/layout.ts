@@ -1,10 +1,14 @@
-export const pageContainer =
-  'mx-auto w-full max-w-[192rem] px-4 min-[768px]:px-8 min-[1920px]:px-[12rem]';
+/** Styled in `styles/core/_layout.scss`. */
+export const pageContainer = 'page-container';
 
 export const primaryNav = [
   { label: 'Home', href: '/' },
   { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Discover Stories', href: '/#stories' },
+  {
+    label: 'Discover Stories',
+    href: '/discover-stories',
+    activePaths: ['/discover-stories', '/story-details', '/writer-details'],
+  },
   { label: 'Writers', href: '/#writers' },
   { label: 'Chatter Box', href: '/#chatter' },
 ] as const;
@@ -14,7 +18,7 @@ export const footerColumns = [
     title: 'Quick Links',
     links: [
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Featured Stories', href: '/#stories' },
+      { label: 'Featured Stories', href: '/discover-stories' },
       { label: 'Chatter Box', href: '/#chatter' },
       { label: 'Join TSOI', href: '/login' },
     ],

@@ -1,0 +1,401 @@
+@reference 'tailwindcss';
+@reference '../../app/theme.css';
+
+// Figma: Thashortofit---MSS "02-Thashortofit - Discover Stories" (1920px frame).
+// Desktop (>= 1200px) root is 62.5% (1rem = 10px), so Figma px / 10 = rem.
+
+html:has(.discover-page) {
+  scrollbar-gutter: auto;
+
+  body {
+    scrollbar-gutter: auto;
+  }
+
+  @media (min-width: 1200px) {
+    @apply text-[62.5%];
+  }
+}
+
+.discover-page {
+  @apply relative isolate flow-root min-h-full bg-white text-black;
+
+  // Soft orange glow on the right edge (Figma "Frame 1597881136").
+  &::before {
+    content: '';
+    background: url('/images/discover/results-glow.svg') no-repeat center / 100% 100%;
+    @apply pointer-events-none absolute top-146.75 right-0 -z-10 hidden h-[121rem] w-[86.1rem];
+
+    @media (min-width: 1200px) {
+      @apply block;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero                                                                        */
+/* -------------------------------------------------------------------------- */
+
+.discover-hero {
+  @apply relative mt-[-9.6rem] bg-black text-white;
+
+  @media (min-width: 1200px) {
+    @apply -mt-30.75;
+  }
+
+  &__bg {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+
+    &::before {
+      content: '';
+      background: url('/images/discover/hero-glow.svg') no-repeat center / 100% 100%;
+      @apply absolute -top-94.25 left-1/2 size-[134.5rem] max-w-none -translate-x-1/2;
+    }
+  }
+
+  &__inner {
+    @apply relative z-1 mx-auto flex w-full max-w-[192rem] flex-col items-center px-4 pt-32;
+
+    @media (min-width: 768px) {
+      @apply px-8;
+    }
+
+    @media (min-width: 1200px) {
+      @apply pt-[16.7rem];
+    }
+  }
+
+  h1 {
+    @apply m-0 text-center text-[3.2rem] leading-10 font-semibold tracking-[-0.02em] [word-spacing:0.5em];
+
+    @media (min-width: 1200px) {
+      @apply text-[4.5rem] leading-14;
+    }
+  }
+
+  &__subtitle {
+    @apply mt-2 max-w-full text-center text-[1.6rem] leading-6 text-[#999];
+
+    @media (min-width: 1200px) {
+      @apply mt-[0.65rem] text-[2rem] leading-7.75;
+    }
+  }
+
+  &__search {
+    @apply relative mt-6 -mb-8 flex h-16 w-full max-w-[125.4rem] items-center rounded-full border border-brand bg-white pr-[0.6rem] pl-6;
+
+    @media (min-width: 1200px) {
+      @apply mt-[4.25rem] -mb-7.75 h-19 pr-2 pl-[3.3rem];
+    }
+
+    input {
+      @apply h-full min-w-0 flex-1 border-0 bg-transparent text-[1.6rem] leading-6 text-black outline-none placeholder:text-black;
+
+      @media (min-width: 1200px) {
+        @apply text-[2rem] leading-7.75;
+      }
+    }
+
+    button {
+      @apply inline-flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-brand p-0;
+
+      @media (min-width: 1200px) {
+        @apply h-[6.0353rem] w-16;
+      }
+    }
+
+    img {
+      @apply size-[2.0884rem];
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Breadcrumb                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.discover-crumbs {
+  @apply mx-auto w-full max-w-[192rem] px-4 pt-[5.6rem];
+
+  @media (min-width: 768px) {
+    @apply px-8;
+  }
+
+  @media (min-width: 1200px) {
+    @apply px-30 pt-16;
+  }
+
+  &__list {
+    @apply m-0 flex list-none items-center gap-2 p-0 text-[1.4rem] leading-5 font-normal;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-6.25;
+    }
+
+    a {
+      @apply text-black;
+    }
+  }
+
+  &__slash {
+    @apply font-light;
+  }
+
+  &__current {
+    @apply font-semibold text-brand;
+  }
+
+  &__line {
+    @apply mt-6.25 mb-0 h-px border-0 bg-border-soft;
+
+    @media (min-width: 1200px) {
+      @apply -ml-3.25;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Results layout                                                              */
+/* -------------------------------------------------------------------------- */
+
+.discover-results {
+  @apply relative mx-auto grid w-full max-w-[192rem] grid-cols-1 items-start gap-8 px-4 pt-6 pb-16;
+
+  @media (min-width: 768px) {
+    @apply px-8;
+  }
+
+  @media (min-width: 1200px) {
+    @apply grid-cols-[clamp(28rem,20.94vw,40.2rem)_minmax(0,1fr)] gap-x-[2.4rem] px-30 pt-13.75 pb-28.5;
+  }
+
+  &__load-more {
+    @apply mx-auto mt-8 flex h-13.75 w-[19.9rem] cursor-pointer items-center justify-center rounded-full border border-[#a3a3a3] bg-white text-[2rem] leading-6.5 font-medium text-[#a3a3a3] transition-colors hover:border-brand hover:text-brand;
+
+    @media (min-width: 1200px) {
+      @apply mt-13.75;
+    }
+  }
+}
+
+.discover-empty {
+  @apply m-0 py-12 text-center text-[1.8rem] leading-6.5 text-[#595959];
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sidebar filters                                                             */
+/* -------------------------------------------------------------------------- */
+
+.discover-sidebar {
+  @apply hidden rounded-[2rem] border border-border-100 bg-white;
+
+  @media (min-width: 1200px) {
+    @apply block;
+  }
+
+  &__header {
+    @apply flex h-[6.6rem] items-start justify-between border-b border-border-100 pt-3.75 pr-5 pl-6.5;
+
+    h2 {
+      @apply m-0 text-[3rem] leading-10 font-semibold text-black;
+    }
+
+    button {
+      @apply mt-[0.6rem] cursor-pointer border-0 bg-transparent p-0 text-[1.4rem] leading-5 font-bold text-brand underline;
+    }
+  }
+}
+
+.discover-filter {
+  @apply relative pl-6.5;
+
+  --filter-pt: 2.2rem;
+  --filter-pb: 2.6rem;
+  padding-top: var(--filter-pt);
+  padding-bottom: var(--filter-pb);
+
+  // Figma uses slightly different vertical padding per group; mirror it exactly.
+  &:nth-of-type(1) {
+    --filter-pt: 2.2rem;
+    --filter-pb: 2.3rem;
+  }
+
+  &:nth-of-type(2) {
+    --filter-pt: 2.4rem;
+    --filter-pb: 2.6rem;
+  }
+
+  &:nth-of-type(3) {
+    --filter-pt: 2.1rem;
+    --filter-pb: 2.6rem;
+  }
+
+  &:nth-of-type(4) {
+    --filter-pt: 1.5rem;
+    --filter-pb: 3.1rem;
+  }
+
+  &:nth-of-type(5) {
+    --filter-pt: 1.7rem;
+    --filter-pb: 3.1rem;
+  }
+
+  // Gradient divider between groups (Figma "Line 38").
+  &:not(:last-of-type)::after {
+    content: '';
+    @apply pointer-events-none absolute right-0 bottom-0 left-0 h-px;
+    background: linear-gradient(90deg, #d4d4d4 0%, rgb(212 212 212 / 0.5) 52.4%, rgb(212 212 212 / 0) 100%);
+  }
+
+  &__title {
+    @apply relative m-0 flex h-[6.6rem] items-center pl-5 text-[3rem] leading-6.5 font-normal text-black;
+
+    // Figma "Line 36": vertical accent that fades out at both ends.
+    &::before {
+      content: '';
+      @apply absolute top-0 left-0 h-full w-0.5 bg-linear-to-b from-transparent via-brand to-transparent;
+    }
+  }
+
+  &__items {
+    @apply mt-[1.9rem] flex flex-col gap-5;
+  }
+
+  &__option {
+    @apply flex h-5.25 cursor-pointer items-center gap-[2.538rem] text-[2rem] leading-[2.6055rem] text-[#404040];
+
+    &[data-checked='true'] {
+      @apply text-black;
+    }
+
+    input {
+      @apply sr-only;
+    }
+  }
+
+  &:nth-of-type(5) &__option {
+    @apply gap-[2.84rem];
+  }
+
+  &__box {
+    @apply size-5.25 shrink-0 rounded-[0.7rem] border border-[#afaeae] bg-white;
+  }
+
+  &__option input:focus-visible + &__box {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  &__option[data-checked='true'] &__box {
+    @apply border-brand bg-brand bg-center bg-no-repeat;
+    background-image: url('/icons/discover/check.svg');
+    background-size: 2.1rem 2.1rem;
+  }
+
+  &__more {
+    @apply ml-[4.638rem] flex h-5.25 cursor-pointer items-center border-0 bg-transparent p-0 text-left text-[2rem] leading-[2.6055rem] font-bold text-brand;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Toolbar + active filters                                                    */
+/* -------------------------------------------------------------------------- */
+
+.discover-content {
+  @apply min-w-0;
+}
+
+.discover-toolbar {
+  @apply flex flex-wrap items-center justify-between gap-4;
+
+  @media (min-width: 1200px) {
+    @apply h-14.25 items-start;
+  }
+
+  h2 {
+    @apply m-0 text-[2.4rem] leading-7 font-bold text-black capitalize;
+
+    @media (min-width: 1200px) {
+      @apply mt-[-0.175rem] text-[4.5rem] leading-11.25;
+    }
+  }
+
+  &__actions {
+    @apply flex items-center gap-4;
+
+    @media (min-width: 1200px) {
+      @apply h-14.25 gap-6.5;
+    }
+  }
+
+  &__label {
+    @apply text-[1.4rem] leading-5 text-[#595959];
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-7.5;
+    }
+  }
+
+  &__sort {
+    @apply inline-flex h-10.5 cursor-pointer items-center justify-between gap-4 rounded-full border border-black bg-white pr-[1.2rem] pl-5 text-[1.4rem] leading-5 text-black;
+
+    @media (min-width: 1200px) {
+      @apply h-14.25 w-[16.7rem] pr-2.25 pl-[2.4rem] text-[1.8rem] leading-7.5;
+    }
+  }
+
+  &__chevron {
+    @apply flex h-3.25 w-3.75 shrink-0 rotate-180 items-center justify-center;
+
+    img {
+      @apply h-[1.2rem] w-[1.354rem];
+    }
+  }
+}
+
+.discover-tags {
+  @apply m-0 mt-4 flex list-none flex-wrap items-center gap-2.5 p-0;
+
+  @media (min-width: 1200px) {
+    @apply mt-[2.3rem];
+  }
+
+  &__tag,
+  &__clear {
+    @apply inline-flex h-10.5 cursor-pointer items-center rounded-full border-[0.1193rem] border-brand text-[1.4rem] leading-5 font-medium whitespace-nowrap;
+
+    @media (min-width: 1200px) {
+      @apply text-[1.8rem] leading-6.25;
+    }
+  }
+
+  &__tag {
+    @apply gap-2.5 bg-white pr-4 pl-4 text-brand;
+
+    @media (min-width: 1200px) {
+      @apply pr-[1.9rem] pl-4.5;
+    }
+
+    img {
+      @apply size-[0.8754rem] shrink-0;
+    }
+  }
+
+  &__clear {
+    @apply bg-brand px-4 text-white;
+
+    @media (min-width: 1200px) {
+      @apply ml-[0.3rem] px-[1.95rem];
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Story list                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.discover-story-list {
+  @apply mt-6 flex flex-col gap-5;
+
+  @media (min-width: 1200px) {
+    @apply mt-13.75;
+  }
+}

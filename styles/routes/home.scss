@@ -317,11 +317,11 @@ html:has(.home-page) {
     @apply pointer-events-none absolute rounded-full;
 
     &--one {
-      @apply -left-25 top-0 size-195 bg-brand/25 blur-[8rem];
+      @apply -left-25 top-[14.5rem] size-[71.2rem] bg-brand/25 blur-[8rem];
     }
 
     &--two {
-      @apply -right-30 top-175 size-200 bg-brand/20 blur-[8rem];
+      @apply -right-30 top-[84rem] size-200 bg-brand/20 blur-[8rem];
     }
 
     &--three {
@@ -334,7 +334,7 @@ html:has(.home-page) {
   }
 
   &__description {
-    @apply mx-auto mt-6 max-w-200.5 text-center text-[1.8rem] leading-7 text-[#595959];
+    @apply mx-auto mt-2.5 max-w-200.5 text-center text-[1.8rem] leading-7 text-[#595959];
 
     @media (min-width: 1200px) {
       @apply text-[2rem] leading-7.75;
@@ -342,14 +342,19 @@ html:has(.home-page) {
   }
 
   &__audiences {
-    @apply mt-18 flex flex-col gap-27.5;
+    @apply mt-[6.5rem] flex flex-col gap-27.5;
   }
 
   &__audience {
-    @apply grid scroll-mt-35 items-center gap-10;
+    @apply grid scroll-mt-35 items-start gap-10;
 
     @media (min-width: 1200px) {
       @apply grid-cols-2 gap-30;
+    }
+    &:nth-child(2) {
+      .how-it-works__audience {
+        @apply mt-[3rem];
+      }
     }
   }
 
@@ -380,7 +385,7 @@ html:has(.home-page) {
   }
 
   &__points {
-    @apply mt-8 flex flex-col gap-2.75;
+    @apply mt-[5rem] flex flex-col gap-2.75;
   }
 
   &__point {
@@ -388,7 +393,7 @@ html:has(.home-page) {
   }
 
   &__pencil {
-    @apply mt-1 size-6.25 shrink-0;
+    @apply mt-2 size-5 shrink-0;
   }
 
   &__point-text {
@@ -396,15 +401,15 @@ html:has(.home-page) {
   }
 
   &__action {
-    @apply mt-8 inline-flex h-[4.6rem] items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
+    @apply mt-[6rem] inline-flex h-[4.6rem] items-center justify-center rounded-full bg-brand px-6.25 text-[2rem] leading-6.5 font-medium text-white;
   }
 }
 
 .tsoi-values {
-  @apply bg-white py-25;
+  @apply bg-[#FCF7F3] pt-[8.5rem] pb-[10rem];
 
   &__description {
-    @apply mx-auto mt-6 max-w-[69.6rem] text-center text-[1.8rem] leading-7 text-[#595959];
+    @apply mx-auto mt-3 max-w-[69.6rem] text-center text-[1.8rem] leading-7 text-[#595959];
 
     @media (min-width: 1200px) {
       @apply text-[2rem] leading-7.75;
@@ -412,10 +417,18 @@ html:has(.home-page) {
   }
 
   &__cards {
-    @apply mt-[8.7rem] grid gap-8;
+    @apply mt-[6.7rem] grid gap-8;
 
     @media (min-width: 1200px) {
       @apply grid-cols-3 gap-[4.8rem];
+    }
+    .tsoi-values__card {
+      &:first-child {
+        @apply pt-[6.2rem];
+      }
+      &:last-child {
+        @apply pt-[6.2rem];
+      }
     }
   }
 
@@ -447,11 +460,11 @@ html:has(.home-page) {
     }
 
     &--02 {
-      @apply top-0 right-[-4rem] text-[#424242];
+      @apply top-0 left-[-4rem] text-[#424242];
     }
 
     &--03 {
-      @apply bottom-0 right-[-4.3rem] text-[#424242];
+      @apply bottom-0 left-[-4.3rem] text-[#424242];
     }
   }
 
@@ -464,7 +477,7 @@ html:has(.home-page) {
   }
 
   &__items {
-    @apply relative mt-12.5;
+    @apply relative mt-5;
   }
 
   &__item {
@@ -476,7 +489,7 @@ html:has(.home-page) {
   }
 
   &__pencil {
-    @apply mt-0.5 size-5 shrink-0;
+    @apply mt-0.5 size-5 shrink-0 relative top-1.5;
   }
 }
 
@@ -640,7 +653,7 @@ html:has(.home-page) {
 }
 
 .join-banner {
-  @apply relative z-10 -mb-32.5 bg-transparent;
+  @apply relative z-10 -mb-32.5 bg-transparent mt-[10rem];
 
   &__card {
     @apply mx-auto grid max-w-[135.8rem] gap-8 rounded-[4rem] bg-black px-8 py-12 text-white;
@@ -655,7 +668,7 @@ html:has(.home-page) {
 
     &--app {
       @media (min-width: 1200px) {
-        @apply border-l border-white/40;
+        @apply border-l border-white;
       }
     }
   }

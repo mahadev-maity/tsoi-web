@@ -1,19 +1,17 @@
-import { chatterComments } from '@/lib/site/home-content';
-import Image from 'next/image';
-import Link from 'next/link';
+import { chatterComments } from "@/lib/site/home-content";
+import Image from "next/image";
+import Link from "next/link";
 
 export function ChatterBox() {
   return (
     <section id="chatter" className="chatter-box">
       <div className="chatter-box__background">
-        <Image src="/images/home/chatter-bg.png" alt="" fill className="chatter-box__background-image" sizes="100vw" />
-        <div className="chatter-box__background-overlay" />
         <Image
-          src="/images/home/chatter-bubbles.png"
-          alt=""
-          width={858}
-          height={866}
-          className="chatter-box__bubbles"
+          src="/images/home/chatBo-gackground.png"
+          alt="Welcome to Chatter Box"
+          className="chatter-box__background-image"
+          width={1920}
+          height={972}
         />
       </div>
 
@@ -22,18 +20,16 @@ export function ChatterBox() {
           <h2 className="chatter-box__title">
             The Story Doesn&apos;t End on the Last Page.
           </h2>
-          <p className="chatter-box__subtitle">
-            Welcome to Chatter Box.
-          </p>
+          <p className="chatter-box__subtitle">Welcome to Chatter Box.</p>
           <div className="chatter-box__description">
             <p>Every short story gets its own focused conversation.</p>
-            <p>Build fandom. Discuss what moved you. Challenged you. Stuck with you.</p>
+            <p>
+              Build fandom. Discuss what moved you. Challenged you. Stuck with
+              you.
+            </p>
             <p>In the Chatter Box it&apos;s all about the story.</p>
           </div>
-          <Link
-            href="/login"
-            className="chatter-box__action"
-          >
+          <Link href="/login" className="chatter-box__action">
             Join the Conversation
           </Link>
         </div>
@@ -78,12 +74,13 @@ export function ChatterBox() {
                 className="chatter-box__cover"
               />
               <div className="chatter-box__story-copy">
-                <p className="chatter-box__genre">
-                  Sci-Fi / Thriller
-                </p>
+                <p className="chatter-box__genre">Sci-Fi / Thriller</p>
                 <h3 className="chatter-box__story-title">Inception</h3>
                 <p className="chatter-box__author">
-                  by <span className="chatter-box__author-name">Christopher Nolan</span>
+                  by{" "}
+                  <span className="chatter-box__author-name">
+                    Christopher Nolan
+                  </span>
                 </p>
               </div>
             </div>
@@ -100,20 +97,25 @@ export function ChatterBox() {
                   />
                   <div className="chatter-box__comment-copy">
                     <p className="chatter-box__comment-name">{comment.name}</p>
-                    <p className="chatter-box__comment-quote">&ldquo;{comment.quote}&rdquo;</p>
+                    <p className="chatter-box__comment-quote">
+                      &ldquo;{comment.quote}&rdquo;
+                    </p>
                   </div>
                   <p className="chatter-box__likes">
-                    <Image src="/icons/home/heart.svg" alt="" width={13} height={12} className="chatter-box__heart" />
+                    <Image
+                      src="/icons/home/heart.svg"
+                      alt=""
+                      width={13}
+                      height={12}
+                      className="chatter-box__heart"
+                    />
                     12
                   </p>
                 </li>
               ))}
             </ul>
             <div className="chatter-box__card-action">
-              <Link
-                href="/login"
-                className="chatter-box__card-action-button"
-              >
+              <Link href="/login" className="chatter-box__card-action-button">
                 Sign in to join the conversation
               </Link>
             </div>

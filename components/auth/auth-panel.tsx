@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { apiData, httpService } from '@/lib/api/http';
 import { dispatchAuthChanged, saveCredentials } from '@/lib/auth/credentials';
 import type { CustomerCredentials } from '@/lib/auth/credentials';
+import type { LoginType } from '@/components/auth/promo-panel';
 
 type FieldErrors = {
   username?: string;
@@ -39,7 +40,15 @@ const checkIcon = (
   </svg>
 );
 
-export function AuthPanel() {
+/* Figma frame 03 greets buyers with an extra "Welcome back!" — and the longer
+   line wraps to two lines, so the buyer slide tightens the gap below it. */
+const subtitles: Record<LoginType, string> = {
+  writer: 'Log in to access your account securely',
+  reader: 'Log in to access your account securely',
+  buyer: 'Welcome back! Log in to access your account securely.',
+};
+
+export function AuthPanel({ type }: { type: LoginType }) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState('');
@@ -108,13 +117,14 @@ export function AuthPanel() {
           <Link className="auth-tab" href="/register">
             Register
           </Link>
-          <Link className="auth-tab auth-tab--active" href="/login" aria-current="page">
+          {/* Already on Log In — a link would drop the ?type= slider state. */}
+          <span className="auth-tab auth-tab--active" aria-current="page">
             Log In
-          </Link>
+          </span>
         </nav>
 
         <h1 className="auth-title">Welcome Back</h1>
-        <p className="auth-subtitle">Log in to access your account securely</p>
+        <p className="auth-subtitle">{subtitles[type]}</p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div className="auth-field">

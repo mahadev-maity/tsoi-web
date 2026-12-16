@@ -1,4 +1,41 @@
 import Image from 'next/image';
+import Link from 'next/link';
+
+export type LoginType = 'writer' | 'reader' | 'buyer';
+
+/* Left-panel copy per login type (Figma frames 01/02/03-Slider-Login). */
+const slides: Record<
+  LoginType,
+  { label: string; headline: string; subline: string; photo: string; badge: string; badgeWidth: number }
+> = {
+  writer: {
+    label: 'For Writers',
+    headline: 'Showcase Your Stories.',
+    subline: 'Retain copyright, grow your audience, earn royalties.',
+    photo: '/images/login/photo-writers-hero.jpg',
+    badge: '/images/login/badge-writers.svg',
+    badgeWidth: 202,
+  },
+  reader: {
+    label: 'For Readers',
+    headline: 'Discover Short Stories.',
+    subline: 'Explore human-led stories, curated collections, and fresh voices across your favorite genres.',
+    photo: '/images/login/photo-readers.jpg',
+    badge: '/images/login/badge-writers.svg',
+    badgeWidth: 202,
+  },
+  buyer: {
+    label: 'For Industry Buyers',
+    headline: 'Find Your Next Great Story.',
+    subline: 'Find the next big film or TV adaptation.',
+    photo: '/images/login/photo-buyer.jpg',
+    badge: '/images/login/badge-buyer.svg',
+    badgeWidth: 287,
+  },
+};
+
+/* Slider dots — one per login type; clicking one rewrites ?type=. */
+const dots: LoginType[] = ['writer', 'reader', 'buyer'];
 
 const features = [
   {
@@ -24,17 +61,13 @@ const features = [
   },
 ] as const;
 
-export function PromoPanel() {
+export function PromoPanel({ type }: { type: LoginType }) {
+  const slide = slides[type];
+
   return (
-    <section className="auth-promo" aria-label="Tha Short of It for writers">
+    <section className="auth-promo" data-type={type} aria-label={`Tha Short of It for ${type}s`}>
       <span className="auth-promo__photo">
-        <Image
-          src="/images/login/photo-writers-hero.jpg"
-          alt=""
-          fill
-          preload
-          sizes="60vw"
-        />
+        <Image src={slide.photo} alt="" fill preload sizes="60vw" />
       </span>
       <span className="auth-promo__scrim auth-promo__scrim--base" aria-hidden="true" />
       <span className="auth-promo__scrim auth-promo__scrim--top" aria-hidden="true" />
@@ -61,25 +94,24 @@ export function PromoPanel() {
 
         <div className="auth-promo__copy">
           <span className="auth-promo__badge">
-            <Image
-              src="/images/login/badge-writers.svg"
-              alt=""
-              width={202}
-              height={70}
-              unoptimized
-            />
-            <span className="auth-promo__badge-label">For Writers</span>
+            <Image src={slide.badge} alt="" width={slide.badgeWidth} height={70} unoptimized />
+            <span className="auth-promo__badge-label">{slide.label}</span>
           </span>
 
-          <p className="auth-promo__headline">Showcase Your Stories.</p>
-          <p className="auth-promo__subline">
-            Retain copyright, grow your audience, earn royalties.
-          </p>
+          <p className="auth-promo__headline">{slide.headline}</p>
+          <p className="auth-promo__subline">{slide.subline}</p>
 
-          <span className="auth-promo__dots" aria-hidden="true">
-            <i className="auth-promo__dot auth-promo__dot--active" />
-            <i className="auth-promo__dot" />
-            <i className="auth-promo__dot" />
+          <span className="auth-promo__dots">
+            {dots.map((dotType) => (
+              <Link
+                key={dotType}
+                href={`/login?type=${dotType}`}
+                replace
+                className={`auth-promo__dot${type === dotType ? ' auth-promo__dot--active' : ''}`}
+                aria-label={`Show the ${dotType} login`}
+                aria-current={type === dotType ? 'true' : undefined}
+              />
+            ))}
           </span>
         </div>
 

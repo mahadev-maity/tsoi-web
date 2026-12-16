@@ -5,7 +5,6 @@ import { JoinBanner } from '@/components/home/join-banner';
 import { TrendingStories } from '@/components/home/trending-stories';
 import { TsoiValues } from '@/components/home/tsoi-values';
 import type { Metadata } from 'next';
-import '@/styles/features/_home.scss';
 
 export const metadata: Metadata = {
   title: 'Where short stories find their readers',

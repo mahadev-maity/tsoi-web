@@ -26,7 +26,9 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden min-[1200px]:block">
           <ul className="flex items-center gap-9">
             {primaryNav.map((item) => {
-              const active = item.href === '/' && pathname === '/';
+              const isSectionLink = item.href.includes('#');
+              const active =
+                !isSectionLink && (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href));
               return (
                 <li key={item.href}>
                   <Link

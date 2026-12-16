@@ -21,7 +21,7 @@ html:has(.home-page) {
   }
 
   @media (min-width: 1920px) {
-    @apply px-[12rem];
+    @apply px-30;
   }
 }
 
@@ -61,10 +61,10 @@ html:has(.home-page) {
   }
 
   &__inner {
-    @apply relative pt-[16.9rem] pb-[5.7rem];
+    @apply relative pt-[16.9rem] pb-14.25;
 
     @media (min-width: 1200px) {
-      @apply pt-[19.6rem];
+      @apply pt-49;
     }
   }
 
@@ -162,7 +162,7 @@ html:has(.home-page) {
   }
 
   &__genre {
-    @apply inline-flex h-[4.2rem] shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] px-[2rem] bg-transparent text-[1.8rem] leading-[2.5rem] font-medium text-white;
+    @apply inline-flex h-10.5 shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] px-5 bg-transparent text-[1.8rem] leading-6.25 font-medium text-white;
 
     &--active {
       @apply border-brand bg-brand text-white;
@@ -423,7 +423,7 @@ html:has(.home-page) {
     @apply relative h-auto overflow-hidden rounded-[2rem] p-[4.3rem] text-white;
 
     @media (min-width: 1200px) {
-      @apply h-[60rem];
+      @apply h-150;
     }
 
     &--brand {
@@ -447,7 +447,7 @@ html:has(.home-page) {
     }
 
     &--02 {
-      @apply top-0 right-[-4rem] text-[#424242];
+      @apply top-0 -right-10 text-[#424242];
     }
 
     &--03 {
@@ -456,10 +456,10 @@ html:has(.home-page) {
   }
 
   &__card-title {
-    @apply relative text-[3rem] leading-[4rem] font-semibold;
+    @apply relative text-[3rem] leading-10 font-semibold;
 
     &--offset {
-      @apply mt-[14.8rem];
+      @apply mt-37;
     }
   }
 
@@ -500,10 +500,10 @@ html:has(.home-page) {
   }
 
   &__inner {
-    @apply relative grid items-center gap-12 py-[12rem];
+    @apply relative grid items-center gap-12 py-30;
 
     @media (min-width: 1200px) {
-      @apply grid-cols-[minmax(0,1fr)_71rem] py-[18rem];
+      @apply grid-cols-[minmax(0,1fr)_71rem] py-45;
     }
   }
 
@@ -636,91 +636,5 @@ html:has(.home-page) {
 
   &__card-action-button {
     @apply inline-flex h-[4.05rem] items-center justify-center rounded-full bg-black px-8 text-[1.35rem] leading-5.5 font-semibold text-[#fdfdf8];
-  }
-}
-
-.join-banner {
-  @apply relative z-10 -mb-32.5 bg-transparent;
-
-  &__card {
-    @apply mx-auto grid max-w-[135.8rem] gap-8 rounded-[4rem] bg-black px-8 py-12 text-white;
-
-    @media (min-width: 1200px) {
-      @apply h-82.75 grid-cols-2 items-center px-0;
-    }
-  }
-
-  &__side {
-    @apply text-center;
-
-    &--app {
-      @media (min-width: 1200px) {
-        @apply border-l border-white/40;
-      }
-    }
-  }
-
-  &__title {
-    @apply text-[3.2rem] leading-10 font-semibold;
-
-    @media (min-width: 1200px) {
-      @apply text-[4rem] leading-11.25;
-    }
-  }
-
-  &__description {
-    @apply mt-4 text-[1.8rem] leading-6.5;
-
-    @media (min-width: 1200px) {
-      @apply text-[2.2rem] leading-7.5;
-    }
-  }
-
-  &__actions {
-    @apply mt-8 flex items-center justify-center gap-[1.2rem];
-  }
-
-  &__pill {
-    @apply inline-flex h-[4.6rem] items-center justify-center rounded-full px-[2.5rem] text-[2rem] leading-[2.6rem] font-medium;
-
-    &--brand {
-      @apply bg-brand text-white;
-    }
-
-    &--outline {
-      @apply border border-white text-white;
-    }
-  }
-
-  &__stores {
-    @apply mt-8 flex flex-wrap items-center justify-center gap-4;
-  }
-
-  &__store {
-    @apply inline-flex h-[4.6rem] items-center justify-center gap-3 rounded-full;
-
-    &--apple {
-      @apply w-[18.25rem] border border-white;
-    }
-
-    &--google {
-      @apply w-47 bg-white;
-    }
-  }
-
-  &__apple-icon {
-    @apply h-[2.55rem] w-auto;
-  }
-
-  &__apple-label {
-    @apply h-[1.82rem] w-auto;
-  }
-
-  &__google-icon {
-    @apply h-[2.58rem] w-auto;
-  }
-
-  &__google-label {
-    @apply h-[1.89rem] w-auto;
   }
 }

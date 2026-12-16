@@ -1,0 +1,134 @@
+@use '../partials/mixins' as *;
+
+// Shared service highlight strip (listing pages) — icon + heading, aligned with home "Why Choose Us" cards.
+.service-highlight-cards {
+  @apply grid w-full grid-cols-1 gap-3 pr-0;
+
+  &--slider {
+    @apply block;
+  }
+
+  &__slide {
+    @apply h-full;
+  }
+
+  &__slider-wrap {
+    @apply w-full pr-0;
+  }
+
+  &__swiper {
+    @apply box-border overflow-hidden pr-0.5;
+  }
+
+  &__pagination {
+    @apply mx-auto mt-4 w-auto! max-w-full justify-center;
+
+    &.swiper-pagination-horizontal {
+      position: static !important;
+      left: auto !important;
+      right: auto !important;
+      width: auto !important;
+      transform: none !important;
+    }
+  }
+
+  &__card {
+    @apply flex h-full items-center gap-4 rounded-2xl border px-4 py-4;
+
+    &--warm {
+      @apply border-border-warm bg-surface-warm;
+    }
+
+    &--cyan {
+      @apply border-border-cyan bg-surface-cyan;
+    }
+
+    &--green {
+      @apply border-border-green bg-surface-green;
+    }
+
+    &--blue {
+      @apply border-border-blue bg-surface-blue;
+    }
+  }
+
+  &__icon-wrap {
+    @apply flex size-16 shrink-0 items-center justify-center rounded-2xl;
+
+    &--warm {
+      @apply bg-icon-warm;
+    }
+
+    &--cyan {
+      @apply bg-icon-cyan;
+    }
+
+    &--green {
+      @apply bg-icon-green;
+    }
+
+    &--blue {
+      @apply bg-icon-blue;
+    }
+  }
+
+  &__icon {
+    @apply size-10 text-black;
+
+    &--remote {
+      @apply object-contain;
+    }
+  }
+
+  &__title {
+    @apply m-0 min-w-0 font-display text-[2.7rem] font-semibold capitalize text-black;
+  }
+
+  &--skeleton {
+    .page-skeleton__service-highlight-icon {
+      @apply size-10 border-0 bg-[#d1d1d1];
+    }
+  }
+}
+
+@mixin service-highlight-slider-preinit-slide($per-view, $gap) {
+  width: calc((100% - (#{$gap} * (#{$per-view} - 1))) / #{$per-view}) !important;
+  margin-right: #{$gap};
+}
+
+.service-highlight-cards__swiper:not(.swiper-initialized),
+.service-highlight-cards__swiper.home-slider-pending {
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  .swiper-slide {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    @include service-highlight-slider-preinit-slide(1, 12px);
+  }
+
+  @include up(768px) {
+    .swiper-slide {
+      @include service-highlight-slider-preinit-slide(2, 16px);
+    }
+  }
+
+  @include up(1200px) {
+    .swiper-slide {
+      @include service-highlight-slider-preinit-slide(3, 20px);
+    }
+  }
+}
+
+@include up(768px) {
+  .service-highlight-cards {
+    @apply grid-cols-3 gap-4;
+  }
+}
+
+@include up(1200px) {
+  .service-highlight-cards {
+    @apply gap-5.25;
+  }
+}

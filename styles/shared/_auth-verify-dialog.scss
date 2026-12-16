@@ -1,0 +1,141 @@
+@use "../partials/mixins" as *;
+
+.modal-overlay {
+  @apply fixed inset-0 z-9999 flex items-center justify-center bg-black/40;
+}
+
+.otp-modal {
+  @apply relative w-85 rounded-[3.5rem] bg-white px-6 pt-[29px] pb-[30px] shadow-[0_10px_30px_rgba(0,0,0,0.12)];
+  animation: auth-dialog-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-close-btn {
+  @apply cursor-pointer absolute right-4 top-3;
+}
+
+/* Heading */
+
+.otp-modal-title {
+  @apply mb-3 text-center font-display text-[3rem] font-semibold leading-8 text-[#111];
+}
+
+.otp-message {
+  @apply mt-3.5 mb-4 text-center text-base font-medium leading-5 text-[#222];
+  strong {
+    @apply font-semibold text-accent;
+  }
+}
+
+.otp-label {
+  @apply mb-[7px] block text-md font-semibold leading-[18px] text-[#111];
+}
+
+/* Input wrapper */
+
+.otp-input-wrapper {
+  @apply relative h-11 w-full flex items-center border border-gray-300 rounded-[1.9rem] pl-4 pr-14;
+  input {
+    @apply w-full bg-white pr-28.75 text-md text-[#222] outline-none;
+  }
+}
+
+/* OTP input */
+
+.otp-input::placeholder {
+  @apply text-[#777] opacity-100;
+}
+
+.otp-input:focus {
+  @apply border-[#999];
+}
+
+/* Resend OTP */
+
+.resend-btn {
+  @apply absolute right-[10px] top-0 h-[44px] border-0 bg-transparent text-md font-bold text-[#d8d8d8] hover:text-accent-100;
+}
+
+/* Buttons wrapper */
+
+.modal-actions {
+  @apply mt-7 grid grid-cols-2 gap-4;
+}
+
+/* Close button */
+.btn {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-[1.1rem] border px-7 py-5.5 h-11 text-md font-semibold uppercase transition-colors duration-200;
+  &.cancel-btn {
+    @apply border-[#7d7d7d] bg-transparent text-text;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-accent-100 border-accent-100 outline-none;
+    }
+    &:disabled {
+      @apply opacity-40 pointer-events-none cursor-not-allowed;
+    }
+  }
+  &.verify-btn {
+    @apply border-accent bg-accent text-black;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-accent-100 outline-none;
+    }
+    &:disabled {
+      @apply bg-[#7B7B7B] border-[#7B7B7B] text-white opacity-50 pointer-events-none cursor-not-allowed;
+    }
+  }
+}
+
+@include up(768px) {
+  .otp-modal-title,
+  .otp-message {
+    @apply text-left;
+  }
+}
+
+/* Responsive */
+@include up(1200px) {
+  .otp-modal {
+    @apply w-170 px-8 py-8;
+  }
+  .btn {
+    @apply px-12.5 py-5.5 text-lg font-semibold h-14.75;
+  }
+  .otp-modal-title {
+    @apply mb-3 font-display text-[4.8rem] font-semibold leading-6 text-[#111] mt-2;
+  }
+  .otp-message {
+    @apply mt-7 mb-9 text-xl font-normal leading-5 text-text-body;
+  }
+  .otp-label {
+    @apply block text-lg font-semibold leading-5 text-black;
+  }
+  .otp-input-wrapper {
+    @apply relative h-17.5 w-full flex items-center border border-border-soft rounded-[1.9rem] pl-4 pr-14;
+    input {
+      @apply h-full w-full bg-white pr-28.75 text-lg font-semibold text-[#000] outline-none;
+    }
+  }
+
+  .otp-input::placeholder {
+    @apply text-[#777] text-lg opacity-100;
+  }
+  .resend-btn {
+    @apply absolute right-[10px] top-0 h-17.5 border-0 bg-transparent text-base font-bold text-[#777] cursor-pointer;
+  }
+  .modal-actions {
+    @apply mt-10;
+  }
+}
+
+.customDialogBackdrop:has(.otp-modal) {
+  animation: auth-backdrop-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customDialogBackdrop:has(.otp-modal),
+  .otp-modal {
+    animation: none;
+  }
+}

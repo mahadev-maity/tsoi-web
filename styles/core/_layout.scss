@@ -1,0 +1,6 @@
+@use '../partials/mixins' as *;
+
+.main-layout,
+.edit-layout {
+  @apply mt-0 flex-1;
+}

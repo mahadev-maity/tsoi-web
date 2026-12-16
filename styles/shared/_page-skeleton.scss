@@ -1,0 +1,831 @@
+@use '../partials/mixins' as *;
+
+@keyframes page-skeleton-pulse {
+  0%,
+  100% {
+    background-color: #d1d1d1;
+  }
+
+  50% {
+    background-color: #e8e8e8;
+  }
+}
+
+.page-skeleton {
+  &__bar {
+    @apply block max-w-full rounded-[1.1rem] border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__listing-media {
+    @apply block size-full rounded-2xl border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__listing-capacity {
+    @apply inline-block h-9 w-36 max-w-full rounded-lg border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+
+    &--wide {
+      @apply w-44;
+    }
+  }
+
+  &__listing-chip {
+    @apply inline-block h-7 w-20 rounded-[0.5rem] border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+
+    &--wide {
+      @apply w-28;
+    }
+
+    &--addon {
+      @apply w-24;
+    }
+  }
+
+  &__listing-fixed-badge {
+    @apply flex w-fit max-w-full flex-col items-center gap-2 rounded-[1.1rem] border border-[#c4c4c4]/80 px-3 py-2;
+  }
+
+  &__bar--listing-label {
+    @apply mx-auto h-4 w-24;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--listing-meta {
+    @apply inline-block h-4 w-28;
+
+    &-short {
+      @apply w-20;
+    }
+  }
+
+  &__bar--listing-price {
+    @apply mx-auto h-10 w-36;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--listing-taxes {
+    @apply mx-auto h-5 w-52 max-w-full;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--listing-badge-line {
+    @apply h-4 w-40;
+  }
+
+  &__bar--listing-badge-sub {
+    @apply h-3.5 w-36;
+  }
+
+  &__bar--listing-select {
+    @apply h-12.5 w-full rounded-[1.1rem];
+
+    @include up(1200px) {
+      @apply w-44.5;
+    }
+  }
+
+  &__bar--title {
+    @apply h-8 w-[min(100%,24rem)];
+  }
+
+  &__bar--line {
+    @apply h-5 w-[min(100%,16rem)];
+  }
+
+  &__bar--price {
+    @apply h-10 w-36;
+  }
+
+  &__bar--short {
+    @apply h-4 w-28;
+  }
+
+  &__bar--tab {
+    @apply h-9 w-24 rounded-lg;
+  }
+
+  &__bar--block {
+    @apply h-24 w-full rounded-2xl;
+  }
+
+  &__bar--panel-head {
+    @apply h-12 w-full rounded-t-[2.1rem];
+  }
+
+  &__bar--btn {
+    @apply h-12.5 w-full rounded-[1.1rem];
+  }
+
+  &__review-media {
+    @apply block size-full min-h-45 rounded-2xl border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__bar--review-trip-title {
+    @apply ml-0 mr-auto block h-8 w-48 max-w-full;
+  }
+
+  &__bar--review-capacity-text {
+    @apply inline-block h-8 w-44 max-w-full rounded-lg border-0;
+  }
+
+  &__review-schedule-icon {
+    @apply size-10 shrink-0 rounded-xl border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+
+    @include up(768px) {
+      @apply size-[4.8rem] rounded-2xl;
+    }
+
+    @include up(1200px) {
+      @apply size-15;
+    }
+  }
+
+  &__bar--review-vehicle-time-label {
+    @apply h-5 w-28 max-w-full;
+  }
+
+  &__bar--review-vehicle-time-value {
+    @apply h-5 w-44 max-w-full;
+  }
+
+  &__bar--review-package-title {
+    @apply mx-auto h-9 w-56 max-w-full;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--review-package-route-label {
+    @apply mx-auto mb-2.5 block h-4 w-32 max-w-full;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--review-package-route {
+    @apply mx-auto block h-5 w-40 max-w-full;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__bar--review-meta {
+    @apply h-4 w-24;
+
+    &-wide {
+      @apply w-36;
+    }
+  }
+
+  &__bar--review-meta-dot {
+    @apply size-2 shrink-0 rounded-full;
+  }
+
+  &__bar--review-section-title {
+    @apply mx-auto h-8 w-40;
+
+    @include up(1200px) {
+      @apply mx-0 h-10 w-52;
+    }
+  }
+
+  &__bar--review-subsection-title {
+    @apply h-6 w-48 max-w-full;
+  }
+
+  &__bar--review-pay-btn {
+    @apply h-12.5 w-full rounded-[1.1rem];
+  }
+
+  &__bar--review-fare-toggle {
+    @apply h-5 w-40;
+  }
+
+  &__bar--review-fare-chevron {
+    @apply size-4 shrink-0 rounded-sm;
+  }
+
+  &__bar--review-apply-btn {
+    @apply h-12 w-24 shrink-0 rounded-[1.1rem];
+  }
+
+  &__review-gallery-main,
+  &__review-gallery-thumb {
+    @apply block size-full min-h-full rounded-[inherit] border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__bar--review-package-pickup-label {
+    @apply h-5 w-28 max-w-full;
+  }
+
+  &__bar--review-package-pickup-value {
+    @apply h-5 w-44 max-w-full;
+  }
+
+  &__bar--review-stop-city {
+    @apply mx-auto h-7 w-32;
+  }
+
+  &__bar--review-stop-region {
+    @apply mx-auto h-4 w-24;
+  }
+
+  &__bar--review-vehicle-name {
+    @apply h-8 w-56 max-w-full;
+  }
+
+  &__bar--review-rating {
+    @apply h-7 w-12 shrink-0 rounded-[0.5rem];
+  }
+
+  &__bar--review-inline {
+    @apply inline-block h-4 w-16 align-middle;
+  }
+
+  &__bar--review-chip {
+    @apply inline-block h-7 w-20 rounded-[0.5rem];
+
+    &-wide {
+      @apply w-28;
+    }
+  }
+
+  &__bar--review-time {
+    @apply mx-auto h-6 w-44 max-w-full;
+  }
+
+  &__bar--review-addon-title {
+    @apply h-5 w-40 max-w-full;
+  }
+
+  &__bar--review-addon-desc {
+    @apply mt-2 h-4 w-52 max-w-full;
+  }
+
+  &__bar--review-addon-price {
+    @apply h-6 w-16 shrink-0;
+  }
+
+  &__bar--review-field {
+    @apply h-12.5 w-full rounded-[1.1rem];
+  }
+
+  &__bar--review-payment-method {
+    @apply h-14 w-full rounded-xl;
+  }
+
+  &__bar--review-fare-line {
+    @apply h-5 w-full;
+
+    &-short {
+      @apply w-[60%];
+    }
+  }
+
+  &__bar--review-fare-section-title {
+    @apply h-5 w-28 max-w-[45%];
+  }
+
+  &__bar--review-fare-section-item {
+    @apply h-5 w-56 max-w-[72%];
+
+    &--short {
+      @apply w-36 max-w-[55%];
+    }
+  }
+
+  &__bar--review-fare-section-amount {
+    @apply h-5 w-20 shrink-0;
+  }
+
+  &__bar--review-fare-section-value {
+    @apply h-5 w-16 shrink-0;
+  }
+
+  &__bar--review-coupon-badge {
+    @apply h-10 w-[min(100%,14rem)] max-w-full rounded-[0.9rem] border-0;
+  }
+
+  &__bar--review-coupon-desc {
+    @apply h-4 w-[min(100%,18rem)] max-w-full border-0;
+  }
+
+  &__bar--review-coupon-manual {
+    @apply h-15 w-full rounded-[1.1rem] border-0;
+  }
+
+  &__checkout-vehicle-media {
+    @apply block size-full min-h-45 rounded-2xl border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__checkout-lock-icon {
+    @apply block size-[2.9rem] max-h-7.75 max-w-[2.9rem] rounded-lg border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__checkout-booking-icon {
+    @apply block size-[2.8rem] rounded-md border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__bar--checkout-lock-title {
+    @apply h-5 w-52 max-w-full;
+  }
+
+  &__bar--checkout-lock-desc {
+    @apply h-4 w-64 max-w-full;
+  }
+
+  &__bar--checkout-contact-name {
+    @apply mx-auto h-5 w-40 max-w-full;
+  }
+
+  &__bar--checkout-contact-meta {
+    @apply mx-auto h-4 w-56 max-w-full;
+  }
+
+  &__bar--checkout-trip-pay {
+    @apply h-12.5 w-full rounded-[1.4rem];
+
+    @include up(768px) {
+      @apply h-16;
+    }
+
+    @include up(1200px) {
+      @apply h-[8.6rem] rounded-[1.7rem];
+    }
+  }
+
+  &__bar--checkout-promo {
+    @apply h-32 w-full rounded-2xl;
+
+    @include up(768px) {
+      @apply h-36;
+    }
+  }
+
+  &__panel-body {
+    @apply flex flex-col gap-4 p-6;
+  }
+
+  &__filter-checkbox {
+    @apply size-5.5 shrink-0 rounded-[0.5rem] border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__filter-chevron {
+    @apply h-4 w-5 shrink-0 rounded-sm border border-[#c4c4c4]/80 motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__bar--filter-hide {
+    @apply h-6 w-32 max-w-[55%];
+  }
+
+  &__bar--filter-clear {
+    @apply h-4 w-20;
+  }
+
+  &__bar--filter-section-title {
+    @apply h-6;
+
+    &-1 {
+      @apply w-28;
+    }
+
+    &-2 {
+      @apply w-32;
+    }
+
+    &-3 {
+      @apply w-24;
+    }
+  }
+
+  &__bar--filter-label {
+    @apply h-5;
+
+    &-sm {
+      @apply w-24;
+    }
+
+    &-md {
+      @apply w-32;
+    }
+
+    &-lg {
+      @apply w-40;
+    }
+  }
+
+  &__bar--filter-count {
+    @apply h-5 w-6;
+  }
+
+  &__bar--filter-section-clear {
+    @apply h-5 w-20;
+  }
+
+  &__service-highlight-icon {
+    @apply block size-full max-h-10 max-w-10 rounded-lg motion-reduce:animate-none;
+    animation: page-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__bar--service-highlight-title {
+    @apply h-6.5 flex-1;
+
+    &-sm {
+      @apply max-w-[45%];
+    }
+
+    &-md {
+      @apply max-w-[58%];
+    }
+
+    &-lg {
+      @apply max-w-[72%];
+    }
+  }
+}
+
+.service-highlight-cards--skeleton {
+  @apply pointer-events-none select-none;
+}
+
+.listing-filter-sidebar-skeleton {
+  @apply pointer-events-none w-full max-w-full select-none;
+
+  .vehicle-filter-sidebar__hide,
+  .package-filter-sidebar__hide {
+    @apply min-w-0 cursor-default opacity-100 no-underline disabled:opacity-100;
+
+    span {
+      @apply whitespace-nowrap;
+    }
+  }
+
+  .vehicle-filter-sidebar__clear-all,
+  .package-filter-sidebar__clear-all {
+    @apply shrink-0 cursor-default whitespace-nowrap;
+  }
+
+  .vehicle-filter-sidebar__header,
+  .package-filter-sidebar__header {
+    @apply min-w-0;
+  }
+}
+
+.vehicle-title-rating-skeleton {
+  @apply flex w-full min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 leading-none;
+
+  @include up(768px) {
+    @apply w-auto justify-start text-left;
+  }
+
+  .page-skeleton__bar--review-vehicle-name,
+  .page-skeleton__bar--review-rating {
+    @apply inline-block max-w-none align-middle;
+  }
+}
+
+.listing-card-skeleton {
+  @apply pointer-events-none select-none;
+
+  .vehicle-list__title-row,
+  .package-list__title-row {
+    @apply w-full;
+  }
+
+  .vehicle-list__capacity,
+  .vehicle-list__chips,
+  .package-list__chips,
+  .package-list__meta {
+    @apply w-full;
+  }
+}
+
+@include up(768px) {
+  .listing-card-skeleton {
+    .page-skeleton__bar--listing-price,
+    .page-skeleton__bar--listing-taxes {
+      @apply ml-0 mr-auto;
+    }
+
+    .package-list__pricing .page-skeleton__bar--listing-price {
+      @apply mr-0 ml-auto;
+    }
+  }
+}
+
+@include up(1200px) {
+  .listing-card-skeleton {
+    .vehicle-list__pricing,
+    .package-list__pricing {
+      .page-skeleton__bar--listing-price,
+      .page-skeleton__bar--listing-taxes,
+      .page-skeleton__bar--listing-select {
+        @apply ml-auto mr-0;
+      }
+    }
+
+    .page-skeleton__listing-fixed-badge {
+      @apply items-end;
+    }
+  }
+}
+
+.review-booking-skeleton,
+.checkout-skeleton {
+  .review-vehicle__trip {
+    @apply w-full items-start text-left;
+  }
+
+  .review-vehicle__route {
+    @apply w-full justify-start;
+  }
+
+  .review-vehicle__stop {
+    @apply items-start;
+  }
+
+  .page-skeleton__bar--review-trip-title {
+    @apply ml-0 mr-auto;
+  }
+}
+
+.review-booking-skeleton {
+  @apply pointer-events-none select-none;
+
+  .review-addons__item {
+    @apply pointer-events-none;
+  }
+
+  &__section-head {
+    @apply m-0 flex justify-center;
+
+    @include up(1200px) {
+      @apply justify-start;
+    }
+  }
+
+  .review-vehicle__title-row {
+    @apply w-full min-w-0;
+  }
+
+  .review-vehicle__card {
+    @include up(768px) {
+      @apply items-start text-left;
+    }
+  }
+
+  .review-vehicle__info {
+    @include up(768px) {
+      @apply items-start;
+    }
+  }
+
+  .review-vehicle__capacities,
+  .review-vehicle__chips {
+    @include up(768px) {
+      @apply justify-start;
+    }
+  }
+
+  .page-skeleton__bar--review-stop-city {
+    @apply mx-auto;
+
+    @include up(768px) {
+      @apply mx-0;
+    }
+  }
+
+  &__vehicle-time {
+    @apply border-[#c4c4c4]/80 bg-transparent;
+  }
+
+  &__vehicle-time-copy {
+    @apply flex min-w-0 flex-1 flex-col gap-2;
+  }
+
+  &__meta {
+    @apply flex flex-wrap items-center justify-center gap-3;
+
+    .review-package__meta-dot {
+      @apply bg-[#c4c4c4]/80;
+    }
+  }
+
+  &__package-route {
+    @apply flex w-full flex-col items-center;
+
+    @include up(768px) {
+      @apply items-start;
+    }
+  }
+
+  &__package-pickup {
+    @apply border-[#c4c4c4]/80 bg-transparent;
+  }
+
+  &__package-pickup-icon {
+    @apply size-10 shrink-0 rounded-full;
+
+    @include up(1200px) {
+      @apply size-15;
+    }
+  }
+
+  &__package-pickup-copy {
+    @apply flex min-w-0 flex-1 flex-col gap-2;
+  }
+
+  .review-package__gallery-main,
+  .review-package__gallery-item {
+    @apply min-h-45;
+
+    @include up(768px) {
+      @apply min-h-0;
+    }
+  }
+
+  .review-package__gallery-item {
+    @include up(768px) {
+      @apply min-h-40;
+    }
+  }
+
+  &__fare-toggle {
+    @apply flex w-full items-center justify-between gap-3 border-0 bg-transparent p-0;
+  }
+
+  .review-payment__method-divider,
+  .review-payment__divider {
+    @apply border-border-divider;
+  }
+
+  &__coupons {
+    .review-coupons__body {
+      @apply border-t-0;
+    }
+
+    .review-coupons__divider {
+      @apply my-7 h-0 border-0;
+    }
+
+    .page-skeleton__bar,
+    .page-skeleton__filter-checkbox {
+      @apply border-0;
+    }
+  }
+
+  &__coupon-list {
+    @apply items-start text-left;
+
+    .review-coupons__item {
+      @apply w-full max-w-full cursor-default gap-[1.4rem];
+    }
+
+    .review-coupons__item-main {
+      @apply w-full justify-start;
+    }
+  }
+
+  &__coupon-manual {
+    @apply pointer-events-none w-full;
+  }
+}
+
+@include up(1200px) {
+  .review-booking-skeleton {
+    .page-skeleton__bar--review-time,
+    .page-skeleton__bar--review-stop-city,
+    .page-skeleton__bar--review-trip-title,
+    .page-skeleton__bar--review-package-title,
+    .page-skeleton__bar--review-vehicle-time-label,
+    .page-skeleton__bar--review-vehicle-time-value,
+    .page-skeleton__bar--review-package-route-label,
+    .page-skeleton__bar--review-package-route {
+      @apply mx-0;
+    }
+
+    .page-skeleton__bar--review-vehicle-name {
+      @apply ml-0;
+    }
+
+    .page-skeleton__bar--review-capacity-text {
+      @apply w-44;
+    }
+
+    &__meta {
+      @apply justify-start;
+    }
+  }
+
+  .checkout-skeleton {
+    .checkout-trip__vehicle-title-row {
+      @apply w-full min-w-0;
+    }
+
+    .page-skeleton__bar--review-vehicle-time-label,
+    .page-skeleton__bar--review-vehicle-time-value,
+    .page-skeleton__bar--checkout-contact-name,
+    .page-skeleton__bar--checkout-contact-meta {
+      @apply mx-0;
+    }
+
+    .checkout-trip__group,
+    .checkout-trip__chips {
+      @apply items-start;
+    }
+
+    .checkout-trip__booking {
+      @apply items-start;
+    }
+
+    .checkout-trip__booking-left {
+      @apply justify-start;
+    }
+
+    .checkout-trip__booking-contact {
+      @apply items-start text-left;
+    }
+  }
+}
+
+.checkout-skeleton {
+  @apply pointer-events-none select-none text-left;
+
+  .review-vehicle {
+    @apply text-left;
+  }
+
+  .review-vehicle__card,
+  .review-vehicle__info {
+    @apply items-start text-left;
+  }
+
+  .review-vehicle__capacities,
+  .review-vehicle__chips {
+    @apply justify-start;
+  }
+
+  .checkout-trip__vehicle-title-row {
+    @apply w-full min-w-0;
+  }
+
+  &__meta {
+    @apply flex flex-wrap items-center justify-center gap-2;
+
+    @include up(768px) {
+      @apply justify-start;
+    }
+  }
+
+  &__lock {
+    @apply border-[#c4c4c4]/80 bg-transparent;
+  }
+
+  &__time {
+    @apply border-[#c4c4c4]/80 bg-transparent;
+  }
+
+  &__time-copy {
+    @apply flex min-w-0 flex-1 flex-col gap-2;
+  }
+
+  &__booking-icon-wrap {
+    @apply border-[#c4c4c4]/80 bg-transparent;
+  }
+
+  &__fare-toggle {
+    @apply flex w-full items-center justify-between gap-3 border-0 bg-transparent p-0;
+  }
+
+  &__promo {
+    @apply w-full min-w-0;
+  }
+
+  .review-payment__method-divider,
+  .review-payment__divider {
+    @apply border-border-divider;
+  }
+}

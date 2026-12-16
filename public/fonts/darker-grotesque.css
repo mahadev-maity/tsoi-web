@@ -1,0 +1,8 @@
+/* Self-hosted Darker Grotesque — latin subset, weights 300–900. */
+@font-face {
+  font-family: 'Darker Grotesque';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/darker-grotesque/darker-grotesque-latin.woff2') format('woff2');
+}

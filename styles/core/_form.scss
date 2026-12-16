@@ -1,0 +1,164 @@
+@use "../partials/utilities";
+@use "../partials/mixins" as *;
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.form-group {
+  @apply w-full relative pb-4 mb-3.5;
+  label {
+    @apply text-base leading-tight font-semibold text-black font-sans;
+    @apply inline-block mb-2.5 capitalize;
+    sup {
+      @apply text-primary text-lg leading-3;
+      @apply top-0.5;
+    }
+  }
+  a.icon-block {
+    @apply absolute right-6 top-[45px] cursor-pointer;
+    svg {
+      @apply size-[21px] fill-gray-600;
+    }
+  }
+}
+
+.formcontrol {
+  @apply relative bg-white border border-solid border-gray-400;
+  @apply h-[55px] w-full rounded-[15px] py-3 pl-[22px] pr-[18px];
+  @apply text-md leading-[1.1] font-normal font-sans text-secondary;
+  @include transition;
+  &::-webkit-input-placeholder {
+    @include input-placeholder;
+  }
+  &::-moz-placeholder {
+    @include input-placeholder;
+  }
+  &::-ms-input-placeholder {
+    @include input-placeholder;
+  }
+  &::placeholder {
+    @include input-placeholder;
+  }
+  &::-webkit-autofill {
+    @include input-placeholder;
+    @include autofill;
+  }
+  &::-webkit-autofill:focus {
+    @include input-placeholder;
+    @include autofill;
+  }
+  &:disabled,
+  &.disabled {
+    @apply bg-disabled border-gray-600 pointer-events-none cursor-not-allowed!;
+  }
+  &:read-only {
+    @apply bg-disabled border-gray-600 pointer-events-none cursor-not-allowed;
+  }
+}
+.textarea-wrapper {
+  @apply h-[160px];
+}
+.formcontrol-textarea {
+  @apply relative bg-white border border-solid border-gray-400;
+  @apply size-full rounded-[15px] pt-4 pb-3 pl-[18px] pr-[18px] resize-none;
+  @apply text-md leading-5 font-normal font-sans text-secondary;
+  @include transition;
+  &::-webkit-input-placeholder {
+    @include input-placeholder;
+  }
+  &::-moz-placeholder {
+    @include input-placeholder;
+  }
+  &::-ms-input-placeholder {
+    @include input-placeholder;
+  }
+  &::placeholder {
+    @include input-placeholder;
+  }
+  &::-webkit-autofill {
+    @include input-placeholder;
+    @include autofill;
+  }
+  &::-webkit-autofill:focus {
+    @include input-placeholder;
+    @include autofill;
+  }
+  &:disabled,
+  &.disabled {
+    @apply bg-disabled border-gray-600 cursor-not-allowed;
+  }
+  &:read-only {
+    @apply bg-disabled border-gray-600 cursor-not-allowed;
+  }
+}
+.formcontrol:focus,
+.formcontrol-textarea:focus {
+  @include property("outline", none, true);
+}
+.invalid-control {
+  .formcontrol,
+  .formcontrol-textarea,
+  .review-traveller__input {
+    @apply border-red!;
+  }
+}
+.error-message {
+  @apply absolute right-0 -bottom-1;
+  @apply w-full h-auto text-right animate-[validationFadeIn_0.3s_ease-in-out];
+  p {
+    @apply text-md leading-none text-red font-normal font-sans my-0 normal-case!;
+  }
+}
+
+@include up(768px) {
+  .form-group label {
+    @apply text-xl;
+  }
+}
+
+@keyframes validationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.switch {
+  @apply relative inline-block w-[51px] h-[31px];
+  @apply mb-0!;
+  input {
+    @apply opacity-0 size-0;
+  }
+}
+.slider {
+  @apply absolute cursor-pointer inset-0;
+  @apply bg-red;
+  @include transition;
+  &::before {
+    @apply empty-content absolute size-[27px] left-0.5 bottom-0.5 bg-white;
+    @include transition;
+  }
+  &.round {
+    @apply rounded-[34px];
+    &:before {
+      @apply rounded-full;
+    }
+  }
+}
+input:checked + .slider {
+  @apply bg-[#0786be];
+}
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}

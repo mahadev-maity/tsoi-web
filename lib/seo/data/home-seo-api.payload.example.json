@@ -1,0 +1,17 @@
+{
+  "page_key": "home",
+  "path": "/",
+  "title": "TSOI | Chauffeur-Driven Car Rental Across India",
+  "description": "Book chauffeur-driven outstation trips, local rentals, airport transfers, and travel packages with TSOI.",
+  "keywords": "chauffeur-driven car rental, outstation trips, local rentals, airport transfers, travel packages, TSOI",
+  "indexable": true,
+  "open_graph": {
+    "title": "TSOI — Book Chauffeur-Driven Rides in India",
+    "description": "Outstation, local rental, airport transfers, and packages across India.",
+    "image": "https://customer-web-dev.bharatkarwaan.com/images/seo/home-og.webp",
+    "image_alt": "TSOI chauffeur-driven car rental"
+  },
+  "on_page": {
+    "h1": "TSOI — Chauffeur-driven car rental across India"
+  }
+}

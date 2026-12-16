@@ -1,0 +1,221 @@
+/*
+ * Shared design tokens for Tailwind @apply (referenced by route CSS bundles).
+ * Loaded from globals.scss for the main bundle; route *.css files @reference this file.
+ */
+@theme {
+  --spacing: 0.4rem;
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-display: var(--font-grotesque), "Darker Grotesque", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-brand: #ef6d30;
+  --color-brand-soft: #f8814a;
+  --color-primary: #ff6f29;
+  --color-primary-100: #ea540b;
+  --color-primary-200: #ff8a50;
+  --color-primary-300: #fff7f0;
+  --color-primary-400: #ffe3d5;
+  --color-primary-500: #f3e1da;
+  --color-primary-600: #ffc36a;
+  --color-secondary: #1b1f3b;
+  --color-secondary-100: #10184b;
+  --color-gray: #8e8e8e;
+  --color-gray-100: #1d2a54;
+  --color-gray-200: #4f4f4f;
+  --color-gray-300: #8e8e8e;
+  --color-gray-400: #bdbdbd;
+  --color-gray-500: #8e96b0;
+  --color-gray-600: #a3aed0;
+  --color-gray-700: #dadada;
+  --color-gray-800: #e5e7eb;
+  --color-gray-900: #f1f5f9;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #155dfc;
+  --color-pink: #f3e8ff;
+  --color-green: #01c2a8;
+  --color-green-100: #15803d;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #10b981;
+  --color-green-400: #d1fae5;
+  --color-green-500: #059669;
+  --color-green-600: #dcfce7;
+  --color-green-700: #16a34a;
+  --color-yellow: #ffedd5;
+  --color-yellow-100: #ffedd4;
+  --color-orange: #ffa500;
+  --color-purple: #9810fa;
+  --color-red: #ff3d3d;
+  --color-red-100: #b91c1c;
+  --color-red-200: #fee2e2;
+  --color-error: #fecbb6;
+  --color-disabled: #f6f6f6;
+
+  --color-accent: #fea116;
+  --color-accent-100: #e89410;
+  --color-accent-light: #ffdba6;
+  --color-accent-pale: #ffd698;
+  --color-accent-badge: #ffd89d;
+  --color-accent-link: #f8990b;
+  --color-accent-legal: #df8908;
+
+  /* CMS content link — same gold as the admin theme `primary` token. */
+  --color-content-link: #eba236;
+  --color-content-link-hover: #d4891c;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f4;
+  --color-surface-soft: #f0f0f0;
+  --color-surface-disabled: #f2f2f2;
+  --color-surface-warm: #fff5f3;
+  --color-surface-cream: #fff5e5;
+  --color-surface-cyan: #edfeff;
+  --color-surface-green: #e5efe7;
+  --color-surface-blue: #ecf1ff;
+  --color-surface-sky: #eaf5ff;
+
+  --color-text: #112211;
+  --color-text-primary: #161616;
+  --color-text-secondary: #454545;
+  --color-text-body: #3e3e3e;
+  --color-text-muted: #4f4f4f;
+  --color-text-subtle: #575757;
+  --color-text-quiet: #585858;
+  --color-text-excerpt: #4c5052;
+  --color-text-disabled: #a4a4a4;
+  --color-text-success: #10970e;
+
+  --color-border: #a6a6a6;
+  --color-border-soft: #e3e3e3;
+  --color-border-social: #e9e9e9;
+  --color-border-otp: #c6c6c6;
+  --color-border-light: #ddd;
+  --color-border-muted: #979797;
+  --color-border-warm: #f3d3cc;
+  --color-border-cyan: #c1e7e9;
+  --color-border-green: #c1d0c4;
+  --color-border-blue: #b2c0e9;
+  --color-border-100: #d4d4d4;
+  --color-border-dialog: #cbcbcb;
+  --color-border-divider: #e7e7e7;
+  --color-border-control: #999999;
+  --color-border-disabled: #d2d2d2;
+  --color-border-sky: #bfd7ec;
+  --color-border-accent: #ffcf86;
+  --color-border-track: #d9d9d9;
+  --color-border-field: #bfbfbf;
+  --color-border-strong: #484848;
+  --color-border-pale: #e2e2e2;
+  --color-border-mid: #b8b8b8;
+  --color-border-button: #d7d7d7;
+  --color-border-load: #8f8f8f;
+
+  --color-icon-warm: #ffddd7;
+  --color-icon-cyan: #c5eff1;
+  --color-icon-green: #cbdecf;
+  --color-icon-blue: #d2ddfb;
+  --color-dark: #191919;
+  --color-bullet: #9f9f9f;
+  --color-ai-header: #ffdca9;
+  --color-ai-empty: #f5fafe;
+  --color-ai-empty-border: #d2e0eb;
+  --color-ai-date: #656565;
+  --color-ai-expert-icon: #eeeeee;
+  --color-ai-composer: #f2f4f7;
+
+  --text-xxs: 1rem;
+  --text-xxs--line-height: 1.4rem;
+  --text-xss: 1.1rem;
+  --text-xss--line-height: 1.4rem;
+  --text-xs: 1.2rem;
+  --text-xs--line-height: 1.6rem;
+  --text-sm: 1.3rem;
+  --text-sm--line-height: 1.8rem;
+  --text-md: 1.4rem;
+  --text-md--line-height: 2rem;
+  --text-label: 1.5rem;
+  --text-label--line-height: 2.2rem;
+  --text-base: 1.6rem;
+  --text-base--line-height: 2.4rem;
+  --text-lg: 1.8rem;
+  --text-lg--line-height: 2.8rem;
+  --text-xl: 2rem;
+  --text-xl--line-height: 2.8rem;
+  --text-1xl: 2.2rem;
+  --text-1xl--line-height: 3rem;
+  --text-2xl: 2.4rem;
+  --text-2xl--line-height: 3.2rem;
+  --text-2_5xl: 2.7rem;
+  --text-2_5xl--line-height: 3.4rem;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 3.6rem;
+  --text-4xl: 3.6rem;
+  --text-4xl--line-height: 4rem;
+  --text-5xl: 4.8rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 6rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 7.2rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 9.6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 12.8rem;
+  --text-9xl--line-height: 1;
+
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+  --leading-2: 1rem;
+  --leading-3: 1.2rem;
+  --leading-4: 1.6rem;
+  --leading-5: 2rem;
+  --leading-6: 2.4rem;
+  --leading-7: 2.8rem;
+  --leading-8: 3.2rem;
+  --leading-9: 3.6rem;
+  --leading-10: 4rem;
+
+  --radius-xs: 0.2rem;
+  --radius-sm: 0.3rem;
+  --radius: 0.4rem;
+  --radius-md: 0.6rem;
+  --radius-lg: 0.8rem;
+  --radius-xl: 1.2rem;
+  --radius-2xl: 1.6rem;
+  --radius-3xl: 2.4rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --shadow-auth-form-shadow: 0px 0px 1px 0px rgb(39 39 39 / 0.25);
+
+  --max-width-xs: 32rem;
+  --max-width-sm: 38.4rem;
+  --max-width-md: 44.8rem;
+  --max-width-lg: 51.2rem;
+  --max-width-xl: 57.6rem;
+  --max-width-2xl: 67.2rem;
+  --max-width-3xl: 76.8rem;
+  --max-width-4xl: 89.6rem;
+  --max-width-5xl: 102.4rem;
+  --max-width-6xl: 115.2rem;
+  --max-width-7xl: 128rem;
+}
+
+@utility empty-content {
+  content: "";
+}
+
+@utility h-1 {
+  height: 1px;
+}
+
+@utility text-2\.5xl {
+  font-size: 2.7rem;
+  line-height: 3.4rem;
+}

@@ -1,0 +1,963 @@
+# TSOI — UI Guidelines
+
+> **Source:** TSOI Website Developer UI Guidelines, Version 2.0, 09 September 2026.
+>
+> This document converts the supplied UI guideline into a practical developer reference. The design rules, values, ratios, breakpoints, and component guidance are taken from the supplied PDF.
+
+---
+
+## 1. Core Principle
+
+### One System, Many Pages
+
+Use one consistent design system across the entire website.
+
+Reuse the same:
+
+- Global container
+- Spacing tokens
+- Typography hierarchy
+- Card geometry
+- Image ratios
+- Responsive rules
+- Colors
+- Component sizing
+
+Internal pages may have different information architecture, but they should **not** introduce random:
+
+- Font sizes
+- Border radii
+- Padding values
+- Section gaps
+
+When a new page needs a different composition:
+
+> **Change the layout, not the design language.**
+
+The homepage is the visual benchmark for the rest of the website.
+
+---
+
+# 2. Global Container
+
+Use one global container throughout the website.
+
+| Device  | Page Padding |         Content |
+| ------- | -----------: | --------------: |
+| Mobile  |         16px | Viewport − 32px |
+| Tablet  |         24px | Viewport − 48px |
+| Desktop |         32px |      Max 1280px |
+
+Content should remain centered.
+
+### CSS — Mobile First
+
+```scss
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-inline: 32px;
+  }
+}
+```
+
+---
+
+# 3. Responsive Breakpoints
+
+Use these layout breakpoints from the guideline:
+
+| Screen           | Layout  |
+| ---------------- | ------- |
+| `< 768px`        | Mobile  |
+| `768px – 1199px` | Tablet  |
+| `≥ 1200px`       | Desktop |
+
+### Grid behaviour
+
+- Mobile: 1 column or carousel
+- Tablet: 2 columns
+- Desktop: 4 columns
+
+### CSS — Mobile First
+
+```scss
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+```
+
+The guideline allows desktop grid gaps of 16–20px. Use 16px as the quick-reference default unless the design specifies otherwise.
+
+---
+
+# 4. Spacing System
+
+The UI uses an 8-point spacing system.
+
+| Token | Value | Typical Use                  |
+| ----- | ----: | ---------------------------- |
+| XS    |   4px | Fine alignment / icon nudges |
+| S     |   8px | Icon ↔ text / compact gaps   |
+| SM    |  12px | Small internal spacing       |
+| MD    |  16px | Card padding / grid gaps     |
+| LG    |  24px | Heading ↔ content            |
+| XL    |  32px | Content groups               |
+| 2XL   |  40px | Large internal separation    |
+| 3XL   |  48px | Section padding              |
+| 4XL   |  64px | Major section separation     |
+| 5XL   |  80px | Large desktop breathing room |
+
+The most frequently used values are:
+
+```text
+16px
+24px
+32px
+48px
+64px
+```
+
+---
+
+# 5. Element-to-Element Spacing
+
+## Mobile
+
+| Relationship                 | Spacing |
+| ---------------------------- | ------: |
+| Heading → Subtitle           |  6–10px |
+| Subtitle → Content           | 16–24px |
+| Heading → Content            | 16–24px |
+| Card → Card                  | 12–16px |
+| Major section → Next section | 24–32px |
+| Paragraph → Paragraph        | 10–14px |
+
+## Tablet
+
+| Relationship                 | Spacing |
+| ---------------------------- | ------: |
+| Heading → Subtitle           |  8–12px |
+| Subtitle → Content           | 20–24px |
+| Heading → Content            | 20–24px |
+| Card → Card                  |    16px |
+| Major section → Next section | 40–48px |
+| Paragraph → Paragraph        | 12–16px |
+
+## Desktop
+
+| Relationship                 | Spacing |
+| ---------------------------- | ------: |
+| Heading → Subtitle           |  8–12px |
+| Subtitle → Content           | 24–32px |
+| Heading → Content            | 24–32px |
+| Card → Card                  | 16–20px |
+| Major section → Next section | 48–64px |
+| Paragraph → Paragraph        | 12–16px |
+
+---
+
+# 6. Section Spacing
+
+The PDF defines section-specific spacing.
+
+## Mobile
+
+| Section              | Spacing |
+| -------------------- | ------: |
+| Hero / Search        | 16–24px |
+| Why Choose Us        | 24–32px |
+| Fleet                | 24–32px |
+| About / Introduction |    32px |
+| Travel Services      | 24–32px |
+| Cities               | 24–32px |
+| Reviews              |    32px |
+| India Data / SEO     |    32px |
+| FAQ                  |    32px |
+| CTA Banner           | 24–32px |
+| Footer               | 32–40px |
+
+## Tablet
+
+| Section              | Spacing |
+| -------------------- | ------: |
+| Hero / Search        | 20–28px |
+| Why Choose Us        | 32–40px |
+| Fleet                | 32–40px |
+| About / Introduction | 40–48px |
+| Travel Services      | 32–40px |
+| Cities               | 32–40px |
+| Reviews              | 40–48px |
+| India Data / SEO     | 40–48px |
+| FAQ                  | 40–48px |
+| CTA Banner           | 32–40px |
+| Footer               | 40–48px |
+
+## Desktop
+
+| Section              | Spacing |
+| -------------------- | ------: |
+| Hero / Search        | 24–32px |
+| Why Choose Us        | 40–48px |
+| Fleet                | 40–48px |
+| About / Introduction | 48–56px |
+| Travel Services      | 40–48px |
+| Cities               | 40–48px |
+| Reviews              | 48–56px |
+| India Data / SEO     | 48–56px |
+| FAQ                  | 48–56px |
+| CTA Banner           | 40–48px |
+| Footer               | 48–56px |
+
+---
+
+# 7. Component Padding
+
+## Standard Card
+
+- Mobile: 12–14px
+- Desktop: 16px
+
+## Compact Card
+
+- Mobile: 12px
+- Desktop: 12–16px
+
+## Search Panel
+
+- Mobile: 12–16px
+- Desktop: 16–20px
+
+## Input
+
+- Mobile horizontal padding: 12px
+- Desktop horizontal padding: 12–14px
+- Height: 44–48px
+
+## Button
+
+- Mobile horizontal padding: 16px
+- Desktop horizontal padding: 16–20px
+- Height: 40–44px
+
+## Large CTA
+
+- Mobile horizontal padding: 18px
+- Desktop horizontal padding: 20–24px
+- Height: 44–48px
+
+## FAQ Item
+
+- Mobile padding: 12–14px
+- Desktop padding: 14–16px
+- Minimum height: 48–52px
+
+## Footer Columns
+
+- Desktop gap: 40–64px
+- Mobile: stack vertically
+
+---
+
+# 8. Border Radius
+
+| Component            |  Radius |
+| -------------------- | ------: |
+| Small card           |     8px |
+| Standard card        | 10–12px |
+| Large banner / image | 12–16px |
+| Button               |     8px |
+| Pill                 | 20–24px |
+| Search panel         | 10–12px |
+
+### Quick Reference
+
+```scss
+$radius-small: 8px;
+$radius-standard: 10px; // guideline range: 10–12px
+$radius-large: 12px; // guideline range: 12–16px
+$radius-pill: 20px; // guideline range: 20–24px
+```
+
+These variables represent the guideline's ranges. Use the exact Figma measurement when a deliberate component-specific value is provided.
+
+---
+
+# 9. Typography
+
+## Quick Reference
+
+| Element    |    Size |
+| ---------- | ------: |
+| H1         | 36–42px |
+| H2         | 20–24px |
+| Body       | 13–14px |
+| Small text | 11–12px |
+| Button     | 12–13px |
+
+The guideline says typography should follow the defined hierarchy and that extremely small mockup text should not simply be reproduced.
+
+---
+
+# 10. Images
+
+Images should feel editorial and premium.
+
+### General rules
+
+- Never stretch images.
+- Never squash images.
+- Use controlled cropping.
+- Use consistent media height within the same card family.
+- Use responsive image assets.
+- Do not serve the largest desktop asset to every device.
+- Keep image radius consistent with the parent card.
+- Preserve important visual features when cropping vehicle images.
+
+### Image Ratios
+
+| Use Case              | Ratio                 |
+| --------------------- | --------------------- |
+| Fleet / Vehicle Cards | 4:3                   |
+| Service Cards         | ~4:3                  |
+| City Cards            | ~16:9                 |
+| Review Thumbnails     | 1:1                   |
+| Large Content Banner  | 16:9 / design-defined |
+| Blog Listing          | ~4:3                  |
+| Blog Detail Hero      | 16:9 preferred        |
+
+### Example
+
+```scss
+.vehicle-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.vehicle-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+```
+
+---
+
+# 11. Header
+
+## Mobile
+
+- Height: 56–64px
+- Container padding: 16px
+- Navigation gap: 16px
+
+## Desktop
+
+- Height: 64–72px
+- Container padding: 32px
+- Navigation gap: 20–28px
+
+### Mobile-first CSS
+
+```scss
+.header {
+  min-height: 56px;
+}
+
+.header__nav {
+  gap: 16px;
+}
+
+@media (min-width: 1200px) {
+  .header {
+    min-height: 64px;
+  }
+
+  .header__nav {
+    gap: 20px;
+  }
+}
+```
+
+---
+
+# 12. Search / Booking Panel
+
+The search panel is a dominant functional element below navigation.
+
+### Rules
+
+- Keep it visually distinct from the page background.
+- Maintain clear field separation.
+- Use a 10–12px radius.
+- Input height: 44–48px.
+- Search button: 44–48px.
+
+### Mobile-first CSS
+
+```scss
+.search-panel {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.search-panel__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-panel input {
+  min-height: 44px;
+}
+
+.search-panel button {
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .search-panel {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .search-panel {
+    padding: 16px;
+  }
+
+  .search-panel__fields {
+    flex-direction: row;
+    gap: 12px;
+  }
+}
+```
+
+---
+
+# 13. Responsive Behaviour
+
+## Mobile: `< 768px`
+
+- Minimum page padding: 16px.
+- Use 1-column layouts where appropriate.
+- Use horizontal carousels for card-heavy sections where a one-column stack becomes unnecessarily long.
+- Stack desktop text/image compositions.
+- Preserve reading order:
+  1. Title
+  2. Supporting copy
+  3. CTA
+  4. Details / media
+- Prefer `min-height` instead of fixed heights for text-heavy blocks.
+
+## Tablet: `768px – 1199px`
+
+- Use 24px outer padding.
+- Use 2-column grids.
+- Stack compositions where necessary.
+- Maintain the same design system.
+
+## Desktop: `≥ 1200px`
+
+- Maximum container width: 1280px.
+- Use 32px outer padding.
+- Use 4-column grids where designed.
+- Use wider section spacing.
+
+---
+
+# 14. Mobile-First Grid Example
+
+Start with mobile and add larger layouts at larger breakpoints.
+
+```scss
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+```
+
+---
+
+# 15. Mobile-First Card Example
+
+```scss
+.card {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+@media (min-width: 1200px) {
+  .card {
+    padding: 16px;
+    border-radius: 10px;
+  }
+}
+```
+
+---
+
+# 16. Mobile-First Section Example
+
+```scss
+.section {
+  padding-block: 24px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .section {
+    padding-block: 48px;
+  }
+}
+```
+
+Use the section-specific values from the section-spacing table when implementing a specific homepage section.
+
+---
+
+# 17. Homepage Component Families
+
+The homepage establishes the visual rhythm.
+
+| Section                       | Developer Rule                                             |
+| ----------------------------- | ---------------------------------------------------------- |
+| Header + Navigation           | 64–72px desktop header; 32px desktop container padding     |
+| Search / Booking              | 16–20px desktop padding; 44–48px fields                    |
+| Why Choose Us                 | Equal-height compact feature cards                         |
+| Fleet                         | Consistent landscape media; carousel at constrained widths |
+| About / Redefining Car Rental | Large rounded image + content panel                        |
+| Travel Services               | Four image-led cards with clear labels                     |
+| Cities We Cover               | Consistent landscape destination cards                     |
+| Reviews                       | Rating summary + equal-rhythm review cards                 |
+| Service Link Directory        | Multi-column desktop; stack responsively                   |
+| India Data                    | Two-column editorial content desktop; stack mobile         |
+| FAQ                           | Image/support panel + accordion; stack responsively        |
+| CTA                           | Large rounded promotional banner                           |
+| Footer                        | Dark surface; multi-column links; 48–56px top padding      |
+
+---
+
+# 18. Internal Page Structures
+
+## Vehicle Listing
+
+```text
+Container
+→ Title / Search Summary
+→ Filter / Sort
+→ Vehicle Grid
+```
+
+## Vehicle Detail
+
+```text
+Media
++
+Booking Information
+```
+
+Use a balanced two-column desktop composition.
+
+## Package / Service Detail
+
+Use the same heading hierarchy and 48–64px major section rhythm.
+
+## Checkout
+
+```text
+Trip Summary
+→ Vehicle / Package
+→ Traveller
+→ Payment
+→ Fare Breakdown
+```
+
+## Booking Confirmation
+
+```text
+Strong Confirmation
+→ Booking Details
+→ Payment Status
+→ Next Actions
+```
+
+## FAQ
+
+- Accordion rows
+- 48–52px minimum row height
+- 8px gaps
+
+## Blog Listing
+
+Reuse:
+
+- Same image ratio
+- Same title hierarchy
+- Same grid gap
+
+## Blog Detail
+
+- Restrained reading width
+- Hero media within article column
+
+## Account / Profile
+
+- Consistent cards
+- 16px internal padding
+- 24–32px group gaps
+
+---
+
+# 19. Colours
+
+| Role           | Value     |
+| -------------- | --------- |
+| Primary Orange | `#FEA116` |
+| Black          | `#000000` |
+| White          | `#FFFFFF` |
+| Light Orange   | `#FFDBA6` |
+| Light Neutral  | `#F6F7F8` |
+| Gray 200       | `#E5E7EB` |
+| Gray 700       | `#707F8C` |
+| Gray 900       | `#2E353B` |
+| Blue           | `#4E7DFF` |
+| Teal           | `#48AFB5` |
+| Green          | `#44704D` |
+
+### Orange usage
+
+Use orange primarily for meaningful actions:
+
+- Primary CTA
+- Active states
+- Highlights
+
+This keeps the CTA hierarchy clear across booking, payment and content pages.
+
+---
+
+# 20. CSS Variables
+
+The guideline provides the following visual values. They can be represented as CSS variables:
+
+```scss
+:root {
+  --color-primary: #fea116;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-light-orange: #ffdba6;
+  --color-light-neutral: #f6f7f8;
+  --color-gray-200: #e5e7eb;
+  --color-gray-700: #707f8c;
+  --color-gray-900: #2e353b;
+  --color-blue: #4e7dff;
+  --color-teal: #48afb5;
+  --color-green: #44704d;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+
+  --container-max-width: 1280px;
+
+  --page-padding-mobile: 16px;
+  --page-padding-tablet: 24px;
+  --page-padding-desktop: 32px;
+}
+```
+
+---
+
+# 21. Mobile-First Base Styles
+
+A practical base layer following the guideline:
+
+```scss
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #2e353b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.section {
+  padding-block: 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .section {
+    padding-block: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+}
+```
+
+> The generic `.section` values above are a base example. For homepage implementation, use the section-specific spacing defined earlier in this document.
+
+---
+
+# 22. Accessibility / State Geometry
+
+Component geometry should remain consistent across:
+
+- Hover
+- Focus
+- Active
+- Disabled
+- Loading
+- Error
+
+Do not change the component's overall geometry unnecessarily when changing state.
+
+Buttons and inputs should remain at least approximately 40–44px high according to the QA guidance.
+
+---
+
+# 23. Developer QA Checklist
+
+Before considering a page complete, check:
+
+### Container
+
+- [ ] Desktop container does not exceed 1280px.
+- [ ] Desktop page padding is 32px.
+- [ ] Tablet page padding is 24px.
+- [ ] Mobile page padding is 16px.
+
+### Spacing
+
+- [ ] Major desktop section gaps are 48–64px.
+- [ ] Major mobile section gaps are 24–32px.
+- [ ] Desktop card gaps are 16–20px.
+- [ ] Mobile card gaps are 12–16px.
+- [ ] Existing spacing tokens are used before creating arbitrary values.
+
+### Components
+
+- [ ] Inputs/buttons are at least approximately 40–44px high.
+- [ ] Card geometry is consistent.
+- [ ] Radius values follow the component rules.
+- [ ] Component states retain the same geometry.
+
+### Typography
+
+- [ ] Typography follows the defined hierarchy.
+- [ ] Extremely small mockup text has not been copied blindly.
+
+### Images
+
+- [ ] Images are not stretched or squashed.
+- [ ] Correct component-family aspect ratio is used.
+- [ ] Cards in the same row have consistent media height.
+- [ ] Vehicle image cropping preserves important vehicle features.
+- [ ] Responsive image assets are used.
+
+### Responsive
+
+- [ ] Mobile layout works below 768px.
+- [ ] Tablet layout works from 768px to 1199px.
+- [ ] Desktop layout works at 1200px and above.
+- [ ] Responsive stacking preserves reading order.
+- [ ] Text-heavy areas prefer `min-height` over fixed heights.
+
+---
+
+# 24. Quick Reference
+
+```text
+CONTAINER
+Max width          1280px
+Mobile padding     16px
+Tablet padding     24px
+Desktop padding    32px
+
+BREAKPOINTS
+Mobile             < 768px
+Tablet             768px–1199px
+Desktop            ≥ 1200px
+
+GRID
+Mobile             1 column / carousel
+Tablet             2 columns
+Desktop            4 columns
+
+COMMON SPACING
+4px
+8px
+12px
+16px
+24px
+32px
+40px
+48px
+64px
+80px
+
+CARD
+Standard padding   16px desktop
+Mobile padding     12–14px
+Radius             10–12px
+
+FORM
+Input height       44–48px
+Button height      40–44px
+Large CTA height   44–48px
+
+TYPOGRAPHY
+H1                 36–42px
+H2                 20–24px
+Body               13–14px
+Small              11–12px
+Button             12–13px
+
+IMAGE
+Vehicle            4:3
+Service            ~4:3
+City               ~16:9
+Review             1:1
+Banner             16:9 / design-defined
+Blog listing       ~4:3
+Blog detail        16:9 preferred
+
+RADIUS
+Small card         8px
+Standard card      10–12px
+Large banner       12–16px
+Button             8px
+Pill               20–24px
+Search panel       10–12px
+```
+
+---
+
+# 25. Final Implementation Rule
+
+## ONE SYSTEM, MANY PAGES
+
+The homepage is the visual benchmark.
+
+Reuse:
+
+```text
+Container
+   +
+Spacing
+   +
+Typography
+   +
+Card geometry
+   +
+Image ratios
+   +
+Colours
+   +
+Responsive rules
+```
+
+For a new page:
+
+```text
+Change the layout
+       ↓
+Keep the design language
+```
+
+Exact Figma measurements take precedence when a component has a deliberate exception.

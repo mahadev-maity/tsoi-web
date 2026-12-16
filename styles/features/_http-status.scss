@@ -1,0 +1,189 @@
+@use '../partials/mixins' as *;
+
+// HTTP status (404 / 403) — mobile first; tablet from 768px; desktop lock at 1200px
+.http-status-wrapper {
+  @apply bg-surface-disabled py-8 pb-10;
+}
+
+.inner-banner .http-status__banner-code {
+  @apply m-0 font-display text-[4.8rem] font-bold leading-none tracking-[-0.04em] text-accent;
+}
+
+.inner-banner .http-status--forbidden .http-status__banner-code {
+  @apply text-red;
+}
+
+.http-status {
+  &__card {
+    @apply mx-auto w-full max-w-full rounded-[2.1rem] border border-border-dialog bg-white px-4 py-8 text-center;
+  }
+
+  &__visual {
+    @apply relative mx-auto mb-6 flex size-30 items-center justify-center;
+  }
+
+  &__code-badge {
+    @apply absolute -top-1 right-0 z-2 rounded-[1.1rem] border border-border-dialog bg-white px-2.5 py-1 font-display text-[1.8rem] font-bold leading-none text-secondary shadow-[0_8px_24px_rgba(0,0,0,0.08)];
+  }
+
+  &__icon-ring {
+    @apply flex size-full items-center justify-center rounded-full border border-border-dialog bg-surface-disabled;
+  }
+
+  &__icon {
+    @apply size-12 text-primary;
+  }
+
+  &__title {
+    @apply m-0 mb-3 font-display text-[2.4rem] font-semibold capitalize leading-tight text-black;
+  }
+
+  &__description {
+    @apply m-0 mx-auto mb-5 max-w-full font-sans text-[1.4rem] font-medium leading-7 text-text-secondary;
+  }
+
+  &__tips {
+    @apply m-0 mx-auto mb-7 max-w-full list-none space-y-2 px-0 text-left;
+
+    li {
+      @apply relative m-0 pl-7 font-sans text-[1.4rem] font-medium leading-6 text-black;
+
+      &::before {
+        content: '';
+        @apply absolute left-0 top-[0.55rem] size-2 rounded-full bg-accent;
+      }
+    }
+  }
+
+  &__actions {
+    @apply flex flex-col flex-wrap items-center justify-center gap-3;
+
+    .btn {
+      @apply w-full min-w-0;
+    }
+  }
+
+  &--not-found {
+    .http-status__icon-ring {
+      background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-disabled));
+    }
+  }
+
+  &--forbidden {
+    .http-status__icon {
+      @apply text-red;
+    }
+
+    .http-status__icon-ring {
+      background: color-mix(in srgb, var(--color-red) 8%, var(--color-surface-disabled));
+    }
+
+    .http-status__tips li::before {
+      @apply bg-red;
+    }
+  }
+}
+
+@include up(768px) {
+  .http-status-wrapper {
+    @apply py-10 pb-14;
+  }
+
+  .inner-banner .http-status__banner-code {
+    @apply text-[5.6rem];
+  }
+
+  .http-status {
+    &__card {
+      @apply max-w-180 px-8 py-10;
+    }
+
+    &__visual {
+      @apply mb-7 size-35;
+    }
+
+    &__code-badge {
+      @apply px-3 py-1.5 text-[2rem];
+    }
+
+    &__icon {
+      @apply size-14;
+    }
+
+    &__title {
+      @apply mb-3 text-[2.8rem];
+    }
+
+    &__description {
+      @apply mb-6 max-w-130 text-base;
+    }
+
+    &__tips {
+      @apply mb-8 max-w-120;
+
+      li {
+        @apply text-base;
+      }
+    }
+
+    &__actions {
+      @apply flex-row gap-4;
+
+      .btn {
+        @apply w-auto min-w-50;
+      }
+    }
+  }
+}
+
+@include up(1200px) {
+  .http-status-wrapper {
+    @apply py-14 pb-20;
+  }
+
+  .inner-banner .http-status__banner-code {
+    @apply text-[7.2rem];
+  }
+
+  .http-status {
+    &__card {
+      @apply px-10 py-12;
+    }
+
+    &__visual {
+      @apply mb-7 size-40;
+    }
+
+    &__code-badge {
+      @apply text-[2.4rem];
+    }
+
+    &__icon {
+      @apply size-14;
+    }
+
+    &__title {
+      @apply mb-4 text-[3.2rem] leading-none;
+    }
+
+    &__description {
+      @apply mb-6 text-lg leading-8;
+    }
+
+    &__tips {
+      @apply mb-10;
+
+      li {
+        @apply text-lg leading-7;
+      }
+    }
+
+    &__actions {
+      @apply gap-5;
+
+      .btn {
+        @apply min-w-55 text-lg;
+      }
+    }
+  }
+}

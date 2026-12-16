@@ -1,0 +1,498 @@
+@use '../partials/mixins' as *;
+
+// Swiper pagination — inactive gray dot, active orange pill (shared across all sliders)
+@mixin swiper-pagination-pill-bullets {
+  .swiper-pagination-bullet,
+  .auth-promo-slider__bullet {
+    margin: 0 !important;
+    width: var(--bk-swiper-bullet-size, 0.8rem) !important;
+    height: var(--bk-swiper-bullet-size, 0.8rem) !important;
+    border-radius: 50% !important;
+    background: var(--bk-swiper-bullet-inactive, #a9a9a9) !important;
+    opacity: 1 !important;
+    transform: none !important;
+    display: block;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    transition:
+      width 0.3s ease,
+      border-radius 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .swiper-pagination-bullet-active,
+  .auth-promo-slider__bullet--active {
+    width: var(--bk-swiper-bullet-active-width, 2.4rem) !important;
+    height: var(--bk-swiper-bullet-size, 0.8rem) !important;
+    border-radius: var(--bk-swiper-bullet-size, 0.8rem) !important;
+    background: var(--bk-swiper-bullet-active, #fea116) !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+// Swiper: no mouse-drag sliding (see sharedSwiperPointerOptions) — default cursor, text selection OK
+.swiper {
+  cursor: default;
+
+  .swiper-slide {
+    cursor: default;
+    user-select: text;
+  }
+}
+
+.swiper-pagination,
+.common-slider-pagination,
+.auth-promo-slider__pagination {
+  --bk-swiper-bullet-size: 0.8rem;
+  --bk-swiper-bullet-active-width: 2.4rem;
+  --bk-swiper-bullet-inactive: #a9a9a9;
+  --bk-swiper-bullet-active: #fea116;
+
+  @include swiper-pagination-pill-bullets;
+}
+
+// Listing image slider — same bullets; positioned over media
+.vehicle-list__media-pagination,
+.package-list__media-pagination,
+.review-vehicle__media-pagination {
+  &.swiper-pagination-horizontal {
+    position: absolute !important;
+    bottom: 1.4rem !important;
+    left: 50% !important;
+    right: auto !important;
+    width: auto !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
+
+.common-slider-pagination {
+  @apply static flex h-2.5 w-29.5! items-center justify-center gap-2.5;
+}
+
+@include up(768px) {
+  .swiper-pagination,
+  .common-slider-pagination,
+  .vehicle-list__media-pagination,
+  .package-list__media-pagination,
+  .review-vehicle__media-pagination,
+  .auth-promo-slider__pagination {
+    --bk-swiper-bullet-size: 1rem;
+    --bk-swiper-bullet-active-width: 3rem;
+  }
+
+  .common-slider-pagination {
+    @apply h-4;
+  }
+}
+
+.common-slider-card {
+  &:hover .common-card-media__image,
+  &:focus-within .common-card-media__image {
+    @apply scale-110;
+  }
+}
+
+.common-card-media {
+  @apply overflow-hidden;
+
+  &__image {
+    @apply transition-transform duration-500 ease-out will-change-transform;
+  }
+}
+
+.common-explore-link {
+  @apply flex items-center w-fit gap-3 font-sans text-xl font-semibold text-accent no-underline transition-colors duration-200;
+
+  &__arrow {
+    @apply size-5.5 shrink-0 text-current transition-transform duration-200 ease-out;
+  }
+
+  &:hover,
+  &:focus-visible {
+    @apply text-accent-100;
+
+    .common-explore-link__arrow {
+      @apply translate-x-1 scale-110;
+    }
+  }
+}
+
+/* Inner main banner header */
+.inner-common-haeder-top {
+  @apply relative z-30 overflow-visible bg-white border-t border-t-border-100 rounded-none;
+
+  &__inner {
+    @apply relative z-30 overflow-visible;
+
+    &.booking-filter-menus-open {
+      .inner-booking-filter.home-booking--menus-open {
+        @apply relative z-50;
+      }
+
+      .inner-common-haeder-top__ai {
+        @apply z-0 pointer-events-none;
+      }
+    }
+  }
+
+  &__ai {
+    @apply absolute right-0 left-0 -bottom-6 z-30 inline-flex mx-auto h-12 w-auto max-w-45 cursor-pointer items-center justify-center gap-2 rounded-3xl border-0 bg-accent px-4 font-sans text-lg font-bold capitalize text-black shadow-[0_0_30px_0_rgba(0,0,0,0.11)] transition-all duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply scale-[1.03] bg-accent-100 shadow-[0_0_40px_rgba(254,161,22,0.35)] outline-none;
+    }
+
+    &:hover .inner-common-haeder-top__ai-icon,
+    &:focus-visible .inner-common-haeder-top__ai-icon {
+      @apply scale-110;
+    }
+
+    &:active {
+      @apply scale-[0.98];
+    }
+  }
+
+  &__ai-icon {
+    @apply size-[2.4rem] shrink-0 text-black transition-transform duration-200;
+  }
+}
+
+/* Inner Black Banner Styles — mobile first */
+.inner-banner {
+  @apply relative overflow-visible bg-[#0c0c0c];
+
+  &__hero-inner {
+    @apply relative flex flex-col items-stretch justify-start gap-4 pt-5 pb-6;
+  }
+
+  &__hero-copy {
+    @apply flex flex-col items-center gap-2 text-center;
+  }
+
+  &__hero-title {
+    @apply m-0 font-display text-[3.6rem] font-semibold capitalize leading-none text-white;
+  }
+
+  &__hero-subtitle {
+    @apply m-0 font-display text-[1.8rem] font-semibold capitalize leading-none text-white;
+  }
+
+  &__ai {
+    @apply relative bottom-auto left-auto right-auto z-2 mx-0 mt-1 flex h-[4.8rem] w-full max-w-none cursor-pointer items-center justify-center gap-2.5 rounded-3xl border-0 bg-accent px-4 font-sans text-[1.5rem] font-bold capitalize text-black shadow-[0_0_30px_0_rgba(0,0,0,0.11)] transition-all duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply scale-[1.03] bg-accent-100 shadow-[0_0_40px_rgba(254,161,22,0.35)] outline-none;
+    }
+
+    &:hover .inner-banner__ai-icon,
+    &:focus-visible .inner-banner__ai-icon {
+      @apply scale-110;
+    }
+
+    &:active {
+      @apply scale-[0.98];
+    }
+  }
+
+  &__ai-icon {
+    @apply size-[2.4rem] shrink-0 text-black transition-transform duration-200;
+  }
+
+  &.bg-inner-banner {
+    @apply relative h-auto min-h-45 max-h-none;
+
+    .inner-banner__hero-inner {
+      @apply relative top-auto left-auto flex size-auto min-h-45 flex-col justify-center px-4 py-6;
+
+      &:before {
+        @apply absolute inset-0 z-1 empty-content;
+        background: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 100%);
+      }
+    }
+
+    .inner-banner__hero-copy {
+      @apply relative z-10 h-auto justify-center gap-3;
+
+      .inner-banner__ai {
+        @apply relative bottom-auto left-auto right-auto mt-3 w-full;
+      }
+    }
+
+    .bg-common-banner {
+      @apply absolute inset-0 size-full;
+
+      img {
+        @apply size-full object-cover;
+      }
+    }
+  }
+}
+
+/* App promo — mobile first; tablet from 768px; desktop lock at 1200px */
+.app-promo {
+  @apply mx-auto mt-8 flex w-full max-w-full flex-col items-center gap-5 rounded-[2rem] border border-border-dialog bg-[#fefefe] p-4 text-center;
+}
+
+.app-image-wrap,
+.app-copy,
+.app-qr {
+  @apply w-full max-w-full;
+}
+
+.app-image-wrap {
+  @apply flex min-w-0 justify-center;
+}
+
+.app-image {
+  @apply mx-auto h-40 w-full max-w-full rounded-2xl object-cover;
+}
+
+.app-copy {
+  @apply flex min-w-0 flex-none flex-col items-center gap-4 text-center;
+}
+
+.app-title {
+  @apply m-0 text-center font-display text-[3rem] font-semibold capitalize leading-7.5 text-black;
+}
+
+.app-desc {
+  @apply m-0 text-center font-sans text-[1.6rem] font-medium leading-5.5 text-black;
+}
+
+.app-cta {
+  @apply mx-auto inline-flex h-12.5 w-full max-w-full items-center justify-center rounded-[1.1rem] bg-accent px-6 py-0 font-sans text-[1.6rem] font-medium uppercase text-text no-underline transition-colors duration-200;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-accent-100;
+  }
+}
+
+.app-qr {
+  @apply relative ml-0 flex w-full min-w-0 max-w-full shrink flex-col items-center gap-4 pl-0;
+
+  figure {
+    @apply size-35 max-w-full overflow-hidden rounded-[1.4rem] border border-border-mid;
+  }
+
+  &::before {
+    @include background-image('proifile-divider.svg', no-repeat, $size: cover);
+    @apply empty-content pointer-events-none absolute -top-7 left-0 hidden h-[120%] w-px opacity-70;
+  }
+}
+
+.app-qr-image {
+  @apply size-full rounded-[1.4rem] border-0 object-cover;
+}
+
+.app-qr-caption {
+  @apply m-0 text-center font-sans text-[1.4rem] font-semibold leading-5 text-black;
+}
+
+@include up(768px) {
+  .app-promo {
+    @apply mt-10 flex-col items-stretch gap-8 rounded-[2.8rem] px-8 py-8 text-left;
+  }
+
+  .app-image {
+    @apply h-50 w-full max-w-full;
+  }
+
+  .app-copy {
+    @apply flex-none items-stretch gap-6 text-left;
+  }
+
+  .app-title {
+    @apply text-left text-[3.8rem] leading-10.5;
+  }
+
+  .app-desc {
+    @apply text-left text-lg leading-6;
+  }
+
+  .app-cta {
+    @apply mx-0 h-16 w-fit self-start px-8 text-xl;
+  }
+
+  .app-qr {
+    @apply items-start pl-0;
+
+    figure {
+      @apply size-45;
+    }
+  }
+
+  .app-qr-caption {
+    @apply text-left text-base leading-5.5;
+  }
+}
+
+@include up(1200px) {
+  .app-promo {
+    @apply mt-10 flex-row items-center gap-9 rounded-[3.5rem] px-7.5 py-8 text-left;
+  }
+
+  .app-image-wrap {
+    @apply w-auto max-w-none shrink-0 justify-start;
+  }
+
+  .app-image {
+    @apply mx-0 h-[30.7rem] w-84 max-w-none rounded-[3.1rem];
+  }
+
+  .app-copy {
+    @apply w-auto max-w-none flex-1 items-start gap-7.5 text-left;
+  }
+
+  .app-title {
+    @apply text-left text-[4.8rem] leading-[4.6rem];
+  }
+
+  .app-desc {
+    @apply text-left text-lg leading-6.75;
+  }
+
+  .app-cta {
+    @apply mx-0 h-auto w-fit px-8.75 py-5.5 text-xl;
+  }
+
+  .app-qr {
+    @apply ml-auto w-63.25 max-w-none shrink-0 items-center gap-4.5 pl-7;
+
+    figure {
+      @apply size-55.75 rounded-[1.9rem];
+    }
+
+    &::before {
+      @apply block;
+    }
+  }
+
+  .app-qr-caption {
+    @apply text-center text-base leading-5.5;
+  }
+}
+
+@include up(768px) {
+  .inner-common-haeder-top {
+    &__ai {
+      @apply right-0 left-auto -bottom-6 mx-0 h-[4.8rem] w-auto max-w-none justify-start gap-2 rounded-[2.8rem] px-3.5 text-base;
+    }
+
+    &__ai-icon {
+      @apply h-[2.4rem] w-6;
+    }
+  }
+
+  .inner-banner {
+    @apply max-h-33.75;
+
+    &__hero-inner {
+      @apply flex-row items-start justify-between gap-6 pt-6 pb-7;
+    }
+
+    &__hero-copy {
+      @apply items-start gap-2.5 text-left;
+    }
+
+    &__hero-title {
+      @apply text-[4.8rem] leading-11;
+    }
+
+    &__hero-subtitle {
+      @apply text-[2.2rem] leading-7;
+    }
+
+    &__ai {
+      @apply absolute left-auto right-0 -bottom-6 mx-0 mt-0 h-[5.6rem] w-50 max-w-none gap-3 rounded-[2.8rem] px-5 text-lg;
+    }
+
+    &__ai-icon {
+      @apply size-7.5;
+    }
+
+    &.bg-inner-banner {
+      @apply h-55 min-h-55 max-h-55;
+
+      .inner-banner__hero-inner {
+        @apply absolute top-0 left-0 size-full px-0 py-0;
+      }
+
+      .inner-banner__hero-copy {
+        @apply h-full;
+
+        .inner-banner__ai {
+          @apply absolute -bottom-6.5 left-auto right-0 mt-0 w-50;
+        }
+      }
+
+      .bg-common-banner {
+        @apply relative inset-auto size-full;
+      }
+    }
+  }
+}
+
+@include up(1200px) {
+  .inner-common-haeder-top {
+    &__ai {
+      @apply -bottom-10 h-17.5 w-66.5 max-w-none justify-center gap-4 rounded-[3.5rem] px-0 text-[2.4rem] left-auto right-0;
+    }
+
+    &__ai-icon {
+      @apply size-9;
+    }
+  }
+  .inner-banner {
+    @apply max-h-37.5;
+
+    &__hero-inner {
+      @apply flex-row items-start justify-between gap-8 pt-5.5 pb-7;
+    }
+
+    &__hero-copy {
+      @apply gap-3;
+    }
+
+    &__hero-title {
+      @apply text-[6.4rem] leading-[5.6rem];
+    }
+
+    &__hero-subtitle {
+      @apply text-[2.8rem] leading-8;
+    }
+
+    &__ai {
+      @apply absolute left-auto right-0 -bottom-7 mx-0 mt-0 h-17.5 w-66.5 gap-4 rounded-[3.5rem] px-0 text-[2.4rem];
+    }
+
+    &__ai-icon {
+      @apply size-9;
+    }
+
+    &.bg-inner-banner {
+      @apply h-62.5 min-h-62.5 max-h-62.5;
+
+      .inner-banner__hero-inner {
+        @apply absolute top-0 left-0 size-full px-0 py-0;
+      }
+
+      .inner-banner__hero-copy {
+        @apply h-full;
+
+        .inner-banner__ai {
+          @apply absolute -bottom-9 left-auto right-0 mt-0 w-66.5;
+        }
+      }
+    }
+  }
+}

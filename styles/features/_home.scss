@@ -1,0 +1,18 @@
+@use '../partials/mixins' as *;
+
+// Home, header, and footer sizes are rem values written for a 10px root.
+// The legacy desktop root (0.534vw) would scale that frame on every width.
+// The page scrolls inside OverlayScrollbars, so the document gutter would only inset it.
+html:has(.home-page) {
+  scrollbar-gutter: auto;
+
+  body {
+    scrollbar-gutter: auto;
+  }
+}
+
+@include up(1200px) {
+  html:has(.home-page) {
+    font-size: 62.5%;
+  }
+}

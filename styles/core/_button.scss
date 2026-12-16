@@ -1,0 +1,36 @@
+@use '../partials/mixins' as *;
+
+.btn {
+  @include transition;
+  @include rounded(12);
+  @apply select-none cursor-pointer;
+  @apply pt-[11px] pb-[9px] px-[34px];
+  @include property('min-width', 75px);
+  @include flex-all(flex, center, center);
+  @apply h-[55px] text-center whitespace-normal;
+  @apply border border-solid border-transparent;
+  @apply text-base leading-none font-sans font-medium capitalize;
+}
+.btn:disabled,
+.btn.disabled {
+  @apply cursor-default pointer-events-none;
+  @apply bg-gray-800 border-gray-800 text-gray-500;
+}
+.btn-primary {
+  @apply bg-primary border-primary text-white;
+  &:hover {
+    @apply bg-primary-100 border-primary-100;
+  }
+}
+.btn-secondary {
+  @apply bg-secondary border-secondary text-white;
+  &:hover {
+    @apply bg-secondary-100 border-secondary-100;
+  }
+}
+.btn-secondary-outline {
+  @apply bg-white border-secondary text-secondary;
+  &:hover {
+    @apply bg-secondary-100 border-secondary-100 text-white;
+  }
+}

@@ -1,0 +1,222 @@
+@use "../partials/mixins" as *;
+
+.web-header__notification-wrap {
+  @apply relative inline-flex shrink-0;
+}
+
+.web-header__notification {
+  @apply relative flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-accent-pale bg-surface-warm p-0 text-black;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    width var(--motion-duration) var(--motion-ease),
+    height var(--motion-duration) var(--motion-ease);
+
+  &:hover,
+  &:focus-visible {
+    @apply border-accent bg-accent-light outline-none;
+  }
+
+  &:focus-visible {
+    @apply ring-2 ring-accent ring-offset-2;
+  }
+}
+
+.web-header__notification-icon {
+  @apply size-5 fill-black;
+}
+
+.web-header__notification-badge {
+  @apply absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-red px-1 font-sans text-xxs font-bold leading-none text-white;
+}
+
+.notification-dropdown__bridge {
+  @apply absolute top-full right-0 left-0 z-60 h-3;
+}
+
+.notification-dropdown {
+  @apply absolute top-full -right-14 z-70 mt-3 flex w-[min(38rem,calc(100vw-2.4rem))] flex-col overflow-hidden rounded-[2.1rem] border border-border-dialog bg-white text-left;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  animation: auth-dialog-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.notification-dropdown__header {
+  @apply flex shrink-0 items-center justify-between gap-3 border-b border-border-soft px-4 py-3.5;
+}
+
+.notification-dropdown__title {
+  @apply m-0 font-display text-2xl font-semibold leading-tight text-black;
+}
+
+.notification-dropdown__unread {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full bg-red px-2.5 py-1 font-sans text-[1.1rem] font-semibold leading-none text-white;
+}
+
+.notification-dropdown__list {
+  @apply max-h-[min(52vh,42rem)] overflow-y-auto px-2 pt-1 pb-2;
+  @include custom-scrollbar;
+}
+
+.notification-dropdown__status {
+  @apply m-0 px-4 py-6 text-center font-sans text-base leading-snug text-text-muted;
+}
+
+.notification-dropdown__error {
+  @apply m-0 text-red;
+}
+
+.notification-dropdown__retry {
+  @apply mt-3 inline-flex h-9 cursor-pointer items-center justify-center rounded-[1rem] border border-accent bg-accent px-4 font-sans text-sm font-semibold text-black;
+
+  &:hover:not(:disabled) {
+    @apply border-accent-100 bg-accent-100;
+  }
+}
+
+.notification-dropdown__view-all {
+  @apply flex w-full shrink-0 cursor-pointer items-center justify-center border-t border-border-soft bg-white px-4 py-3.5 font-sans text-base font-semibold uppercase tracking-wide text-black;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-surface-warm outline-none;
+  }
+}
+
+.notification-item {
+  @apply flex gap-3 px-3 pt-3 pb-4 border-b border-b-transparent;
+  &:not(:last-of-type) {
+    @apply border-b-[#dbdbdb];
+  }
+  // & + & {
+  //   @apply mt-1;
+  // }
+
+  &--unread {
+    @apply bg-surface-warm;
+  }
+}
+
+.notification-item__dot {
+  @apply mt-2 size-2 shrink-0 rounded-full bg-accent;
+
+  .notification-item--unread & {
+    @apply bg-red;
+  }
+}
+
+.notification-item__body {
+  @apply min-w-0 flex-1;
+}
+
+.notification-item__title {
+  @apply m-0 font-sans text-lg font-semibold leading-snug text-black;
+}
+
+.notification-item__message {
+  @apply mt-0.5 mb-0 font-sans text-md leading-snug text-text-body;
+}
+
+.notification-item__date {
+  @apply mt-1 block font-sans text-xs leading-none text-text-muted;
+}
+
+.notifications-panel {
+  @apply flex w-full min-w-0 flex-col gap-5 text-left;
+}
+
+.notifications-panel__head {
+  @apply flex flex-col gap-3 rounded-[2.1rem] border border-border-dialog bg-white px-4 pt-3.5 pb-4.5;
+
+  @include up(768px) {
+    @apply flex-row items-center justify-between gap-4 px-6 py-6;
+  }
+}
+
+.notifications-panel__intro {
+  @apply flex min-w-0 flex-col;
+}
+
+.notifications-panel__title {
+  @apply m-0 mb-2 font-display text-[2.8rem] font-semibold capitalize leading-8 text-black;
+}
+
+.notifications-panel__desc {
+  @apply m-0 font-sans text-base font-medium leading-6 text-[#4a4a4a];
+}
+
+.notifications-panel__unread {
+  @apply inline-flex w-fit shrink-0 items-center justify-center rounded-full bg-red px-3 py-1.5 font-sans text-[1.3rem] font-semibold leading-none text-white;
+}
+
+.notifications-panel__list {
+  @apply flex w-full min-w-0 flex-col gap-3;
+}
+
+.notifications-panel__list .notification-item {
+  @apply rounded-[1.8rem] border border-border-dialog bg-white px-4 py-4;
+}
+
+.notifications-panel__list .notification-item--unread {
+  @apply border-accent-pale bg-surface-warm;
+}
+
+.notifications-panel__empty {
+  @apply m-0 flex flex-col items-center gap-4 rounded-[2.1rem] border border-border-dialog bg-white px-4 py-10 text-center font-sans text-base font-medium leading-6 text-[#4a4a4a];
+}
+
+.notifications-panel__retry {
+  @apply cursor-pointer border-0 bg-transparent p-0 font-sans text-base font-semibold text-black underline decoration-accent decoration-2 underline-offset-4;
+}
+
+.notifications-panel__more {
+  @apply m-0 text-center font-sans text-base font-medium text-[#4a4a4a];
+}
+
+.notifications-panel__sentinel {
+  @apply h-px w-full shrink-0;
+}
+
+.notifications-panel__skeletons {
+  @apply flex w-full flex-col gap-3;
+}
+
+.notifications-panel__skeletons .notification-item__dot {
+  @apply bg-[#d1d1d1];
+}
+
+.notifications-panel__skeleton-title {
+  @apply h-5 w-[60%];
+}
+
+.notifications-panel__skeleton-line {
+  @apply mt-2 h-4 w-full;
+}
+
+.notifications-panel__skeleton-date {
+  @apply mt-2 h-3 w-24;
+}
+
+@include up(1200px) {
+  .notification-item__title {
+    @apply text-xl;
+  }
+
+  .notification-item__message {
+    @apply text-base;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-dropdown {
+    animation: none;
+  }
+}
+
+@include up(768px) {
+  .notification-dropdown {
+    @apply right-0;
+  }
+  .notifications-panel__title {
+    @apply text-[3.6rem] mb-2.5;
+  }
+}

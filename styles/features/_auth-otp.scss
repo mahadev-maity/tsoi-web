@@ -1,0 +1,199 @@
+@use '../partials/mixins' as *;
+
+.auth-otp {
+  @apply flex w-full max-w-full flex-col gap-8 text-center;
+
+  &__content {
+    @apply flex w-full flex-col items-center gap-5 text-center;
+  }
+
+  &__title {
+    @apply m-0 w-full text-center font-display text-[2.4rem] font-semibold capitalize leading-7 text-black;
+  }
+
+  &__subtitle {
+    @apply m-0 w-full text-center font-sans text-[1.6rem] font-normal leading-6 text-text-body;
+
+    span {
+      @apply font-medium text-accent;
+    }
+
+    a {
+      @apply ml-1.5 inline-block cursor-pointer;
+
+      svg {
+        @apply size-4 fill-accent hover:fill-accent-100;
+      }
+    }
+  }
+
+  &__form {
+    @apply flex w-full flex-col gap-6;
+  }
+
+  &__otp-block {
+    @apply flex w-full flex-col gap-4;
+  }
+
+  &__digits {
+    @apply flex w-full items-start gap-2;
+  }
+
+  &__digit {
+    @apply box-border h-[4.6rem] w-auto min-w-0 flex-1 rounded-[1rem] border border-border-otp bg-white px-0 text-center font-sans text-[1.8rem] font-semibold leading-none text-black outline-none transition-colors duration-200;
+
+    &--invalid {
+      @apply border-red;
+    }
+  }
+
+  &__resend-row {
+    @apply flex w-full items-center justify-center;
+  }
+
+  &__resend {
+    @apply cursor-pointer border-0 bg-transparent p-0 font-sans text-[1.4rem] font-semibold leading-5 text-accent-legal underline decoration-solid underline-offset-[0.2rem] transition-colors duration-200;
+
+    &:hover {
+      @apply text-accent-link;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+
+    &:disabled {
+      @apply cursor-default no-underline;
+
+      &:hover {
+        @apply text-accent-legal;
+      }
+    }
+  }
+
+  &__submit {
+    @apply flex h-12.5 w-full cursor-pointer items-center justify-center rounded-[1.1rem] border-0 bg-accent px-6 py-0 font-sans text-[1.6rem] font-semibold uppercase leading-none text-text transition-colors duration-200;
+
+    &:hover {
+      @apply bg-accent-100;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+  }
+
+  &__legal {
+    @apply m-0 text-center font-sans text-[1.4rem] font-normal leading-6 text-black;
+  }
+
+  &__legal-link {
+    @apply text-accent-legal underline decoration-solid underline-offset-[0.2rem] transition-colors duration-200;
+
+    &:hover {
+      @apply text-accent-link;
+    }
+
+    &:focus-visible {
+      @include focus-accent-visible;
+      @apply rounded-xs;
+    }
+
+    &:active {
+      @apply text-accent-link;
+    }
+  }
+}
+
+@include up(768px) {
+  .auth-otp {
+    @apply max-w-full gap-10 text-left;
+
+    &__content {
+      @apply items-start gap-8 text-left;
+    }
+
+    &__title,
+    &__subtitle {
+      @apply text-left;
+    }
+
+    &__title {
+      @apply text-[3.2rem] leading-9;
+    }
+
+    &__subtitle {
+      @apply text-lg leading-7;
+    }
+
+    &__form {
+      @apply gap-8;
+    }
+
+    &__digits {
+      @apply justify-start gap-3;
+    }
+
+    &__digit {
+      @apply h-15 w-[5.6rem] flex-none text-[2.2rem];
+    }
+
+    &__resend-row {
+      @apply justify-end;
+    }
+
+    &__resend,
+    &__legal {
+      @apply text-base;
+    }
+
+    &__submit {
+      @apply h-[5.6rem] text-lg;
+    }
+  }
+}
+
+@include up(1200px) {
+  .auth-otp {
+    @apply gap-15;
+
+    &__content,
+    &__form {
+      @apply gap-7.5;
+    }
+
+    &__title {
+      @apply text-[4.8rem] leading-10.5;
+    }
+
+    &__subtitle {
+      @apply text-xl leading-7;
+    }
+
+    &__otp-block {
+      @apply gap-5;
+    }
+
+    &__digits {
+      @apply gap-5;
+    }
+
+    &__digit {
+      @apply h-20 w-18.5 rounded-[1.3rem] text-[2.8rem];
+    }
+
+    &__resend,
+    &__submit,
+    &__legal {
+      @apply text-lg;
+    }
+
+    &__submit {
+      @apply h-14.75 px-8.75 py-[1.7rem];
+    }
+
+    &__legal {
+      @apply leading-6.75;
+    }
+  }
+}

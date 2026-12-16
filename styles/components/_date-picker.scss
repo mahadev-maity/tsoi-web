@@ -1,0 +1,289 @@
+@use "../partials/mixins" as *;
+
+.custom-filter-calendar {
+  @apply bg-white -ml-px border border-[#aaaaaa];
+  @include property("box-shadow", 0 2px 3px 0px rgba(0, 0, 0, 0.1) !important);
+  @include rounded(7);
+}
+
+.booking-datepicker-panel {
+  @apply bg-white mt-2 border border-accent rounded-[1.3rem];
+  @include property("box-shadow", 0 8px 24px rgba(0, 0, 0, 0.12) !important);
+}
+
+.custom-date-picker {
+  @apply relative w-full overflow-visible;
+}
+
+.custom-filter-calendar--anchored {
+  @apply absolute left-0 top-[calc(100%+8px)] z-60 box-border mt-0 h-auto w-75 min-w-75 max-w-75 min-h-auto overflow-visible px-2.5 pt-2 pb-4;
+  animation: dropdown-enter 0.25s ease-out both;
+
+  &:has(.custom-date-picker__picker-grid--months) {
+    @apply min-h-auto;
+  }
+  .rdp-day_button,
+  .rdp-day {
+    @apply size-[3.4rem];
+  }
+}
+
+.custom-date-picker__panel {
+  @apply w-full;
+}
+
+.custom-date-picker__root,
+.custom-date-picker__months,
+.custom-date-picker__month,
+.custom-date-picker__grid {
+  @apply w-full max-w-full;
+}
+
+.custom-date-picker__grid {
+  @apply table-fixed;
+}
+
+@include up(768px) {
+  .custom-filter-calendar--anchored {
+    @apply w-85 min-w-85 max-w-85;
+    .rdp-day_button,
+    .rdp-day {
+      @apply size-10;
+    }
+  }
+
+  .custom-date-picker__period-btn,
+  .custom-date-picker__period-label {
+    @apply text-lg;
+  }
+
+  .custom-date-picker__weekday,
+  .rdp-weekday {
+    @apply text-base!;
+  }
+
+  .custom-date-picker__day-btn {
+    @apply size-9 text-label!;
+  }
+}
+
+@include up(1200px) {
+  .custom-date-picker,
+  .custom-date-picker--booking,
+  .home-booking__datepicker {
+    @apply overflow-visible;
+  }
+
+  .custom-filter-calendar--anchored {
+    @apply left-0 w-90 min-w-90 max-w-90 min-h-[33.8rem] px-2.5 pt-3.5 pb-4;
+    .rdp-day_button,
+    .rdp-day {
+      @apply size-10.5;
+    }
+  }
+
+  .custom-date-picker__day-btn {
+    @apply size-9;
+  }
+}
+
+.custom-date-picker__root {
+  --rdp-accent-color: var(--color-primary);
+  --rdp-accent-background-color: var(--color-secondary);
+  @apply w-full font-sans;
+}
+
+.custom-date-picker__months,
+.custom-date-picker__month {
+  @apply w-full;
+}
+
+.custom-date-picker__header {
+  @apply relative z-10 flex items-center justify-between gap-3 px-2 pt-2 pb-3.5;
+}
+
+.custom-date-picker__header-label {
+  @apply min-w-0 flex-1 text-left;
+}
+
+.custom-date-picker__header-nav {
+  @apply flex shrink-0 items-center gap-1;
+}
+
+.custom-date-picker__caption--empty {
+  @apply hidden;
+}
+
+.custom-date-picker__panel .rdp-month_caption:not(.custom-date-picker__header) {
+  display: none !important;
+}
+
+.custom-date-picker__period-btn {
+  @apply w-full border-0 bg-transparent p-0 text-left font-sans text-[1.7rem] font-semibold uppercase leading-none tracking-wide text-secondary cursor-pointer transition-colors duration-200;
+
+  &:hover {
+    @apply text-accent;
+  }
+
+  &:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 rounded-sm;
+  }
+}
+
+.custom-date-picker__period-label {
+  @apply block font-sans text-[1.7rem] font-semibold leading-none text-secondary;
+}
+
+.custom-date-picker__nav-btn {
+  @apply flex shrink-0 items-center justify-center size-6.5 rounded-full border-0 p-0.5 text-white cursor-pointer transition-colors duration-300 ease-in-out;
+}
+
+.custom-date-picker__nav-btn--prev {
+  @apply bg-primary;
+
+  &:hover:not(:disabled) {
+    @apply bg-primary-100;
+  }
+}
+
+.custom-date-picker__nav-btn--next {
+  @apply bg-secondary;
+
+  &:hover:not(:disabled) {
+    @apply bg-secondary-100;
+  }
+}
+
+.custom-date-picker__nav-btn:disabled {
+  @apply opacity-20 cursor-not-allowed;
+}
+
+.custom-date-picker__nav-icon {
+  @apply size-4 fill-current text-white;
+}
+
+.custom-date-picker__nav-icon--prev {
+  transform: rotate(180deg);
+}
+
+.custom-date-picker__picker-grid {
+  @apply grid gap-x-2 gap-y-3 px-2 pb-2 content-start; // min-h-65
+}
+
+.custom-date-picker__picker-grid--years {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.custom-date-picker__picker-grid--months {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.custom-date-picker__picker-cell {
+  @apply flex min-h-11 items-center justify-center rounded-md border border-transparent bg-transparent px-2 font-sans text-[1.4rem] font-normal leading-none text-secondary cursor-pointer transition-colors duration-200;
+
+  &:hover:not(:disabled) {
+    @apply bg-primary border-primary text-white;
+  }
+
+  &:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-1;
+  }
+
+  &:disabled {
+    @apply opacity-45 pointer-events-none cursor-not-allowed;
+  }
+}
+
+.custom-date-picker__picker-cell--active {
+  @apply bg-primary border-primary text-white;
+}
+
+.custom-date-picker__weekday,
+.rdp-weekday {
+  @apply font-sans text-[1.5rem]! font-normal leading-none text-secondary text-center py-[0.6rem];
+}
+
+.custom-date-picker__day {
+  @apply p-0.5 text-center;
+}
+
+.custom-date-picker__day-btn {
+  @apply size-8 border border-transparent rounded-full bg-transparent font-sans text-[1.4rem]! font-normal leading-none text-secondary cursor-pointer transition-colors duration-200;
+}
+
+.custom-date-picker__day:not(.custom-date-picker__disabled):hover
+  .custom-date-picker__day-btn:not(:disabled) {
+  @apply bg-primary border-primary text-white;
+}
+
+.custom-date-picker__day.custom-date-picker__selected
+  .custom-date-picker__day-btn {
+  @apply bg-primary border-primary text-white;
+}
+
+.custom-date-picker__day.custom-date-picker__today:not(
+    .custom-date-picker__selected
+  )
+  .custom-date-picker__day-btn {
+  @apply bg-accent border-accent text-white shadow-none;
+}
+
+.custom-date-picker__grid {
+  @apply w-full border-collapse;
+}
+
+.custom-date-picker__outside .custom-date-picker__day-btn {
+  @apply opacity-35;
+}
+
+.custom-date-picker__disabled .custom-date-picker__day-btn {
+  @apply opacity-45 pointer-events-none;
+}
+
+.form-datepicker {
+  @apply relative w-full;
+}
+
+.form-datepicker__trigger {
+  @apply relative flex w-full flex-col items-start rounded-xl border border-border bg-surface px-4 py-[1.2rem] pr-11 text-left cursor-pointer font-[inherit] bg-none;
+}
+
+.form-datepicker__calendar-icon {
+  @apply pointer-events-none absolute top-1/2 right-[1.2rem] size-[2.8rem] -translate-y-1/2 shrink-0;
+  @include background-image("calender-month.svg", no-repeat, center, 22px);
+}
+
+.form-datepicker__trigger--open {
+  @apply border-accent bg-white;
+}
+
+.form-datepicker__label {
+  @apply text-base font-medium text-text-muted;
+}
+
+.form-datepicker__value {
+  @apply mt-1 inline-flex items-baseline gap-1 font-sans text-black;
+}
+
+.form-datepicker__value-main {
+  @apply text-2xl font-bold;
+}
+
+.form-datepicker__value-sub {
+  @apply text-lg font-medium text-text-subtle;
+}
+
+.form-datepicker.disabled .form-datepicker__trigger {
+  @apply bg-surface-disabled border-border-disabled text-text-muted pointer-events-none;
+}
+
+@keyframes dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

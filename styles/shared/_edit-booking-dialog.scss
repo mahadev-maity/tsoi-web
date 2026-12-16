@@ -1,0 +1,343 @@
+@use "../partials/mixins" as *;
+
+// Edit booking dialog — mobile first; tablet layout at 768px; desktop type at 1200px
+.edit-booking-dialog {
+  @apply relative mx-auto w-[min(calc(100vw-3.2rem),96rem)] max-h-[min(calc(100dvh-3.2rem),80rem)] overflow-y-auto rounded-[3.5rem] border border-border-dialog bg-white px-6 py-8 text-left shadow-[0_16px_48px_rgba(0,0,0,0.18)];
+  animation: auth-dialog-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @include custom-scrollbar;
+  &::-webkit-scrollbar-track {
+    @apply my-8;
+  }
+
+  &__backdrop {
+    @apply flex items-center justify-center p-4;
+  }
+
+  &__title {
+    @apply m-0 pr-0 text-center font-display text-[3rem] font-semibold capitalize leading-tight text-black;
+  }
+
+  &__lead {
+    @apply mt-3 mb-6 text-center font-sans text-base font-normal leading-6 text-text-body;
+
+    strong {
+      @apply font-semibold text-accent;
+    }
+  }
+
+  &__status {
+    @apply m-0 rounded-[1.5rem] border border-border-dialog bg-surface-muted px-5 py-8 text-center font-sans text-[1.6rem] font-medium leading-6 text-text-secondary;
+
+    &--error {
+      @apply text-red;
+    }
+  }
+
+  &__grid {
+    @apply grid grid-cols-1 items-start gap-5;
+  }
+
+  &__panel {
+    // No overflow-hidden — autocomplete dropdowns must escape the panel.
+    @apply flex min-w-0 flex-col rounded-[1.5rem] border border-border-dialog bg-white;
+  }
+
+  &__panel-head {
+    @apply m-0 rounded-t-[1.5rem] bg-accent px-5 py-3.5 text-center font-display text-[2.2rem] font-semibold capitalize leading-none text-text;
+  }
+
+  &__panel-body {
+    @apply flex flex-col gap-5 px-5 py-6;
+  }
+
+  &__field {
+    @apply relative flex min-w-0 flex-col gap-2;
+  }
+
+  &__required {
+    @apply text-red;
+  }
+
+  &__actions {
+    @apply mt-1 flex justify-center;
+  }
+
+  &__time-picker {
+    @apply relative w-full min-w-0;
+  }
+
+  &__time-field {
+    @apply flex h-12.5 min-h-12.5 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-[1.9rem] border border-border bg-white px-5 text-left transition-colors duration-200;
+
+    &:hover:not(:disabled):not(.edit-booking-dialog__time-field--open) {
+      @apply border-accent-pale bg-surface-warm;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed border-border-disabled bg-surface-disabled;
+    }
+
+    &--open:not(&--invalid) {
+      @apply border-accent bg-white;
+    }
+
+    &--invalid {
+      @apply border-red! outline-none;
+    }
+  }
+
+  &__field-chevron {
+    @apply size-5 shrink-0 text-[#6F6F6F] transition-transform duration-200;
+  }
+
+  &__time-field--open &__field-chevron {
+    @apply rotate-180;
+  }
+
+  &__time-value {
+    @apply inline-flex min-w-0 max-w-full items-baseline gap-1 whitespace-nowrap font-sans leading-none text-black;
+  }
+
+  &__time-value-main {
+    @apply mr-1 text-[1.8rem] font-bold whitespace-nowrap;
+  }
+
+  &__time-value-sub {
+    @apply text-[1.8rem] font-medium text-text-subtle;
+  }
+
+  &__time-value-placeholder {
+    @apply text-[1.8rem] font-medium text-text-disabled;
+  }
+
+  &__time-menu {
+    @apply absolute inset-x-0 top-full z-50 mt-2 box-border max-h-60 w-full max-w-full min-w-0 overflow-x-hidden overflow-y-auto rounded-[1.3rem] border border-accent bg-surface py-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)];
+    max-width: min(100%, calc(100vw - 3.2rem));
+    animation: edit-booking-dropdown-enter 0.25s ease-out both;
+    @include custom-scrollbar;
+
+    &--up {
+      @apply top-auto bottom-full mb-2 mt-0;
+    }
+  }
+
+  &__time-item {
+    @apply flex w-full min-w-0 max-w-full cursor-pointer items-baseline gap-1 border-0 bg-transparent px-5 py-1.25 text-left font-sans;
+    transition: background-color 0.2s ease-in-out;
+
+    .edit-booking-dialog__time-value-main {
+      @apply min-w-0 max-w-full wrap-break-word whitespace-normal;
+    }
+
+    &[aria-selected="true"] {
+      @apply bg-accent-light/40;
+    }
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-accent-light outline-none;
+    }
+  }
+
+  &__skel-input {
+    @apply h-12.5 w-full min-w-0;
+  }
+
+  & .edit-booking-dialog__skel-input {
+    border-radius: 1.9rem;
+  }
+
+  &__btn {
+    @apply h-12.5 w-full min-w-0 px-7 py-0 text-base font-medium leading-none uppercase font-sans;
+
+    &--primary {
+      @apply border-accent bg-accent text-text;
+
+      &:hover:not(:disabled),
+      &:focus-visible:not(:disabled) {
+        @apply border-accent-100 bg-accent-100 outline-none;
+      }
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed border-[#7b7b7b] bg-[#7b7b7b] text-white opacity-50;
+    }
+  }
+
+  &__summary {
+    @apply m-0 flex flex-col gap-4 px-5 py-6 text-center;
+  }
+
+  &__summary-row {
+    @apply grid grid-cols-1 gap-1;
+  }
+
+  &__summary-label {
+    @apply m-0 text-center font-sans text-[1.5rem] font-semibold leading-snug text-black;
+  }
+
+  &__summary-value {
+    @apply m-0 text-center font-sans text-[1.5rem] font-medium leading-snug text-text-secondary wrap-break-word;
+  }
+
+  // Shared ReviewAddressField markup — scoped so autocomplete renders correctly on any route.
+  .review-traveller__block {
+    @apply relative flex min-w-0 flex-col gap-2;
+  }
+
+  .review-traveller__subtitle {
+    @apply m-0 font-display text-[1.8rem] font-semibold capitalize leading-none text-black;
+  }
+
+  & .review-traveller__block > .review-traveller__subtitle::after {
+    content: " *";
+    @apply text-red;
+  }
+
+  .review-traveller__required {
+    @apply text-red;
+  }
+
+  .review-traveller__input {
+    @apply box-border h-12.5 min-h-12.5 w-full rounded-[1.9rem] border border-solid border-border bg-white px-5 font-sans text-[1.6rem] font-medium leading-none text-black outline-none;
+
+    &[readonly],
+    &[disabled] {
+      @apply cursor-not-allowed border-border-disabled bg-surface-disabled text-text-muted pointer-events-none;
+    }
+
+    &::placeholder {
+      @apply text-text-muted;
+    }
+
+    &--invalid {
+      @apply border-red! outline-none;
+    }
+
+    &:focus:not(.review-traveller__input--invalid) {
+      @apply border-accent;
+    }
+  }
+
+  .invalid-control .review-traveller__input {
+    @apply border-red!;
+
+    &:focus {
+      @apply border-red!;
+    }
+  }
+
+  .review-traveller__address-menu {
+    @apply absolute left-0 right-0 top-full z-50 m-0 mt-2 max-h-70 list-none overflow-y-auto rounded-xl border border-solid border-border bg-white py-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)];
+    @include custom-scrollbar;
+  }
+
+  .review-traveller__address-item {
+    @apply flex w-full cursor-pointer items-baseline gap-1 border-0 bg-transparent px-5 py-3 text-left font-sans transition-colors duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-accent-light outline-none;
+    }
+  }
+
+  .review-traveller__address-text {
+    @apply min-w-0 wrap-break-word font-sans text-lg font-medium leading-snug text-black;
+  }
+
+  .review-traveller__address-empty {
+    @apply px-5 py-3 font-sans text-lg font-medium text-text-muted;
+
+    &--footer {
+      @apply text-base font-medium;
+    }
+  }
+
+  .review-traveller__error {
+    @apply m-0 font-sans text-base font-medium leading-snug text-red;
+  }
+}
+
+.customDialogBackdrop.edit-booking-dialog__backdrop {
+  animation: auth-backdrop-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@include up(768px) {
+  .edit-booking-dialog {
+    &__title,
+    &__lead,
+    &__panel-head,
+    &__summary,
+    &__summary-label,
+    &__summary-value {
+      @apply text-left;
+    }
+
+    &__actions {
+      @apply justify-end;
+    }
+
+    &__btn {
+      @apply w-auto min-w-32;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    &__summary {
+      gap: 1.8rem;
+      padding: 2rem;
+    }
+
+    &__summary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+      column-gap: 1.2rem;
+      row-gap: 0.4rem;
+      align-items: baseline;
+    }
+  }
+}
+
+@include up(1200px) {
+  .edit-booking-dialog {
+    @apply px-8;
+
+    &__title {
+      @apply text-[4.8rem];
+    }
+
+    &__lead {
+      @apply text-xl mt-2 mb-8;
+    }
+
+    &__btn {
+      @apply h-14.75 px-8 text-lg font-semibold;
+    }
+    &__panel-head {
+      @apply text-[2.4rem] font-semibold;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customDialogBackdrop.edit-booking-dialog__backdrop,
+  .edit-booking-dialog {
+    animation: none;
+  }
+}
+
+@keyframes edit-booking-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

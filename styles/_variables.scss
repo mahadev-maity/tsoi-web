@@ -1,0 +1,20 @@
+@use "sass:math";
+
+// SCSS-only tokens (Tailwind @theme in app/globals.scss is the source for utility classes).
+
+/** Intrinsic logo asset (`public/images/logo.png`) — used for header figure aspect-ratio. */
+$header-logo-aspect-ratio: math.div(360, 214);
+
+$header-logo-height-tablet: 8rem;
+$header-logo-height-mobile: 8rem;
+$header-logo-height-desktop: 10.6rem;
+$header-logo-height-desktop-scrolled: 7rem;
+$header-logo-height-tablet-scrolled: 5.6rem;
+$header-logo-height-mobile-scrolled: 4.8rem;
+
+$header-motion-duration: 0.58s;
+$header-motion-duration-reveal: 0.82s;
+$header-motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+$header-motion-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+$header-shadow-fade-duration: 0.48s;
+$header-shadow-fade-out-duration: 0.32s;

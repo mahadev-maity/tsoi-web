@@ -1,0 +1,199 @@
+---
+description: SCSS, Tailwind, and overlay scrollbar conventions for tha-short-of-it (Next.js customer app)
+globs: "**/*.{scss,css,tsx}"
+alwaysApply: false
+---
+
+# tha-short-of-it — Styles & scrollbars
+
+Parity reference for layout (not scrollbar chrome): **`bk_customer_web`** (`booking-filter.scss`, `_form.scss`, auth dialog wrapper).
+
+## Paths
+
+| Use              | Path                                                                 |
+| ---------------- | -------------------------------------------------------------------- |
+| Overlay scrollbar | `components/ui/overlay-scroll.tsx`, options in `lib/ui/overlay-scroll.ts` |
+| Scrollbar theme  | `app/globals.scss` → `.os-scrollbar.os-theme-tsoi`                   |
+| Global shell     | `app/globals.scss`, `app/layout.tsx`                                 |
+| Route bundles    | `styles/routes/*.scss`                                               |
+| Shared widgets   | `styles/shared/*.scss`                                               |
+| Feature / layout | `styles/features/`, `styles/layout/`, `styles/components/`           |
+
+---
+
+## Overlay scrollbar (single source of truth)
+
+The browser default scrollbar is not used. Scrollbars float over the content and do not reserve a gutter.
+
+- Page scroll is `OverlayScrollRoot` in `app/layout.tsx`. `html` and `body` stay `h-dvh overflow-hidden`; the window itself does not scroll.
+- Any other region that scrolls uses `OverlayScroll` from `@/components/ui/overlay-scroll`. Do not put `overflow-auto`, `overflow-x-auto`, or `overflow-y-auto` on a plain element to show a bar.
+- Thumb color, size, and transparent track live only on `.os-scrollbar.os-theme-tsoi` in `app/globals.scss` (the selector must beat the library's `.os-scrollbar` size reset). Do not restyle `::-webkit-scrollbar` or set `scrollbar-color` for normal UI.
+- Bounds (`max-h-*`, `min-h-0`) go on the `OverlayScroll` host `className`. Axis lock goes in `options.overflow` (`x: 'hidden'` or `y: 'hidden'`).
+- `position: fixed` UI that must sit outside the page scrollport (the toaster) stays outside `OverlayScrollRoot`.
+- Do not bring back `@mixin custom-scrollbar` or a classic WebKit bar that consumes layout width.
+
+### Modal / panel content
+
+- Scroll **inside** the panel: `min-h-0` and `max-h-*` on `OverlayScroll`, not on the dialog shell.
+- Examples: AI assistance `__main`, payment schedule `__content`, auth `.custom-structure-wrapper`, account booking list, mobile header drawer.
+- **Do not** put `OverlayScroll` on `.customDialogBackdrop` — the backdrop is not a scroll surface.
+
+### Booking hover tooltips (`styles/shared/_booking-filter.scss`)
+
+- Implement in React with `BookingHoverTooltip` + classes `home-booking__tooltip-anchor`, `home-booking__field-tooltip`, `home-booking__field-tooltip--portal`.
+- Style: dark bubble `#1a1512`, `text-sm`, `max-w-60`, below field (position from inline fixed styles in the component).
+- Do **not** reintroduce `data-tooltip` / `::after` tooltips on `home-booking__picker-trigger`.
+
+### Booking search dropdowns (`styles/shared/_booking-filter.scss`)
+
+- `home-booking__picker`: `overflow-visible` so menus are not clipped.
+- `home-booking__form`, `home-booking__body`, `inner-booking-filter`: keep `overflow-visible` where tooltips/menus extend outside the widget.
+- Outstation one-way desktop grid: `home-booking__form--outstation-one-way` (no Drop Time column).
+- `home-booking__picker-menu` (cities, **pickup time**, packages, etc.):
+  - `OverlayScroll` with `max-h-[24rem]`, `min-w-full`, and `options.overflow.y: 'scroll'`. Panel chrome as in Angular.
+  - Inset the list with padding on the menu, not a scrollbar track margin.
+- `home-booking__stop-menu ul`: `OverlayScroll` with `max-h-[24rem]` and vertical overflow only.
+
+### Select & review-booking menus
+
+- `.custom-select-panel`: `OverlayScroll` with `max-h-[28rem]` for long lists (Next has no Mat overlay cap).
+- Review booking `__address-menu`: match Angular — `max-h-[28rem]`, `mt-[0.8rem]`, `rounded-[1.2rem]`, `OverlayScroll` only.
+
+### Hidden scrollbars (intentional)
+
+- Horizontal tab strips (e.g. `home-booking__tabs-header`): `scrollbar-width: none` + `::-webkit-scrollbar { display: none; }` — do not wrap those in `OverlayScroll`.
+
+---
+
+## Adding a new scrollable UI
+
+1. Pick the **element that scrolls** (list, dialog body, drawer).
+2. Render it as `OverlayScroll`. Put `max-h-*` / `max-h-[calc(100dvh-*)]` and `min-h-0` on that host.
+3. Set `options.overflow` when only one axis should scroll.
+4. Keep parent pickers `overflow-visible` when an absolutely positioned menu must extend outside the field.
+
+---
+
+## 2. Tailwind Uses
+
+- **Layout & Spacing First:** Prefer Tailwind utilities (`flex`, `grid`, `gap-*`, `p-*`, `m-*`, `w-*`) for structural layouts and spacing when the screen or component already uses Tailwind.
+- **Responsive Design:** Use Tailwind responsive prefixes (`sm:`, `md:`, `lg:`, `xl:`) directly in HTML templates for responsive adjustments rather than writing `@media` queries in SCSS.
+- **State Variants:** Utilize Tailwind state classes (`hover:`, `focus-visible:`, `active:`, `disabled:`) for standard interactive element styling.
+- **Tailwind Config First:** Always follow the project's `tailwind.config` file for colors, font sizes, spacing, shadows, breakpoints, and other design tokens.
+- If a value already exists in `tailwind.config`, always use its Tailwind utility instead of creating an arbitrary value or custom SCSS value.
+- Example: `font-size: 1.8rem` → use `text-lg` if `text-lg` is configured as `1.8rem`.
+- Example: `margin-left: 1.2rem` → use `ml-3` if `ml-3` is configured as `1.2rem`.
+- **Arbitrary Values:** Avoid arbitrary utilities such as `w-[327px]`, `ml-[1.2rem]`, or `text-[1.8rem]` unless the required value does not exist in the Tailwind configuration.
+- **Reuse Before Creating:** Reuse existing shared utility classes (`auth-form-group`, `auth-formcontrol`, `admin-*`, `form-select`) before introducing new styling systems or utility combinations.
+
+---
+
+## 3. SCSS Uses
+
+- **Scoped Component Styles:** Write SCSS in `*.component.scss` for complex, highly specific component logic, multi-step CSS selectors, pseudo-elements (`::before`, `::after`), or vendor overrides.
+- **Variables & Theme Design Tokens:** Use global SCSS variables/mixins (`@use` / `@import` from `src/app/core/styles/partials`) for repeated colors, custom shadows, and typography standards instead of hardcoded hex values.
+- **Tailwind Config First:** Before adding custom SCSS values for colors, font sizes, spacing, shadows, or other design tokens, check the Tailwind configuration. If an equivalent Tailwind utility exists, use the Tailwind utility instead.
+- **Units:** Always use `rem` for custom scalable measurements. Avoid `px` unless required for a specific technical reason.
+- **Nesting Best Practices:** Keep SCSS nesting minimal, maximum 2–3 levels deep, to keep specificity low and prevent bloated CSS outputs.
+- **Material Form Controls:** Style `mat-select` and shared Material fields only in `custom-styles/_form.scss`. Use `form-select` + `panelClass="form-select-panel"`. Do not duplicate trigger/panel CSS in feature SCSS. Do not add a `core/styles/shared` folder.
+- **Auth Features:** Multi-stylesheet components must include shared styles first:
+  `styleUrls: ['../../style/auth.style.component.scss', './feature.component.scss']`
+
+---
+
+## 4. Icons
+
+- Always use icons from the existing `icons.svg` sprite file.
+- Before adding an icon, check whether the required icon already exists in `icons.svg`.
+- If the icon already exists, reuse it. Do not add a duplicate SVG or another icon source.
+- Do not inline SVG icon markup when an appropriate icon exists in `icons.svg`.
+- Follow the existing project convention for referencing the sprite, for example:
+  `svg use[href="./scss/icons.svg#icon-name"]`
+
+---
+
+## 5. Images
+
+- Always place images inside a `<figure>` element.
+- Application images must use `.webp` format unless a different format is technically required.
+- Provide meaningful `alt` text for informative images.
+- Use `alt=""` for decorative images.
+- Use `<figcaption>` when a visible or semantic image caption is required.
+
+Example:
+
+```html
+<figure>
+  <img src="assets/images/example.webp" alt="Example description" />
+</figure>
+```
+
+---
+
+## 6. CSS Animation Uses
+
+- **GPU Acceleration:** Favor `transform` and `opacity` over expensive layout properties such as `top`, `left`, `height`, and `width`.
+- **Tailwind Transitions:** Use Tailwind transition helpers (`transition-all`, `transition-transform`, `duration-200`, `ease-in-out`) for simple state changes.
+- **Custom Keyframes:** Place complex `@keyframes` animations in `*.component.scss` or `src/app/core/styles/partials/_animations.scss`.
+- **Accessibility:** Respect `prefers-reduced-motion: reduce` or use Tailwind's `motion-reduce:` variant.
+
+---
+
+## 7. Semantic HTML Uses
+
+- Use proper HTML5 structural tags such as `<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`, `<section>`, and `<article>` instead of unnecessary generic `<div>` elements.
+- Enclose form controls inside `<form>` elements with explicit `<label for="...">` associations.
+- Use native `<button type="submit">` or `<button type="button">`.
+- Use `<a>` exclusively for navigation/links and `<button>` for actions.
+- Do not attach click handlers to non-interactive elements such as `<div>` or `<span>` without appropriate keyboard accessibility.
+- Maintain sequential heading hierarchy (`<h1>` → `<h2>` → `<h3>`). Do not use heading levels only for visual sizing.
+
+---
+
+## 8. Units & Measurement
+
+- Always use `rem` for custom scalable CSS measurements.
+- Use `rem` for:
+  - `font-size`
+  - `margin`
+  - `padding`
+  - `gap`
+  - `width`
+  - `height`
+  - `top`
+  - `right`
+  - `bottom`
+  - `left`
+  - `border-radius`
+  - `letter-spacing`
+- Avoid `px` unless there is a specific technical requirement, such as certain borders or browser-specific values.
+- When a corresponding Tailwind utility exists, prefer the configured Tailwind utility instead of writing the value manually.
+
+## Responsive show / hide (mobile vs desktop)
+
+Use **one** visibility system per element — do not mix Tailwind `hidden` / `md:flex` with SCSS `@apply display: flex` on the **same** class. Scoped SCSS often beats utilities, so both mobile and desktop variants stay visible (duplicate content).
+
+- Prefer SCSS: default `display: none` + `@include up(768px) { display: flex; }` on the desktop-only block, and the inverse for mobile-only — see `home-faq__zigzag-stack` / `home-faq__zigzag-columns`.
+- If utilities own visibility, do **not** set `display` for that class in SCSS.
+
+## Multi-column FAQ / accordions
+
+For **two-column** FAQ (or any independent expand/collapse columns):
+
+- Use **two flex columns** (odd indices left, even indices right) with `gap-3` / `gap-4` / `gap-5` matching `faq-accordion`.
+- **Do not** use `display: grid; grid-cols-2` for paired rows — row height follows the taller cell and leaves a white gap under the shorter opposite item when one accordion opens.
+- Mobile: single stack only; desktop: split columns — never render both without hide rules above.
+
+## Avoid
+
+- A second scrollbar theme or native `::-webkit-scrollbar` / `scrollbar-color` styling. Change `.os-theme-tsoi` instead.
+- `overflow-auto` (or `overflow-x-auto` / `overflow-y-auto`) on a plain element that should show a bar. Use `OverlayScroll`.
+- `overflow-hidden` on panels that must scroll (e.g. select list).
+- The retired `custom-scrollbar` mixin, body width overrides, or Firefox-thin native bars.
+- Non-semantic element soup, such as excessive nested `<div>` elements.
+- Mixing pure CSS layout logic with inline Tailwind classes when it creates readability friction.
+- Hardcoded colors, font sizes, spacing, or other design tokens when an equivalent Tailwind configuration value exists.
+- Arbitrary Tailwind values when an equivalent configured utility exists.
+- Duplicate icons when the required icon already exists in `icons.svg`.
+- Image formats other than `.webp` unless technically required.
+- `px` for custom scalable measurements when `rem` can be used.

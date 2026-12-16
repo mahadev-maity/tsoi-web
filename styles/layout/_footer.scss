@@ -1,0 +1,394 @@
+@use '../partials/mixins' as *;
+
+.web-footer {
+  @apply bg-[#1c1b1a] text-white;
+
+  &__main {
+    @apply grid grid-cols-1 gap-10 pt-10;
+  }
+
+  &__brand {
+    @apply flex max-w-full flex-col items-center gap-4 text-center;
+  }
+
+  &__title {
+    @apply font-sans text-[2.4rem] font-bold capitalize leading-8 text-white;
+  }
+
+  &__title-highlight {
+    @apply underline decoration-solid underline-offset-[0.4rem];
+  }
+
+  &__description {
+    @apply font-sans text-base font-medium leading-6 text-white;
+  }
+
+  &__members {
+    @apply mt-2 flex flex-wrap items-center justify-center gap-4;
+  }
+
+  &__members-label {
+    @apply font-sans text-lg font-medium uppercase leading-7 text-white;
+  }
+
+  &__member-badges {
+    @apply flex items-center justify-center gap-2;
+  }
+
+  &__member-badge {
+    @apply flex size-13 items-center justify-center rounded-[1rem] bg-white;
+  }
+
+  &__member-badge-image {
+    @apply h-10 w-9 object-contain;
+
+    &--towa {
+      @apply h-[3.8rem];
+    }
+  }
+
+  &__nav {
+    @apply grid w-full grid-cols-1 justify-items-center gap-y-8;
+  }
+
+  &__column {
+    @apply flex w-full flex-col items-center gap-5 text-center;
+  }
+
+  &__column-title {
+    @apply font-display text-[2.4rem] font-semibold capitalize leading-none text-white;
+  }
+
+  &__link-list {
+    @apply m-0 flex list-none flex-col items-center gap-3 p-0 capitalize;
+  }
+
+  &__link {
+    @apply inline-block font-sans text-base font-normal leading-6 text-white no-underline transition-colors duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply text-accent outline-none;
+    }
+  }
+
+  &__social {
+    @apply flex flex-wrap items-center justify-center gap-3 pt-6;
+  }
+
+  &__social-link {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-full transition-all duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply scale-110 bg-accent/20;
+    }
+
+    &:hover .web-footer__social-icon,
+    &:focus-visible .web-footer__social-icon {
+      @apply text-accent;
+    }
+  }
+
+  &__social-icon {
+    @apply size-10 text-white transition-colors duration-200;
+  }
+
+  &__divider {
+    @apply mt-10 mb-6 h-px w-full bg-white/20;
+  }
+
+  &__bottom {
+    @apply flex flex-col-reverse items-center justify-center gap-4 pb-8 text-center;
+  }
+
+  &__copyright {
+    @apply m-0 font-sans text-base font-normal leading-normal text-white;
+  }
+
+  &__legal {
+    @apply flex items-center justify-center;
+
+    ul {
+      @apply m-0 flex list-none flex-wrap items-center justify-center gap-0 p-0;
+    }
+
+    li {
+      @apply flex items-center;
+
+      &:not(:first-child)::before {
+        content: '|';
+        @apply mx-3 font-sans text-sm text-white opacity-80;
+      }
+    }
+
+    a {
+      @apply font-sans text-base font-normal text-white underline decoration-solid underline-offset-[0.2rem] transition-colors duration-200;
+
+      &:hover,
+      &:focus-visible {
+        @apply text-accent outline-none;
+      }
+    }
+  }
+}
+
+@include up(480px) {
+  .web-footer {
+    &__nav {
+      @apply grid-cols-2 justify-items-stretch gap-x-6 gap-y-8;
+    }
+  }
+}
+
+@include up(768px) {
+  .web-footer {
+    &__main {
+      @apply gap-12 pt-14;
+    }
+
+    &__brand {
+      @apply items-start gap-5 text-left;
+    }
+
+    &__title {
+      @apply text-[3.2rem] leading-10.5;
+    }
+
+    &__description {
+      @apply text-xl leading-8;
+    }
+
+    &__members {
+      @apply mt-3 justify-start gap-5;
+    }
+
+    &__members-label {
+      @apply text-[2rem] leading-8;
+    }
+
+    &__member-badges {
+      @apply justify-start;
+    }
+
+    &__member-badge {
+      @apply size-[5.8rem] rounded-[1.1rem];
+    }
+
+    &__member-badge-image {
+      @apply h-11 w-10;
+
+      &--towa {
+        @apply h-10.5;
+      }
+    }
+
+    &__nav {
+      @apply grid-cols-3 gap-x-8 gap-y-10;
+    }
+
+    &__column {
+      @apply items-start gap-6 text-left;
+
+      &:last-child {
+        @apply col-span-1;
+      }
+    }
+
+    &__column-title {
+      @apply text-[2.8rem] leading-6;
+    }
+
+    &__link-list {
+      @apply items-start gap-4;
+    }
+
+    &__link {
+      @apply text-lg leading-6;
+    }
+
+    &__social {
+      @apply justify-start gap-4 pt-8;
+    }
+
+    &__social-link,
+    &__social-icon {
+      @apply size-[4.8rem];
+    }
+
+    &__divider {
+      @apply mt-12 mb-8;
+    }
+
+    &__bottom {
+      @apply flex-col-reverse items-start justify-start gap-4 pb-10 text-left;
+    }
+
+    &__copyright,
+    &__legal a {
+      @apply text-lg;
+    }
+
+    &__legal {
+      @apply justify-start;
+
+      ul {
+        @apply justify-start;
+      }
+
+      li:not(:first-child)::before {
+        @apply mx-4 text-base;
+      }
+    }
+  }
+}
+
+@include up(992px) {
+  .web-footer {
+    &__bottom {
+      @apply flex-row items-center justify-between gap-5 text-left;
+    }
+
+    &__legal {
+      @apply ml-auto justify-end;
+
+      ul {
+        @apply justify-end;
+      }
+    }
+  }
+}
+
+@include up(1200px) {
+  .web-footer {
+    &__main {
+      @apply grid-cols-[minmax(28rem,1fr)_minmax(0,1.35fr)] gap-24 pt-30;
+    }
+
+    &__brand {
+      @apply max-w-none gap-6.5;
+    }
+
+    &__title {
+      @apply text-[4rem] leading-13;
+    }
+
+    &__description {
+      @apply text-2xl leading-9;
+    }
+
+    &__members {
+      @apply mt-4 gap-6;
+    }
+
+    &__members-label {
+      @apply text-[2.4rem] leading-9;
+    }
+
+    &__member-badges {
+      @apply gap-2.5;
+    }
+
+    &__member-badge {
+      @apply size-[6.6rem] rounded-[1.3rem];
+    }
+
+    &__member-badge-image {
+      @apply h-12.5 w-11.25;
+
+      &--towa {
+        @apply h-11.75;
+      }
+    }
+
+    &__nav {
+      @apply min-w-0 grid-cols-3 gap-x-3 gap-y-3;
+    }
+
+    &__column {
+      @apply min-w-0 gap-7.5;
+    }
+
+    &__column-title {
+      @apply text-[3.2rem] leading-7;
+    }
+
+    &__link-list {
+      @apply gap-[1.7rem];
+    }
+
+    &__link {
+      @apply text-[2rem] leading-6;
+    }
+
+    &__social {
+      @apply flex-wrap gap-3 pt-10;
+    }
+
+    &__social-link,
+    &__social-icon {
+      @apply size-13.75;
+    }
+
+    &__divider {
+      @apply mt-15 mb-10;
+    }
+
+    &__bottom {
+      @apply pb-10;
+    }
+
+    &__copyright {
+      @apply text-[2rem];
+    }
+
+    &__legal {
+      li:not(:first-child)::before {
+        @apply mx-5 text-[1.6rem];
+      }
+
+      a {
+        @apply text-[2rem];
+      }
+    }
+  }
+}
+
+@include up(1400px) {
+  .web-footer {
+    &__main {
+      @apply grid-cols-[minmax(32rem,0.9fr)_minmax(0,1.4fr)] gap-44;
+    }
+
+    &__nav {
+      @apply gap-x-6 gap-y-6;
+    }
+    &__social {
+      @apply gap-4.5;
+    }
+  }
+}
+
+@include up(1600px) {
+  .web-footer {
+    &__main {
+      @apply gap-42.5;
+    }
+  }
+}
+
+@include up(1800px) {
+  .web-footer {
+    &__main {
+      @apply grid-cols-[64.3rem_1fr] gap-50;
+    }
+
+    &__brand {
+      @apply max-w-[64.3rem];
+    }
+
+    &__nav {
+      @apply gap-20;
+    }
+  }
+}

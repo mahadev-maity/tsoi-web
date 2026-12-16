@@ -1,0 +1,506 @@
+@use "../partials/mixins" as *;
+
+.custom-auth-dialog {
+  @apply min-h-0 w-[calc(100vw-1.6rem)] max-w-full max-h-[calc(100dvh-1.6rem)]!;
+
+  .dialog-panel {
+    @apply max-h-[calc(100dvh-1.6rem)] overflow-hidden rounded-2xl border border-border-dialog!;
+    animation: auth-dialog-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.auth-dialog-overlay .customDialogBackdrop {
+  animation: auth-backdrop-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-dialog-overlay .customDialogBackdrop,
+  .custom-auth-dialog .dialog-panel {
+    animation: none;
+  }
+}
+
+.custom-structure-wrapper {
+  @apply relative box-border max-h-[calc(100dvh-1.6rem)] overflow-x-hidden overflow-y-auto p-4;
+  @include custom-scrollbar;
+
+  &::-webkit-scrollbar {
+    @apply w-1.25;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply my-4 rounded-xl bg-primary-300;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-xl bg-[#EFAE2E];
+  }
+
+  .close-block {
+    @apply absolute right-3 top-3 z-20 flex size-8 cursor-pointer items-center justify-center rounded-full bg-black hover:bg-red;
+    @include transition;
+
+    svg {
+      @apply size-3 fill-white;
+    }
+  }
+}
+
+.custom-auth-wrapper {
+  @apply grid max-h-none grid-cols-1 items-center gap-y-6;
+}
+
+.auth-left-area {
+  @apply w-full min-w-0 max-w-full max-h-full overflow-visible pb-4 text-center;
+}
+
+.auth-view-enter {
+  @apply w-full;
+  animation: auth-view-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-2.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-view-enter {
+    animation: none;
+  }
+}
+
+.auth-right-area {
+  @apply hidden min-h-0 w-full min-w-0;
+}
+
+.auth-promo-slider {
+  @apply relative h-55 max-h-80 w-full max-w-full overflow-hidden rounded-2xl;
+
+  &__slide {
+    @apply relative h-full w-full overflow-hidden;
+  }
+
+  &__image {
+    @apply absolute inset-0 size-full object-cover;
+  }
+
+  &__overlay {
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 52.811%,
+      rgba(0, 0, 0, 0.76) 100%
+    );
+  }
+
+  &__title {
+    @apply absolute bottom-12.5 left-1/2 m-0 w-full max-w-[calc(100%-2.4rem)] -translate-x-1/2 text-center font-display text-[2.2rem] font-semibold leading-6.5 text-white;
+  }
+
+  &__pagination {
+    @apply absolute bottom-4 left-1/2 z-10 flex w-auto! -translate-x-1/2 items-center justify-center;
+    gap: 0.5rem !important;
+  }
+}
+
+@include up(768px) {
+  .custom-auth-dialog {
+    @apply w-[calc(100vw-3.2rem)] max-h-[calc(100dvh-3.2rem)]!;
+
+    .dialog-panel {
+      @apply max-h-[calc(100dvh-3.2rem)] rounded-3xl!;
+    }
+  }
+
+  .custom-structure-wrapper {
+    @apply max-h-[calc(100dvh-3.2rem)] p-8;
+
+    .close-block {
+      @apply right-3.5 top-3.5 size-8.75;
+
+      svg {
+        @apply size-3.5;
+      }
+    }
+  }
+
+  .custom-auth-wrapper {
+    @apply gap-y-8;
+  }
+
+  .auth-left-area {
+    @apply max-w-full pb-6 text-left;
+  }
+
+  .auth-right-area {
+    @apply flex justify-center self-stretch;
+  }
+
+  .auth-promo-slider {
+    @apply h-80 max-h-[calc(100dvh-12rem)] rounded-3xl;
+
+    &__title {
+      @apply bottom-17.5 text-[3.2rem] leading-9;
+    }
+
+    &__pagination {
+      @apply bottom-6;
+    }
+  }
+}
+
+@include up(1200px) {
+  .custom-auth-dialog {
+    @apply max-w-[150.5rem] max-h-[calc(100dvh-3.2rem)]!;
+
+    .dialog-panel {
+      @apply rounded-[3.5rem]!;
+    }
+  }
+
+  .custom-structure-wrapper {
+    @apply p-10 pl-27.5;
+
+    &::-webkit-scrollbar-track {
+      @apply my-8.75;
+    }
+  }
+
+  .custom-auth-wrapper {
+    @apply max-h-[calc(100dvh-11.2rem)] grid-cols-[minmax(0,54.4rem)_minmax(0,1fr)] gap-x-27.5 gap-y-0;
+  }
+
+  .auth-left-area {
+    @apply max-w-[54.4rem] pb-8;
+  }
+
+  .auth-right-area {
+    @apply flex max-h-full justify-end;
+  }
+
+  .auth-promo-slider {
+    @apply h-200 max-h-[calc(100dvh-11.2rem)] max-w-175 rounded-[3.5rem];
+
+    &__title {
+      @apply bottom-23.75 w-123 max-w-[calc(100%-4rem)] text-[5.2rem] leading-[5.6rem];
+    }
+
+    &__pagination {
+      @apply bottom-10;
+    }
+  }
+}
+
+.auth-dialog-overlay {
+  @apply fixed inset-0 z-100001 box-border flex items-center justify-center overflow-y-auto p-2 pointer-events-none;
+}
+
+.auth-dialog-overlay .customDialogBackdrop {
+  @apply fixed inset-0 pointer-events-auto;
+}
+
+.auth-dialog-overlay .custom-auth-dialog {
+  @apply relative z-1 pointer-events-auto min-h-0 w-[calc(100vw-1.6rem)] max-w-full max-h-[calc(100dvh-1.6rem)];
+}
+
+.auth-dialog-overlay .custom-auth-dialog .dialog-panel {
+  @apply max-h-[calc(100dvh-1.6rem)] overflow-hidden rounded-2xl border border-border-dialog bg-white shadow-[0_0_11px_rgba(0,0,0,0.13)];
+}
+
+.auth-otp__digits-field .error-message {
+  @apply text-center;
+  animation: none;
+}
+
+.customDialogBackdrop:not(.auth-dialog-overlay .customDialogBackdrop) {
+  @apply fixed inset-0 z-100001 flex items-center justify-center overflow-y-auto p-4 box-border;
+}
+
+.customDialogBackdrop > .custom-assistance-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .payment-schedule-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .fleet-owner-onboard-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .cancel-booking-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .booking-review-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .delete-account-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .edit-booking-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .custom-add-photo-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .travel-assistance-request-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .support-raise-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.customDialogBackdrop > .support-chat-dialog {
+  @apply relative z-1 min-h-0 shrink-0 pointer-events-auto;
+}
+
+.custom-auth-dialog .auth-right-area > .auth-promo-slider.swiper {
+  @apply relative ml-auto w-full max-w-175 shrink-0;
+}
+
+// Swiper pagination: plain + !important beats Swiper defaults.
+.custom-auth-dialog
+  .auth-promo-slider
+  .auth-promo-slider__pagination.swiper-pagination {
+  position: absolute !important;
+  bottom: 4rem !important;
+  top: auto !important;
+  left: 54% !important;
+  right: auto !important;
+  z-index: 20 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  width: max-content !important;
+  max-width: calc(100% - 4rem) !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.web-header__login-menu-item {
+  @apply flex w-full;
+}
+
+.web-header__login-menu-item:hover .web-header__login-menu-title,
+.web-header__login-menu-item:hover .web-header__login-menu-desc,
+.web-header__login-menu-item:focus-visible .web-header__login-menu-title,
+.web-header__login-menu-item:focus-visible .web-header__login-menu-desc {
+  @apply text-accent;
+}
+
+.recent-search-block__chip {
+  @apply gap-0 p-0 overflow-hidden;
+}
+
+.recent-search-block__chip-route {
+  @apply flex flex-1 items-center gap-1 min-h-6 text-md border-0 bg-transparent font-[inherit] text-inherit cursor-pointer text-left p-0;
+}
+
+.recent-search-block__chip-route:hover,
+.recent-search-block__chip-route:focus-visible {
+  @apply outline-none;
+}
+
+.recent-search-block__chip-clear {
+  @apply flex items-center justify-center self-stretch w-6 shrink-0 border-0 border-l border-[#cccccc] pl-1.5 bg-transparent cursor-pointer transition-colors duration-200;
+}
+
+.recent-search-block__chip-clear svg {
+  @apply size-3 fill-gray;
+}
+
+.recent-search-block__chip-clear:hover,
+.recent-search-block__chip-clear:focus-visible {
+  @apply bg-surface-disabled outline-none;
+}
+
+.recent-search-block__chip-clear:hover svg,
+.recent-search-block__chip-clear:focus-visible svg {
+  @apply fill-red;
+}
+
+.recent-search-block__chip:hover .recent-search-block__chip-route svg,
+.recent-search-block__chip:focus-within .recent-search-block__chip-route svg {
+  @apply fill-accent text-accent;
+}
+
+.auth-login {
+  @apply w-full max-w-[54.4rem];
+}
+
+/* ORIGINAL DESIGN
+.auth-login__socials {
+  @apply flex-wrap;
+}
+
+button.auth-login__social {
+  @apply appearance-none font-[inherit] text-inherit text-center;
+}
+*/
+
+button.auth-login__provider {
+  @apply appearance-none font-[inherit] text-inherit text-center;
+}
+
+.home-reviews__star:not(.home-reviews__star--empty) {
+  @apply fill-accent text-accent;
+}
+
+.home-reviews__heading.common-header span {
+  @apply inline;
+}
+
+.home-booking {
+  @apply block w-full;
+}
+
+// @include up(768px) {
+//   .recent-search-block__chip-clear svg {
+//     @apply size-3.5;
+//   }
+// }
+
+// @include up(1200px) {
+//   .recent-search-block__chip-route {
+//     @apply flex flex-1 items-center gap-1 min-h-[2.8rem] border-0 bg-transparent font-[inherit] text-inherit cursor-pointer text-left text-base;
+//     padding: 0.275rem 0.625rem;
+//   }
+//   .recent-search-block__chip-clear {
+//     @apply w-8;
+//   }
+//   .recent-search-block__chip-clear {
+//     @apply w-6;
+//   }
+// }
+
+.web-header__phone-icon,
+.web-header__login-chevron,
+.web-header__nav-close-icon,
+.home-booking__tab-icon,
+.home-booking__field-chevron {
+  @apply overflow-visible;
+}
+
+.app-promo {
+  @apply w-full max-w-full box-border;
+}
+
+.app-qr figure {
+  @apply block m-0;
+}
+
+.app-qr-image {
+  @apply block w-full h-full object-cover border-0 rounded-none;
+}
+
+.app-qr::before {
+  @apply empty-content pointer-events-none;
+}
+
+.home-services__link {
+  @apply inline-flex items-center;
+}
+
+.vehicle-listing-wrapper,
+.package-listing-wrapper {
+  @apply min-h-[60vh];
+  overflow-anchor: none;
+}
+
+.main-listing-section {
+  @apply min-h-[40vh];
+}
+
+.vehicle-list__cards--loading,
+.package-list__cards--loading {
+  @apply min-h-120;
+}
+
+.main-layout {
+  @apply min-h-[50vh];
+}
+
+@include up(768px) {
+  .auth-dialog-overlay {
+    @apply p-4;
+  }
+
+  .auth-otp__digits-field .error-message {
+    @apply text-left;
+  }
+
+  .auth-dialog-overlay .custom-auth-dialog {
+    @apply w-[calc(100vw-3.2rem)] max-h-[calc(100dvh-3.2rem)];
+  }
+
+  .auth-dialog-overlay .custom-auth-dialog .dialog-panel {
+    @apply max-h-[calc(100dvh-3.2rem)] rounded-3xl;
+  }
+  .recent-search-block__chip-clear svg {
+    @apply size-3.5;
+  }
+}
+
+@include up(1200px) {
+  .auth-dialog-overlay {
+    @apply p-4;
+  }
+  .auth-dialog-overlay .custom-auth-dialog {
+    @apply w-[calc(100vw-3.2rem)] max-w-[150.5rem] max-h-[calc(100dvh-3.2rem)];
+  }
+  .auth-dialog-overlay .custom-auth-dialog .dialog-panel {
+    @apply max-h-[calc(100dvh-3.2rem)] rounded-[3.5rem];
+  }
+
+  /* ORIGINAL DESIGN — .auth-login__socials { flex-nowrap; } */
+  .recent-search-block__chip-route {
+    @apply flex flex-1 items-center gap-1 min-h-[2.8rem] border-0 bg-transparent font-[inherit] text-inherit cursor-pointer text-left text-base;
+    padding: 0.275rem 0.625rem;
+  }
+  .recent-search-block__chip-clear {
+    @apply w-8;
+  }
+  .recent-search-block__chip-clear {
+    @apply w-6;
+  }
+}

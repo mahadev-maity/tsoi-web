@@ -1,0 +1,35 @@
+---
+description: Use Tailwind v4 canonical utilities instead of arbitrary values that already exist in the theme
+globs: "**/*.{scss,tsx}"
+alwaysApply: true
+---
+
+# Tailwind canonical classes — tha-short-of-it
+
+When adding Tailwind in `@apply` or `className`, use the canonical utility from `app/theme.css`. Do not write an arbitrary value when a theme token already matches it.
+
+`tailwindcss` `suggestCanonicalClasses` is the source of truth. Before finishing SCSS/TSX UI work in `tha-short-of-it`:
+
+```bash
+npm run fix:tailwind-canonical
+npm run fix:tailwind-canonical:check
+```
+
+Both must succeed with **no files to update** — same bar as ESLint zero warnings.
+
+## Write the named utility
+
+- Spacing on the 0.4rem scale: `h-[5.4rem]` → `h-13.5`, `px-[4rem]` → `px-10`, `gap-[1.6rem]` → `gap-4`, `leading-[2.2rem]` → `leading-5.5`, `max-w-[56rem]` → `max-w-140`.
+- Theme colors: `bg-[#fea116]` → `bg-accent`, `bg-[#f0f0f0]` → `bg-surface-soft`, `text-[#3e3e3e]` → `text-text-body`, `border-[#d7d7d7]` → `border-border-button`.
+- Same for `size-*`, `min-w-*`, `z-*`, and `rounded-*` when a scale step exists (`z-[70]` → `z-70`, `rounded-[1.6rem]` → `rounded-2xl`).
+
+Keep an arbitrary value only when the fixer leaves that token unchanged. Do not guess a nearby token that is a different size or color.
+
+## What the fixer does _not_ auto-replace
+
+The script only swaps a class when Tailwind `canonicalizeCandidates` returns a **different** token. Many arbitrary **px** utilities (e.g. `leading-[24px]`) are left unchanged even when a scale utility exists (`leading-6` = `--leading-6: 2.4rem` → 24px at the 62.5% root). **You must map those by hand** when the IDE or design spec points at px:
+
+- Line height: `leading-[24px]` → `leading-6`, `leading-[22px]` → `leading-5.5` when that matches the theme step.
+- Prefer **rem** arbitrary values on the same scale as the theme (`text-[4rem]`, `text-[3.2rem]`) when no named `text-*` step exists.
+
+Re-run `npm run fix:tailwind-canonical` after edits; if a token is still non-canonical, the design system has no canonical alias — keep the arbitrary value or pick the exact theme step from `app/theme.css`.

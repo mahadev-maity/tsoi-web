@@ -1,0 +1,419 @@
+@use "../partials/mixins" as *;
+
+// AI Assistance dialog — mobile first; desktop lock at 1200px
+.custom-assistance-dialog {
+  @apply flex min-h-0 w-[calc(100vw-2.4rem)] max-w-[183rem] max-h-[calc(100dvh-2.4rem)]! flex-col overflow-hidden;
+
+  .dialog-host {
+    @apply flex h-full min-h-0 w-full max-h-[inherit];
+  }
+
+  .dialog-shell {
+    @apply flex h-full min-h-0 w-full max-h-[inherit];
+  }
+
+  .dialog-panel {
+    @apply flex h-full min-h-0 w-full max-h-[calc(100dvh-2.4rem)] flex-col overflow-hidden rounded-3xl bg-white! shadow-[0_0_11px_rgba(0,0,0,0.13)];
+    animation: assistance-dialog-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.customDialogBackdrop:has(> .custom-assistance-dialog) {
+  animation: assistance-backdrop-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes assistance-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes assistance-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customDialogBackdrop:has(> .custom-assistance-dialog),
+  .custom-assistance-dialog .dialog-panel {
+    animation: none;
+  }
+}
+
+.ai-assistance {
+  @apply flex h-full min-h-0 max-h-[calc(100dvh-2.4rem)] w-full flex-col overflow-hidden bg-white;
+
+  &__header {
+    @apply flex h-[5.6rem] shrink-0 items-center justify-between rounded-t-3xl bg-ai-header pl-4 pr-3;
+  }
+
+  &__header-left {
+    @apply flex min-w-0 items-center gap-3;
+  }
+
+  &__header-icon {
+    @apply h-[2.8rem] w-[2.8rem] shrink-0;
+  }
+
+  &__header-title {
+    @apply m-0 font-sans text-base font-medium leading-5 text-black pr-10;
+  }
+
+  &__body {
+    @apply flex min-h-0 flex-1 flex-col gap-6 overflow-hidden px-4 pb-4 pt-5;
+  }
+
+  &__main {
+    @apply flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pr-1;
+    @include custom-scrollbar;
+  }
+
+  &__toolbar {
+    @apply flex w-full flex-col items-center justify-between gap-3;
+  }
+
+  &__date {
+    @apply m-0 font-sans text-sm font-medium uppercase leading-5 text-ai-date;
+  }
+
+  &__expert {
+    @apply inline-flex shrink-0 cursor-pointer items-center gap-3 bg-white text-left;
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+  }
+
+  &__expert-icon {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-[1.3rem] bg-ai-expert-icon;
+
+    img {
+      @apply size-7;
+    }
+  }
+
+  &__expert-text {
+    @apply flex flex-col gap-1;
+  }
+
+  &__expert-title {
+    @apply font-sans text-lg font-semibold leading-none text-black;
+  }
+
+  &__expert-desc {
+    @apply font-sans text-sm font-medium leading-5 text-text-secondary;
+  }
+
+  &__empty {
+    @apply flex w-full flex-col items-center gap-5 rounded-2xl border border-ai-empty-border bg-ai-empty px-4 py-6;
+  }
+
+  &__empty-icon {
+    @apply h-[4.8rem] w-12.5 shrink-0;
+  }
+
+  &__empty-copy {
+    @apply flex flex-col items-center gap-3 text-center text-black;
+  }
+
+  &__empty-title {
+    @apply m-0 font-sans text-1xl font-bold leading-8 text-black;
+  }
+
+  &__empty-desc {
+    @apply m-0 max-w-full font-sans text-base font-medium leading-6 text-black;
+  }
+
+  &__composer {
+    @apply relative flex w-full shrink-0 items-center rounded-[1.1rem] bg-surface-disabled py-3 pl-3 pr-[9.6rem];
+  }
+
+  &__input-wrap {
+    @apply flex min-w-0 flex-1 items-center gap-3 pr-0;
+  }
+
+  &__input-icon {
+    @apply h-[2.8rem] w-[2.8rem] shrink-0;
+  }
+
+  &__input-divider {
+    @apply h-[2.8rem] w-px shrink-0 bg-border-soft;
+  }
+
+  &__input {
+    @apply min-w-0 flex-1 border-0 bg-transparent p-0 font-sans text-base font-normal leading-none text-text outline-none;
+
+    &::placeholder {
+      @apply text-base text-text-disabled;
+    }
+  }
+
+  &__send {
+    @apply absolute right-1 top-1/2 flex h-[4.8rem] w-18 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[1.1rem] border-0 bg-accent p-0 transition-colors duration-200;
+
+    &:hover {
+      @apply bg-accent-100;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+
+    img {
+      @apply size-7;
+    }
+  }
+}
+
+// Tablet
+@include up(768px) {
+  .custom-assistance-dialog {
+    @apply w-[calc(100vw-3.2rem)] max-h-[calc(100dvh-3.2rem)]!;
+
+    .dialog-panel {
+      @apply max-h-[calc(100dvh-3.2rem)] rounded-[2.8rem];
+    }
+  }
+
+  .ai-assistance {
+    @apply h-175 max-h-[calc(100dvh-3.2rem)] min-h-0;
+
+    &__header {
+      @apply h-16 rounded-t-[2.8rem] px-8;
+    }
+
+    &__header-left {
+      @apply gap-4;
+    }
+
+    &__header-icon {
+      @apply h-8 w-[3.4rem];
+    }
+
+    &__header-title {
+      @apply text-lg leading-6;
+    }
+
+    &__body {
+      @apply gap-8 px-8 pb-8 pt-8;
+    }
+
+    &__main {
+      @apply gap-8;
+    }
+
+    &__toolbar {
+      @apply flex-col items-start gap-4;
+    }
+
+    &__date {
+      @apply text-base leading-6;
+    }
+
+    &__expert {
+      @apply gap-4 rounded-[1.3rem] px-5 py-4;
+    }
+
+    &__expert-icon {
+      @apply size-13;
+
+      img {
+        @apply size-8;
+      }
+    }
+
+    &__expert-title {
+      @apply text-xl;
+    }
+
+    &__expert-desc {
+      @apply text-base leading-6;
+    }
+
+    &__empty {
+      @apply gap-6 rounded-[2rem] px-6 py-8;
+    }
+
+    &__empty-icon {
+      @apply h-[5.6rem] w-[5.8rem];
+    }
+
+    &__empty-copy {
+      @apply gap-5;
+    }
+
+    &__empty-title {
+      @apply text-[3.2rem] leading-10;
+    }
+
+    &__empty-desc {
+      @apply text-xl leading-7;
+    }
+
+    &__composer {
+      @apply rounded-[1.3rem] px-5 py-[1.4rem] pr-[11.2rem];
+    }
+
+    &__input-wrap {
+      @apply gap-4 pr-27.5;
+    }
+
+    &__input-icon {
+      @apply h-8 w-[3.4rem];
+    }
+
+    &__input-divider {
+      @apply h-8;
+    }
+
+    &__input {
+      @apply text-lg;
+
+      &::placeholder {
+        @apply text-lg;
+      }
+    }
+
+    &__send {
+      @apply right-[0.6rem] top-1.25 h-13 w-20 translate-y-0 rounded-[1.3rem];
+
+      img {
+        @apply size-8;
+      }
+    }
+  }
+}
+
+// Desktop lock — existing desktop styles preserved (do not change)
+@include up(1200px) {
+  .custom-assistance-dialog {
+    @apply w-[calc(100vw-3.2rem)] max-h-[calc(100dvh-3.2rem)]!;
+
+    .dialog-panel {
+      @apply max-h-[calc(100dvh-3.2rem)] rounded-[3.5rem];
+    }
+  }
+
+  .ai-assistance {
+    @apply h-[78.6rem] max-h-[calc(100dvh-3.2rem)] min-h-0;
+
+    &__header {
+      @apply h-17.5 rounded-t-[3.5rem] pl-12.5 pr-5;
+    }
+
+    &__header-left {
+      @apply gap-4.5;
+    }
+
+    &__header-icon {
+      @apply h-[3.9rem] w-10;
+    }
+
+    &__header-title {
+      @apply text-2xl leading-8;
+    }
+
+    &__body {
+      @apply gap-0 px-12.5 pb-6.25 pt-[5.1rem];
+    }
+
+    &__main {
+      @apply gap-11;
+    }
+
+    &__toolbar {
+      @apply flex-row items-center gap-6;
+    }
+
+    &__date {
+      @apply text-xl leading-8;
+    }
+
+    &__expert {
+      @apply gap-5 rounded-[1.3rem] px-5 py-4;
+    }
+
+    &__expert-icon {
+      @apply size-15;
+
+      img {
+        @apply size-10;
+      }
+    }
+
+    &__expert-text {
+      @apply gap-1.5;
+    }
+
+    &__expert-title {
+      @apply text-2xl;
+    }
+
+    &__expert-desc {
+      @apply text-base leading-[2.3rem];
+    }
+
+    &__empty {
+      @apply gap-8 rounded-3xl px-6 py-10;
+    }
+
+    &__empty-icon {
+      @apply h-[6.8rem] w-17.5;
+    }
+
+    &__empty-copy {
+      @apply gap-6.5;
+    }
+
+    &__empty-title {
+      @apply text-[4rem] leading-12.5;
+    }
+
+    &__empty-desc {
+      @apply max-w-[77.6rem] text-2xl leading-8;
+    }
+
+    &__composer {
+      @apply rounded-[1.3rem] px-6.5 py-4.5 pr-6.5;
+    }
+
+    &__input-wrap {
+      @apply gap-5 pr-[12.2rem];
+    }
+
+    &__input-icon {
+      @apply h-[3.9rem] w-10;
+    }
+
+    &__input-divider {
+      @apply h-[3.9rem];
+    }
+
+    &__input {
+      @apply text-xl;
+
+      &::placeholder {
+        @apply text-xl;
+      }
+    }
+
+    &__send {
+      @apply right-[0.6rem] top-1.25 h-16.25 w-[10.2rem] translate-y-0 rounded-[1.3rem];
+
+      img {
+        @apply size-[4.8rem];
+      }
+    }
+  }
+}

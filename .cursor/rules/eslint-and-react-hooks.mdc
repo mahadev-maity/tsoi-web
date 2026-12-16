@@ -1,0 +1,51 @@
+---
+description: ESLint and React Compiler rules for tha-short-of-it — fix issues, never disable rules
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# ESLint — tha-short-of-it
+
+Before finishing TS/React work in `tha-short-of-it`, run:
+
+```bash
+npm run lint -- --max-warnings 0
+```
+
+**Zero errors and zero warnings** — `npm run lint` alone is not enough if warnings remain.
+
+- **Do not** add `eslint-disable` comments (including `react-hooks/exhaustive-deps`) unless the user explicitly asks.
+- **Do not** weaken `eslint.config.mjs` to silence errors.
+
+## `react-hooks/set-state-in-effect`
+
+**This rule must not report errors in the repo** — `npm run lint` must pass with zero `react-hooks/set-state-in-effect` violations. Fix the data flow; never disable the rule.
+
+Avoid synchronous `setState` in `useEffect` / `useLayoutEffect` bodies.
+
+- **Client hydration flag:** use `useClientMounted()` from `@/lib/booking/use-client-storage-value` (not `useEffect(() => setReady(true))`).
+- **Restoring UI from `sessionStorage` / `localStorage` on first paint:** use `useSyncExternalStore` with a **fixed `getServerSnapshot`** (no storage reads) and client `getSnapshot` after subscribe. Gate the first client paint with `useClientMounted()` so hydration HTML matches the server; remount once (`key` `ssr` → `hydrated`) or apply stored state only after mount. Listing filters must take route context (e.g. package vs vehicle) into `getServerSnapshot` — never default to outstation on package listing. Do **not** use `useMemo(() => readStorage())` on the client during render.
+- **Do not** use `queueMicrotask` only to silence mount-bootstrap lint; fix the data flow instead (snapshot or external store).
+- **Event / subscription callbacks** inside effects may call `setState` when external data changes (e.g. `window.addEventListener` handler).
+- **Data fetching:** `setLoading(true)` at the start of an `async` loader inside `useEffect`, not in a separate layout effect that only flips loading.
+- **Waiting on auth before fetch:** derive `if (!authReady || loading) return <Skeleton />` — do not `setLoading(true)` in an effect when `!authReady`.
+- **Clearing lists when input is null:** derive `const rows = request ? storedRows : []` with `useMemo` instead of `setRows([])` in an effect.
+- **Post-fetch UI rollback (e.g. invalid coupon):** surface settlement from the data hook — e.g. `useBookingSearchDetail(..., onRequestSettled)` in `finally` / promise callbacks — **not** a `useEffect` that watches `failedDetailFetchKey` and calls `setCouponCode` / `setAppliedCouponCode`. Keep busy flags in a ref set in the click handler so the callback sees the latest action without effect sync.
+
+## `react-hooks/exhaustive-deps`
+
+- Prefer fixing deps over disabling the rule.
+- **Window / storage event listeners** that call large in-component helpers: store the helper on a ref (`useLayoutEffect` → `helperRef.current = helper`) and invoke `helperRef.current(...)` inside the listener so the effect deps stay minimal (`[isInnerListingFilter]` etc.) without stale closures.
+
+## `react-hooks/refs`
+
+- Do not assign `ref.current = value` during render (except the initial `useRef(initial)` mount). Sync refs in `useLayoutEffect`/`useEffect`, or depend on props/state directly.
+- **Values shown in JSX** (labels, loading text, derived field `value` props) must come from **state** or props — not from reading `ref.current` in functions called during render. Pattern: `useState` for render + optional ref updated in the same `setState` functional updater (or `useLayoutEffect`) for async handlers / `.then` blocks that need the latest label without re-render.
+
+## `react-hooks/purity`
+
+- Do not call impure APIs (`Date.now()`, `Math.random()`) synchronously in effect bodies; use them inside deferred callbacks (e.g. event handlers) or in `useState` initializers when the value is mount-only (e.g. schedule anchor ms).
+
+## Unused code
+
+- Remove unused types/functions; wire handlers in JSX instead of leaving them `undefined` when the UI expects them.

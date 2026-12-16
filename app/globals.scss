@@ -1,0 +1,133 @@
+@use 'sass:meta';
+@use '../styles/partials/mixins' as *;
+
+@include meta.load-css('tailwindcss');
+@include meta.load-css('../styles/shared/home-slider-preinit');
+@import './theme.css';
+
+// Early focus tokens so the first :focus frame is not the browser default (black) outline.
+@include meta.load-css('../styles/core/focus');
+
+@include meta.load-css('../styles/app-shell');
+
+// Mobile-first root: 62.5% = 10px when browser default is 16px (1rem = 10px).
+// vw scaling only on desktop — using 0.534vw below 1200px makes rem sizes explode/collapse in DevTools.
+html {
+  font-size: 62.5%;
+  /* Reserve scrollbar space on right side only (LTR) to prevent layout shift when Fancybox opens */
+  scrollbar-gutter: stable;
+}
+
+body {
+  /* Also reserve scrollbar space on body (right side only) */
+  scrollbar-gutter: stable;
+}
+
+/* Prevent layout shift when Fancybox opens/closes */
+html.with-fancybox,
+html.with-panzoom-in-fullscreen {
+  /* Prevent horizontal shift */
+  overflow-x: hidden;
+}
+
+body.hide-scrollbar {
+  /* Prevent Fancybox's margin-right compensation which shifts mx-auto centered content */
+  margin-right: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Override Fancybox's body margin-right rule (from Fancybox CSS) */
+html.with-fancybox body.hide-scrollbar {
+  margin-right: 0 !important;
+}
+
+/* Keep lightbox images at natural aspect ratio (avoid 3:2 placeholder stretch). */
+.fancybox__container .f-panzoom__content,
+.fancybox__container .f-panzoom__content img {
+  object-fit: contain !important;
+}
+
+@include up(1200px) {
+  html {
+    font-size: 0.534vw;
+  }
+}
+
+[data-sonner-toaster] {
+  --width: 40rem;
+  font-family: inherit !important;
+  z-index: 99999 !important;
+}
+
+[data-sonner-toast][data-styled='true'] {
+  align-items: flex-start !important;
+  font-size: 1.6rem !important;
+  line-height: 2.2rem !important;
+  padding: 1.2rem 1.6rem !important;
+}
+
+[data-sonner-toast][data-styled='true'] [data-title],
+[data-sonner-toast][data-styled='true'] [data-description] {
+  font-size: 1.6rem !important;
+  line-height: 2.2rem !important;
+  font-weight: 500 !important;
+}
+
+[data-sonner-toast][data-styled='true'] [data-icon] {
+  align-self: flex-start !important;
+  height: 2rem !important;
+  width: 2rem !important;
+  margin-top: 0.1rem !important;
+}
+
+[data-sonner-toast][data-styled='true'] [data-close-button] {
+  align-self: flex-start !important;
+}
+
+@include meta.load-css('../styles/core/focus');
+
+/* Overlay scrollbar. The bar is painted over the content and does not reserve a gutter. */
+.os-scrollbar.os-theme-tsoi {
+  box-sizing: border-box;
+  --os-size: 0.8rem;
+  --os-padding-perpendicular: 0.2rem;
+  --os-padding-axis: 0.2rem;
+  --os-track-border-radius: 999px;
+  --os-handle-border-radius: 999px;
+  --os-handle-interactive-area-offset: 0.4rem;
+  --os-handle-bg: var(--color-brand);
+  --os-handle-bg-hover: var(--color-brand-soft);
+  --os-handle-bg-active: var(--color-brand);
+  --os-track-bg: transparent;
+  --os-track-bg-hover: transparent;
+  --os-track-bg-active: transparent;
+}
+
+[data-overlayscrollbars~='host'] > .os-scrollbar {
+  z-index: 80;
+}
+
+/* Page scrollport fills the window. Without this the viewport grows with the page and nothing scrolls. */
+.overlay-scroll-root[data-overlayscrollbars~='host'] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.overlay-scroll-root[data-overlayscrollbars~='host'] > [data-overlayscrollbars-viewport] {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+[data-overlayscrollbars-viewport] {
+  scroll-behavior: smooth;
+}
+
+@media (scripting: none) {
+  html,
+  body {
+    height: auto;
+    overflow: auto;
+  }
+}

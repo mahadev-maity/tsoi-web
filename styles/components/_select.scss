@@ -1,0 +1,249 @@
+@use "../partials/mixins" as *;
+
+.form-field.custom-select {
+  @apply block;
+}
+
+.custom-select {
+  @apply relative z-0 w-full block;
+
+  &.custom-select--open {
+    @apply z-50;
+  }
+
+  .form-field__subscript {
+    @apply hidden;
+  }
+
+  .select__placeholder {
+    @apply font-sans text-xl font-medium leading-5 text-black!;
+  }
+
+  .select__value {
+    @apply font-sans text-xl font-medium leading-5 text-black text-ellipsis;
+    @include truncate(1);
+  }
+
+  .form-field__infix {
+    @apply py-0 min-h-full w-fit!;
+  }
+
+  .form-field__surface {
+    @apply h-17.5 bg-white rounded-[1.9rem] border border-border;
+    @apply pl-5 pr-[30px]!;
+
+    @include up(768px) {
+      @apply rounded-[1.9rem];
+    }
+  }
+
+  .select__trigger {
+    @apply h-17.5;
+  }
+
+  .select__arrow,
+  .custom-select__arrow {
+    @apply rotate-0!;
+
+    &:before {
+      @include background-image("down-arrow-image.svg", no-repeat, $size: 14px);
+      @apply empty-content size-5 top-1/2 translate-y-[-24%] -right-3.5 absolute;
+      @include transition;
+    }
+
+    svg {
+      @apply hidden;
+    }
+  }
+
+  &.disabled,
+  &.form-field--disabled {
+    @apply pointer-events-none cursor-default;
+
+    .form-field__surface {
+      @apply bg-surface-disabled border-border-disabled text-text-muted overflow-hidden;
+    }
+
+    .select__arrow,
+    .custom-select__arrow {
+      @apply hidden;
+    }
+  }
+
+  &.invalid-control {
+    .form-field__surface {
+      @apply border border-red!;
+    }
+  }
+
+  .form-field__infix {
+    @apply relative py-0 min-h-full w-full!;
+  }
+
+  .select__arrow {
+    @apply relative shrink-0 ml-auto self-center text-[0px] leading-0;
+  }
+
+  .select__value {
+    @apply flex-1 min-w-0 w-full;
+  }
+}
+
+.custom-select-panel {
+  @apply border border-[#aaa] mt-1 max-h-70 overflow-hidden rounded-[15px] bg-white! z-30 box-border;
+  @include property("box-shadow", 0 2px 3px 0px rgba(0, 0, 0, 0.1) !important);
+
+  &__list {
+    @apply m-0 max-h-70 list-none overflow-x-hidden overflow-y-auto overscroll-contain p-0 pt-1;
+    @include custom-scrollbar;
+
+    &::-webkit-scrollbar-track {
+      margin: 0.45rem 0.35rem 0.45rem 0;
+      @apply rounded-xl bg-primary-300;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply rounded-xl bg-[#EFAE2E];
+    }
+  }
+
+  .select-menu__item {
+    @include property("min-height", auto, true);
+    @apply flex w-full items-center box-border select-none border-0 bg-transparent text-left font-[inherit] cursor-pointer pr-3 pl-3.5 py-2.5 outline-none;
+    @include transition;
+
+    &.select-menu__item--empty {
+      @apply cursor-default pointer-events-none text-text-muted;
+
+      span {
+        @apply font-sans text-base font-medium text-text-muted;
+      }
+
+      &:hover {
+        @apply bg-transparent!;
+
+        span {
+          @apply text-text-muted;
+        }
+      }
+    }
+
+    &.select-menu__item--active {
+      @apply bg-transparent border border-transparent;
+    }
+
+    &.select-menu__item--selected,
+    &[aria-selected="true"] {
+      @apply bg-primary/10!;
+      @apply border border-transparent;
+
+      span {
+        @apply text-primary-100;
+      }
+    }
+
+    &:hover {
+      @apply bg-primary/10!;
+
+      span {
+        @apply text-primary-100;
+      }
+    }
+
+    span {
+      @apply text-lg leading-none font-medium font-sans!;
+      @apply text-secondary block w-full max-w-full box-border overflow-hidden text-ellipsis whitespace-nowrap;
+      @include property("word-break", break-word);
+      @include transition;
+    }
+  }
+}
+
+.custom-select-panel--anchored {
+  @apply absolute top-[calc(100%+4px)] right-0 left-0 z-30 m-0 w-full box-border p-0;
+}
+
+.custom-select-panel__viewport {
+  @apply p-0 w-full max-w-full box-border;
+}
+
+.custom-select__host {
+  @apply relative block w-full;
+}
+
+.custom-select__wrapper-trigger {
+  @apply flex items-center w-full h-full min-h-[inherit] box-border m-0 font-[inherit] text-inherit text-left cursor-pointer appearance-none border-0 bg-transparent;
+
+  &:focus-visible {
+    @apply outline-none;
+  }
+
+  &:disabled {
+    @apply cursor-default;
+  }
+}
+
+.custom-select__flex,
+.form-field__flex {
+  @apply flex items-center w-full h-full min-w-0 min-h-[inherit] box-border;
+}
+
+.custom-select__infix {
+  @apply flex items-center flex-[1_1_auto] min-w-0 w-auto;
+}
+
+.custom-select__arrow-slot {
+  @apply block size-0 overflow-hidden;
+}
+
+.review-traveller__country.custom-select {
+  @apply shrink-0 grow-0 basis-auto;
+}
+
+.review-traveller__select.custom-select .custom-select__wrapper-trigger,
+.review-traveller__country.custom-select .custom-select__wrapper-trigger,
+.review-traveller__select.custom-select .form-field__surface,
+.review-traveller__select.custom-select .select__trigger,
+.review-traveller__country.custom-select .form-field__surface,
+.review-traveller__country.custom-select .select__trigger {
+  @apply h-12.5 min-h-12.5 max-h-12.5;
+
+  @include up(768px) {
+    @apply h-15 min-h-15 max-h-15;
+  }
+
+  @include up(1200px) {
+    @apply h-17.5 min-h-17.5 max-h-17.5;
+  }
+}
+
+.review-traveller__select.custom-select .form-field__surface,
+.review-traveller__country.custom-select .form-field__surface,
+.review-traveller__select.custom-select .select__placeholder,
+.review-traveller__country.custom-select .select__placeholder {
+  @apply text-lg;
+
+  @include up(768px) {
+    @apply text-xl;
+  }
+}
+
+.review-traveller__select.custom-select .select__value,
+.review-traveller__country.custom-select .select__value {
+  @apply text-base;
+
+  @include up(768px) {
+    @apply text-xl;
+  }
+}
+
+.review-traveller__select.custom-select.form-field--disabled,
+.review-traveller__select.custom-select.disabled {
+  .form-field__surface {
+    @apply cursor-not-allowed border-border-disabled bg-surface-disabled;
+  }
+
+  .select__value {
+    @apply text-text-muted!;
+  }
+}

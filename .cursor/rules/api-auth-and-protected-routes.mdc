@@ -1,0 +1,42 @@
+---
+description: When adding a new backend API call or a new page, ask the user for its token mode (ENDPOINT_AUTH_MODE) and whether it is login-required (logout redirect)
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# API auth mode and logout redirect — tha-short-of-it
+
+Two central files decide how auth works. Every new API and every new page must be registered in them. **Never guess: ask the user first.**
+
+## 1. New backend API → `ENDPOINT_AUTH_MODE`
+
+File: `lib/api/endpoint-auth.ts`
+
+Whenever you add a call to a backend endpoint that is not already in `ENDPOINT_AUTH_MODE`, **stop and ask the user** before finishing:
+
+> "New endpoint `v1/<path>` — is a token **required**, **optional**, or **none**?"
+
+Then add the entry, using the path without the host and without `v1/` (for example `'booking/search': 'optional'`), in the matching group:
+
+- `required` (token must be sent): 401 → shared `auth/regenerateToken` → retry; if regenerate fails → logout and reject. **This is the default for unlisted endpoints**, so still ask, and add it explicitly only if the user wants it documented.
+- `optional` (token sent when present): 401 → shared refresh → retry; if refresh fails → logout once, then retry once **without** a token.
+- `none` (public): never sends `Authorization`, never triggers refresh or logout.
+
+Don't scatter `skipAuth` / `attachAuth` / `authMode` options at call sites to get the same result. Use the map.
+
+## 2. New page / route → logout redirect
+
+File: `lib/auth/protected-routes.ts` (plus `isCustomerAccountRoute` in `lib/account/account-routes.ts` for account pages)
+
+Whenever you add a new page under `app/`, **stop and ask the user**:
+
+> "New page `/<route>` — does it require login? (If yes, logging out or a failed token refresh will redirect to `LOGOUT_REDIRECT_PATH`.)"
+
+- **Login required** → add its prefix to `PROTECTED_AUTH_ROUTE_PREFIXES` (or to `isCustomerAccountRoute` if it is an account page).
+- **Public / guest-browsable** → don't add it. On logout the page must stay put. If it shows auth-dependent or optional-token data, listen for `bk-auth-changed` and refetch as a guest (see `vehicle-listing-view.tsx` / `package-listing-view.tsx`), without loops.
+
+Never add `router.replace('/')` or any other unconditional redirect on logout. Always gate redirects with `shouldRedirectAfterLogout(pathname)`.
+
+## Current protected pages
+
+None. Home, login, auth, forbidden, and not-found are public.

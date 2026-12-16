@@ -1,0 +1,43 @@
+// Keyboard focus (Tab). Pointer focus stays unstyled unless html.user-is-tabbing (keyboard-focus.ts).
+// Do not animate outline — transition-all on links would tween browser default → accent.
+
+$focus-accent: var(--color-accent);
+
+:focus {
+  outline: none !important;
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow,
+    transform, filter, text-decoration-color !important;
+}
+
+html:not(.user-is-tabbing) :focus-visible {
+  box-shadow: none !important;
+}
+
+html.user-is-tabbing :focus-visible {
+  outline: 2px solid $focus-accent !important;
+  outline-offset: 2px !important;
+}
+
+html.user-is-tabbing {
+  .home-booking__field:has(:focus-visible),
+  .home-booking__field--picker:focus-visible {
+    border-color: $focus-accent !important;
+  }
+
+  .home-booking__stop-card--editing:has(:focus-visible) {
+    border-color: $focus-accent !important;
+  }
+
+  .home-booking__stop-search:focus-visible,
+  .review-traveller__input:focus-visible {
+    border-color: $focus-accent !important;
+  }
+
+  .fleet-owner-onboard-dialog .formcontrol:focus-visible {
+    border-color: $focus-accent !important;
+  }
+}
+
+.home-booking__input:focus {
+  outline: none !important;
+}

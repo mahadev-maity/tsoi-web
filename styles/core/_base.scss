@@ -1,0 +1,81 @@
+@use '../partials/mixins' as *;
+
+@layer base {
+.no-spacing {
+  @apply m-0 p-0;
+}
+.font-basic {
+  @apply text-base leading-[1.1] font-sans font-normal text-secondary;
+}
+* {
+  @extend .no-spacing;
+  @apply font-sans;
+}
+body {
+  @extend .font-basic;
+  @apply flex min-h-dvh flex-col antialiased overflow-x-hidden box-border;
+  @apply tracking-normal!;
+  @include custom-scrollbar;
+  &::-webkit-scrollbar {
+    @apply w-[5px];
+  }
+}
+body.not-scrollable {
+  @apply overflow-hidden!;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @extend .font-basic;
+  @extend .no-spacing;
+  @apply tracking-normal;
+  color: inherit;
+  @include property('word-break', break-word);
+}
+p {
+  @extend .font-basic;
+  @extend .no-spacing;
+  color: inherit;
+  @include property('word-break', break-word);
+}
+ol,
+ul {
+  @apply list-none;
+  @extend .no-spacing;
+}
+a,
+a:hover {
+  @apply no-underline font-sans;
+  @include transition;
+  -webkit-tap-highlight-color: rgb(254 161 22 / 25%);
+}
+button {
+  @apply font-sans;
+  @include property('background-color', none);
+  @include transition;
+  -webkit-tap-highlight-color: rgb(254 161 22 / 25%);
+}
+input {
+  @apply filter-none!;
+  @apply font-sans;
+  -webkit-tap-highlight-color: rgb(254 161 22 / 25%);
+}
+textarea,
+select {
+  -webkit-tap-highlight-color: rgb(254 161 22 / 25%);
+}
+
+input:focus {
+  @apply shadow-none!;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  @apply appearance-none;
+}
+img {
+  @apply max-w-full h-auto;
+}
+}

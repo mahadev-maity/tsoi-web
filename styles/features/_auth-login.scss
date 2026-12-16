@@ -1,0 +1,348 @@
+@use '../partials/mixins' as *;
+
+.auth-login {
+  @apply flex w-full max-w-full flex-col gap-6 text-center;
+
+  &__content {
+    @apply flex w-full flex-col items-center gap-5 text-center;
+  }
+
+  &__title {
+    @apply m-0 w-full text-center font-display text-[2.8rem] font-semibold leading-none text-black;
+  }
+
+  &__subtitle {
+    @apply m-0 w-full text-center font-sans text-[1.6rem] font-normal leading-6 text-text-body;
+  }
+
+  &__form {
+    @apply flex w-full flex-col gap-6;
+  }
+
+  &__field {
+    @apply relative w-full;
+
+    &.invalid-control .auth-login__input {
+      @apply border-red;
+    }
+  }
+
+  &__input {
+    @apply box-border h-12.5 w-full rounded-[1.4rem] border border-border-soft bg-white px-4 text-center font-sans text-[1.6rem] font-medium leading-none text-black outline-none transition-colors duration-200;
+
+    &::placeholder {
+      @apply text-text-muted;
+    }
+  }
+
+  &__main {
+    @apply flex w-full flex-col gap-6;
+  }
+
+  &__actions {
+    @apply flex w-full flex-col gap-4;
+  }
+
+  &__continue {
+    @apply flex h-12.5 w-full cursor-pointer items-center justify-center rounded-[1.1rem] border-0 bg-accent px-6 py-0 font-sans text-[1.6rem] font-semibold uppercase leading-none text-text transition-colors duration-200;
+
+    &:hover {
+      @apply bg-accent-100;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+  }
+
+  &__signup {
+    @apply m-0 text-center font-sans text-[1.4rem] font-normal leading-6 text-black;
+  }
+
+  &__signup-link {
+    @apply font-semibold uppercase text-accent-link no-underline transition-colors duration-200;
+
+    &:hover {
+      @apply text-accent-legal;
+    }
+  }
+
+  &__social-block {
+    @apply flex w-full flex-col gap-6;
+  }
+
+  &__divider {
+    @apply relative w-full text-center;
+  }
+
+  &__divider-line {
+    @apply empty-content absolute left-0 right-0 top-2.5 z-1 h-px w-full bg-white opacity-[0.3];
+    background: linear-gradient(90deg, #fff 0%, #333 49.52%, #fff 100%);
+  }
+
+  &__divider-text {
+    @apply relative z-10 bg-white px-3 font-sans text-[1.4rem] font-medium leading-5 text-black;
+  }
+
+  /* ORIGINAL DESIGN — tall stacked social cards (Google / Apple / Facebook)
+  &__socials {
+    @apply flex w-full flex-wrap items-start justify-center gap-2;
+  }
+
+  &__social {
+    @apply box-border flex h-25 w-auto min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-border-social bg-white px-2 py-3 transition-colors duration-200;
+
+    &:hover {
+      @apply border-accent-pale bg-surface-warm;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+  }
+
+  &__social-icon {
+    @apply relative block size-[2.8rem] shrink-0 overflow-hidden;
+
+    img {
+      @apply size-full object-contain;
+    }
+  }
+
+  &__social-label {
+    @apply w-full text-center font-sans text-[1.2rem] font-semibold uppercase leading-4 text-text;
+  }
+  */
+
+  &__social-block--redesign {
+    @apply gap-4;
+  }
+
+  &__provider-grid {
+    @apply grid w-full grid-cols-1 gap-3;
+  }
+
+  &__provider {
+    @apply box-border flex h-12.5 w-full cursor-pointer items-center justify-center gap-3 rounded-[1.4rem] border border-border-social bg-white px-4 py-0 font-sans text-[1.5rem] font-semibold leading-none text-text transition-colors duration-200;
+
+    &:hover:not(:disabled) {
+      @apply border-accent-pale bg-surface-warm;
+    }
+
+    &:focus-visible {
+      @apply outline-none ring-2 ring-accent ring-offset-2;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-60;
+    }
+  }
+
+  &__provider-icon {
+    @apply relative block size-6 shrink-0 overflow-hidden;
+
+    img {
+      @apply size-full object-contain;
+    }
+  }
+
+  &__provider-label {
+    @apply font-sans text-[1.5rem] font-semibold leading-none text-text;
+  }
+
+  &__legal {
+    @apply m-0 text-center font-sans text-[1.4rem] font-normal leading-6 text-black;
+  }
+
+  &__legal-link {
+    @apply text-accent-legal underline decoration-solid underline-offset-[0.2rem] transition-colors duration-200;
+
+    &:hover {
+      @apply text-accent-link;
+    }
+
+    &:focus-visible {
+      @include focus-accent-visible;
+      @apply rounded-xs;
+    }
+
+    &:active {
+      @apply text-accent-link;
+    }
+  }
+}
+
+@include up(768px) {
+  .auth-login {
+    @apply max-w-full gap-8 text-left;
+
+    &__content,
+    &__form {
+      @apply gap-8;
+    }
+
+    &__content {
+      @apply items-start text-left;
+    }
+
+    &__title,
+    &__subtitle {
+      @apply text-left;
+    }
+
+    &__title {
+      @apply text-[3.2rem] leading-9;
+    }
+
+    &__subtitle {
+      @apply text-lg leading-7;
+    }
+
+    &__input {
+      @apply h-15 rounded-2xl px-5 text-left text-lg;
+    }
+
+    &__main {
+      @apply gap-8;
+    }
+
+    &__continue {
+      @apply h-[5.6rem] text-lg;
+    }
+
+    &__signup,
+    &__divider-text,
+    &__legal {
+      @apply text-base;
+    }
+
+    &__social-block--redesign {
+      @apply gap-6;
+    }
+
+    &__provider-grid {
+      @apply grid-cols-2 gap-3;
+    }
+
+    &__provider {
+      @apply h-15 rounded-2xl text-lg;
+    }
+
+    &__provider-icon {
+      @apply size-7;
+    }
+
+    &__provider-label {
+      @apply text-lg;
+    }
+
+    /* ORIGINAL DESIGN
+    &__social-block {
+      @apply gap-8;
+    }
+
+    &__socials {
+      @apply flex-nowrap gap-3;
+    }
+
+    &__social {
+      @apply h-25 w-35 flex-none gap-4 rounded-[1.4rem] px-4 py-4;
+    }
+
+    &__social-icon {
+      @apply size-8;
+    }
+
+    &__social-label {
+      @apply text-md leading-5;
+    }
+    */
+  }
+}
+
+@include up(1200px) {
+  .auth-login {
+    @apply gap-24;
+
+    &__content,
+    &__form {
+      @apply gap-7.5;
+    }
+
+    &__title {
+      @apply text-[4.8rem] leading-10;
+    }
+
+    &__subtitle {
+      @apply text-xl leading-7;
+    }
+
+    &__input {
+      @apply h-17.5 rounded-[1.9rem] text-xl;
+    }
+
+    &__main {
+      @apply gap-9;
+    }
+
+    &__actions {
+      @apply gap-5;
+    }
+
+    &__continue {
+      @apply h-14.75 px-8.75 py-[1.7rem] text-lg;
+    }
+
+    &__signup,
+    &__divider-text,
+    &__legal {
+      @apply text-lg leading-6.75;
+    }
+
+    &__divider-text {
+      @apply leading-5;
+    }
+
+    &__social-block--redesign {
+      @apply gap-8;
+    }
+
+    &__provider-grid {
+      @apply gap-4;
+    }
+
+    &__provider {
+      @apply h-17.5 rounded-[1.9rem] text-xl;
+    }
+
+    &__provider-icon {
+      @apply size-8;
+    }
+
+    &__provider-label {
+      @apply text-xl;
+    }
+
+    /* ORIGINAL DESIGN
+    &__social-block {
+      @apply gap-10;
+    }
+
+    &__socials {
+      @apply flex-nowrap gap-3.5;
+    }
+
+    &__social {
+      @apply h-[12.6rem] w-42.5 shrink-0 gap-5 rounded-2xl px-8.75 py-5;
+    }
+
+    &__social-icon {
+      @apply size-9;
+    }
+
+    &__social-label {
+      @apply text-md leading-5;
+    }
+    */
+  }
+}

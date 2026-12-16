@@ -1,0 +1,48 @@
+---
+description: Home booking filter, outstation drop time, and hover tooltips (parity with bk_customer_web)
+globs: "**/components/booking/**,**/styles/shared/_booking-filter.scss,**/lib/booking/booking.ts"
+alwaysApply: false
+---
+
+# Booking filter — tha-short-of-it
+
+Parity reference: `bk_customer_web` `booking-filter` (Angular).
+
+## Outstation drop time
+
+- API/search payload sends `OUTSTATION_DROP_TIME` (`'21:45'` = 9:45 PM).
+- **UI label is 9:45 PM** — use `OUTSTATION_DROP_TIME_DISPLAY` (`main: '09:45', sub: 'PM'`), which matches `hour24ToPickerTime(OUTSTATION_DROP_TIME)`.
+- **Round trip:** show disabled **Drop Time** field (`09:45 PM`) in the outstation grid (6 data columns + Search at ≥1200px).
+- **One way:** **hide** Drop Time; use `home-booking__form--outstation-one-way` (one fewer column). Do not show drop-time tooltip on Pickup-Time unless product asks.
+
+## Hover tooltips (one pattern)
+
+- Use **`BookingHoverTooltip`** from `@/components/booking/booking-hover-tooltip` only — not `data-tooltip` / CSS `::after` on `home-booking__picker-trigger`.
+- Renders via **portal** to `document.body`, `position: fixed`, below anchor (`home-booking__field-tooltip`).
+- Wrap the **field** (airport input block, rental package button, round-trip drop time div). Use `interactiveChild` when the child is a `button` or `input`.
+- Copy: `OUTSTATION_DROP_TIME_TOOLTIP`, `AIRPORT_SELECT_CITY_TOOLTIP`, `RENTAL_PACKAGE_SELECT_CITY_TOOLTIP` in `booking-filter.tsx` / `booking.ts`.
+- SCSS: `home-booking__tooltip-anchor` sets `pointer-events: none` on disabled inner controls so hover hits the anchor.
+
+## Pickup / forms
+
+- Native time picker: `TimePickerField` in `booking-filter.tsx` — no tooltip prop unless product specifies.
+- Preserve existing grid breakpoints in `_booking-filter.scss`; inner listing filter uses `overflow-visible` so portaled tooltips are not clipped.
+
+## Auto-advance to the next field
+
+Committing a value moves focus to the next field in the tab and opens its dropdown (Savaria-style flow).
+
+- Chain per tab lives in `buildBookingChain()` in `booking-filter.tsx`; it always ends on the **Search** button.
+  - Outstation: From → To → Departure → (Return, round trip only) → Pickup-Time → Search
+  - Package: From City → To City → Departure → Return → Pickup-Time → Search
+  - Local Rental: City → Pick-up Date → Pick-up Time → Select Package → Search
+  - Airport: City → (Airport/Address in visual order) → Pick-up Date → Pick-up Time → Search
+- Advances happen **on commit only** (option/date/time picked), never while typing — call `advanceBookingFilter(key)` from the commit handler.
+- `advanceBookingFilter` only stores the request in `advanceRequest` state; the hand-off itself runs from an effect on a later tick. That delay is deliberate: it lets the committing click finish bubbling so no `ClickOutside` handler can close the picker we just opened, and it means the attempt sees the newest loading flags.
+- Each chain field's `open()` returns `'opened' | 'pending' | 'skipped'`. A field gated on a fetch (city list, airport list, rental slabs) returns `'pending'` and is **retried** until its data lands — do not skip it, or the hand-off becomes intermittent depending on whether the fetch had already resolved. `'skipped'` is for fields that can never open (no city chosen, not rendered).
+- After `ADVANCE_RETRY_WINDOW_MS` (3s) a still-pending field is abandoned and the flow continues to the next usable field, so a hung request never strands the user.
+- Text inputs are focused (their `onFocus` opens the picker); date/time/package buttons are focused **and** opened via `setOpenPicker`.
+- **Always advance to the immediately next field**, even when it already has a value (this also covers starting mid-form, e.g. picking Departure goes to Return).
+- Element ids for the chain live in `BOOKING_FIELD_ELEMENT_IDS`; `DatePicker` takes an optional `triggerId`, `TimePickerField` an optional `elementId`. Keep them unique per rendered tab (only one tab renders at a time).
+- Never put `setOpenPicker(null)` *after* an advance call — the last state write wins, so order the handler as `setOpenPicker(null)` then `advanceBookingFilter(...)`.
+

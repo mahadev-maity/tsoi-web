@@ -1,0 +1,113 @@
+@use 'sass:math';
+
+@mixin font-size($font-size, $important: false) {
+  @if $important {
+    font-size: math.div($font-size, 10) + rem !important;
+  } @else {
+    font-size: math.div($font-size, 10) + rem;
+  }
+}
+
+@mixin rounded($radius, $important: false) {
+  @if $important {
+    border-radius: math.div($radius, 10) + rem !important;
+  } @else {
+    border-radius: math.div($radius, 10) + rem;
+  }
+}
+
+@mixin flex-all($flex, $align-items, $justify-content: null) {
+  display: $flex;
+  align-items: $align-items;
+  justify-content: $justify-content;
+}
+
+@mixin property($property, $value, $important: false) {
+  @if $important {
+    #{$property}: $value !important;
+  } @else {
+    #{$property}: $value;
+  }
+}
+
+$imagePath: '/images';
+
+@mixin background-image($img, $repeat: null, $position: null, $size: null, $attachment: null) {
+  background-image: url('#{$imagePath}/#{$img}');
+  background-repeat: $repeat;
+  background-position: $position;
+  background-size: $size;
+  background-attachment: $attachment;
+}
+
+@mixin truncate($line-clamp) {
+  display: -webkit-box;
+  -webkit-line-clamp: $line-clamp;
+  -webkit-box-orient: vertical;
+  line-break: anywhere;
+  @apply overflow-hidden;
+}
+
+// Matches bk_customer_web — WebKit scrollbar only (no Firefox scrollbar-width).
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    @apply w-[3px];
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-primary-300 rounded-xl;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-[#EFAE2E] rounded-xl;
+  }
+}
+
+@mixin calc($property, $value) {
+  #{$property}: calc(#{$value});
+}
+
+@mixin transition {
+  @apply duration-300 ease-in-out;
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow,
+    transform, filter, text-decoration-color;
+}
+
+/** Keyboard focus — match brand accent (#fea116) across the customer app. */
+@mixin focus-accent-visible {
+  @apply outline-none ring-2 ring-accent ring-offset-2;
+}
+
+@mixin autofill {
+  box-shadow: 0 0 0 50px white inset;
+  -webkit-box-shadow: 0 0 0 50px white inset;
+  -webkit-text-fill-color: #666666;
+}
+
+@mixin input-placeholder {
+  @apply font-sans text-md leading-[1.1] font-normal text-gray-200;
+  @apply not-italic opacity-100;
+}
+
+@mixin auth-placeholder {
+  @apply font-sans text-md leading-[1.1] font-normal text-gray-200;
+  @apply not-italic opacity-100;
+}
+
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin up($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin between($min, $max) {
+  @media (min-width: $min) and (max-width: $max) {
+    @content;
+  }
+}

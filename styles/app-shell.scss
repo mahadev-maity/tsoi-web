@@ -1,0 +1,27 @@
+// Loaded from globals on every route (header, footer, auth, shared form chrome).
+@use 'core/base';
+@use 'core/form';
+@use 'core/button';
+@use 'core/layout';
+@use 'core/dialogs';
+
+@use 'layout/header';
+@use 'layout/footer';
+@use 'layout/main-layout';
+
+@use 'components/select';
+@use 'components/date-picker';
+@use 'components/site-overrides';
+
+@use 'shared/auth-verify-dialog';
+@use 'shared/ai-assistance-dialog';
+@use 'shared/edit-booking-dialog';
+@use 'shared/page-skeleton';
+
+@use 'features/auth-otp';
+@use 'features/auth-login';
+@use 'features/auth-dialog';
+@use 'features/auth-callback';
+@use 'features/http-status';
+@use 'features/fleet-owner-onboard-dialog';
+@use 'features/notifications';

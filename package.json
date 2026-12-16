@@ -1,0 +1,35 @@
+{
+  "name": "tha-short-of-it",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4005 --webpack",
+    "build": "next build",
+    "start": "next start -p 4005",
+    "lint": "eslint",
+    "lint:strict": "eslint --max-warnings 0",
+    "fix:tailwind-canonical": "node scripts/fix-tailwind-canonical-classes.mjs",
+    "fix:tailwind-canonical:check": "node scripts/fix-tailwind-canonical-classes.mjs --check"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.107.1",
+    "next": "16.3.7",
+    "overlayscrollbars": "^2.17.1",
+    "overlayscrollbars-react": "^0.5.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.7",
+    "postcss-import": "^17.0.0",
+    "sass": "^1.105.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

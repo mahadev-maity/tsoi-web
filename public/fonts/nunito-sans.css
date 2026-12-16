@@ -1,0 +1,16 @@
+/* Self-hosted Nunito Sans — latin subset, weights 200–900. */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/nunito-sans/nunito-sans-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/nunito-sans/nunito-sans-latin-italic.woff2') format('woff2');
+}

@@ -1,0 +1,138 @@
+@use '../partials/mixins' as *;
+
+.auth-callback {
+  @apply flex w-full items-center justify-center bg-surface-cream px-5 py-20 text-center;
+  min-height: min(72vh, 56rem);
+
+  &__card {
+    @apply flex w-full max-w-120 flex-col items-center rounded-[2rem] border border-border-dialog bg-white px-8 py-12 shadow-[0_1.2rem_4rem_rgba(0,0,0,0.06)];
+    animation: auth-callback-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  &__logo {
+    @apply m-0 h-auto w-35 max-w-full object-contain;
+  }
+
+  &__providers {
+    @apply mt-8 flex items-center justify-center gap-4;
+  }
+
+  &__provider-icon {
+    @apply flex size-14 items-center justify-center rounded-2xl border border-border-dialog bg-surface-cream;
+
+    img {
+      @apply size-7 object-contain;
+    }
+  }
+
+  &__connector {
+    @apply font-sans text-sm font-semibold uppercase tracking-[0.2em] text-text-muted;
+  }
+
+  &__title {
+    @apply m-0 mt-8 font-display text-[3.2rem] font-semibold leading-tight text-black;
+  }
+
+  &__text {
+    @apply mt-3 mb-0 max-w-90 font-sans text-lg font-medium leading-7 text-text-secondary;
+  }
+
+  &__dots {
+    @apply my-8 flex items-center justify-center gap-3.5;
+  }
+
+  &__dot {
+    @apply block size-5 rounded-sm bg-accent;
+    transform: rotate(45deg);
+    animation: auth-callback-pulse 1.1s ease-in-out infinite;
+
+    &:nth-child(1) {
+      opacity: 1;
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      opacity: 0.8;
+      animation-delay: 0.12s;
+    }
+
+    &:nth-child(3) {
+      opacity: 0.6;
+      animation-delay: 0.24s;
+    }
+
+    &:nth-child(4) {
+      opacity: 0.4;
+      animation-delay: 0.36s;
+    }
+
+    &:nth-child(5) {
+      opacity: 0.22;
+      animation-delay: 0.48s;
+    }
+  }
+
+  &__note {
+    @apply m-0 font-sans text-base font-medium leading-6 text-text-secondary;
+  }
+
+  &__actions {
+    @apply mt-8 flex flex-wrap justify-center gap-3;
+  }
+
+  &__btn {
+    @apply inline-flex h-12.5 min-w-40 cursor-pointer items-center justify-center rounded-[1.9rem] border border-accent bg-accent px-7 font-sans text-base font-medium leading-none text-text no-underline transition-colors duration-200;
+
+    &:hover,
+    &:focus-visible {
+      @apply border-accent-100 bg-accent-100 outline-none;
+    }
+  }
+
+  &__btn--outline {
+    @apply border-border-dialog bg-white text-black;
+
+    &:hover,
+    &:focus-visible {
+      @apply border-accent bg-white;
+    }
+  }
+
+  &--error &__title {
+    @apply text-[2.8rem];
+  }
+
+  &--error &__provider-icon--apple {
+    @apply border-red/30 bg-red/5;
+  }
+}
+
+@keyframes auth-callback-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-callback-pulse {
+  0%,
+  100% {
+    transform: rotate(45deg) scale(0.72);
+  }
+
+  50% {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-callback__card,
+  .auth-callback__dot {
+    animation: none;
+  }
+}

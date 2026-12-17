@@ -1,6 +1,5 @@
 @reference 'tailwindcss';
 @reference '../../app/theme.css';
-
 html:has(.home-page) {
   scrollbar-gutter: auto;
 
@@ -14,7 +13,9 @@ html:has(.home-page) {
 }
 
 .home-container {
-  @apply mx-auto w-full max-w-[192rem] px-4;
+  @apply mx-auto w-full max-w-[168rem] px-0;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 
   @media (min-width: 768px) {
     @apply px-8;
@@ -169,19 +170,19 @@ html:has(.home-page) {
   }
 
   &__genre-list {
-    @apply flex items-center gap-[1.244rem];
+    @apply flex items-center gap-3;
   }
 
   &__genre {
-    @apply inline-flex h-10.5 shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] bg-transparent px-[1.96rem] pb-0.5 text-[1.8rem] leading-6.25 font-medium text-white;
+    @apply inline-flex h-10.5 shrink-0 items-center justify-center rounded-full border-[0.1193rem] border-[#a3a3a3] bg-transparent px-[1.9rem] pb-0.5 text-[1.8rem] leading-6.25 font-medium text-white;
 
     &--active {
-      @apply min-w-16.75 border-brand bg-brand text-white;
+      @apply border-brand bg-brand text-white;
     }
   }
 
   &__all-genres {
-    @apply inline-flex h-10.5 w-45 shrink-0 items-center justify-start gap-4.5 rounded-full border-[0.1193rem] border-brand bg-black pr-5 pl-[1.931rem] text-[2rem] leading-6.5 font-medium text-brand;
+    @apply inline-flex h-10.5 w-45 shrink-0 items-center justify-start gap-4 rounded-full border-[0.1193rem] border-brand bg-black px-[1.9rem] text-[2rem] leading-6.5 font-medium text-brand;
   }
 
   &__genre-arrow {
@@ -210,7 +211,7 @@ html:has(.home-page) {
   }
 
   &__track {
-    @apply flex gap-[1.94rem];
+    @apply flex gap-[1.7rem];
   }
 
   &__arrow {
@@ -221,11 +222,11 @@ html:has(.home-page) {
     }
 
     &--previous {
-      @apply left-[8.6rem];
+      @apply left-[4.6rem];
     }
 
     &--next {
-      @apply right-20.75;
+      @apply right-[4.6rem];
     }
   }
 
@@ -267,7 +268,10 @@ html:has(.home-page) {
   }
 
   &__genre {
-    @apply absolute top-[1.67rem] left-[1.9rem] inline-flex h-[2.46rem] items-center rounded-full border-[0.0685rem] border-white/45 px-[1.7113rem] text-[1.196rem] leading-none font-bold;
+    @apply absolute top-[1.67rem] left-[1.9rem] inline-flex min-w-[12.6rem] h-[2.6rem] items-center rounded-full  px-[1.7113rem] text-[1.196rem] leading-none font-bold;
+    // @include background-image("category-frame.png", no-repeat, center, 132px);
+    background: url(../../public/images/home/category-frame.png);
+    background-repeat: no-repeat;
   }
 
   &__body {
@@ -315,7 +319,7 @@ html:has(.home-page) {
     @apply pointer-events-none absolute rounded-full;
 
     &--one {
-      @apply left-[-4.3rem] top-13.5 size-195.5 bg-brand/15 blur-[7.5rem];
+      @apply left-[-4.3rem] top-[10rem] size-[72rem] bg-brand/15 blur-[7.5rem];
     }
 
     &--two {
@@ -508,7 +512,7 @@ html:has(.home-page) {
 
     // Figma draws each divider as a white-to-transparent gradient line.
     &:not(:first-child)::before {
-      content: '';
+      content: "";
       @apply absolute top-0 left-0 h-px w-full bg-linear-to-r from-white to-transparent;
     }
   }
@@ -542,7 +546,7 @@ html:has(.home-page) {
     @apply absolute top-0 left-0 h-[105.8rem] w-full;
 
     &--backdrop::after {
-      content: '';
+      content: "";
       @apply absolute inset-y-0 left-0 w-[34.95%] bg-[#0e0000];
     }
   }
@@ -999,7 +1003,7 @@ html:has(.home-page) .site-footer {
     }
 
     .site-footer__main {
-      @apply pt-40.75;
+      padding-top: 16rem !important;
     }
 
     .site-footer__grid {
@@ -1047,7 +1051,7 @@ html:has(.home-page) .site-footer {
     }
 
     .site-footer__bottom-inner::before {
-      content: '';
+      content: "";
       @apply pointer-events-none absolute -top-px left-0 h-px w-full bg-white/10;
     }
 

@@ -1,4 +1,4 @@
-@use '../partials/mixins' as *;
+@use "../partials/mixins" as *;
 
 .main-layout,
 .edit-layout {
@@ -7,7 +7,8 @@
 
 // Shared page gutter used by header, footer and sections (see `pageContainer` in `lib/site/layout.ts`).
 .page-container {
-  @apply mx-auto w-full max-w-[192rem] px-4;
+  @apply mx-auto w-full max-w-[168rem];
+  padding: 0 !important;
 
   @include up(768px) {
     @apply px-8;

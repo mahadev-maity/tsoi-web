@@ -31,7 +31,11 @@ const eyeIcon = (
       d="M1 9s4-7 11-7 11 7 11 7-4 7-11 7S1 9 1 9Z"
       strokeLinejoin="round"
     />
-    <circle cx="12" cy="9" r="3.2" />
+    <circle
+      cx="12"
+      cy="9"
+      r="3.2"
+    />
   </svg>
 );
 
@@ -75,7 +79,7 @@ export function AuthPanel({ type }: { type: LoginType }) {
     const remember = data.get("remember_me") === "on";
 
     const nextErrors: FieldErrors = {};
-    if (!username) nextErrors.username = "Please enter your user name.";
+    if (!username) nextErrors.username = "Please enter your Email.";
     if (!password) nextErrors.password = "Please enter your password.";
 
     setErrors(nextErrors);
@@ -130,12 +134,21 @@ export function AuthPanel({ type }: { type: LoginType }) {
       />
 
       <div className="auth-panel__inner">
-        <nav className="auth-tabs" aria-label="Account">
-          <Link className="auth-tab" href="/register">
+        <nav
+          className="auth-tabs"
+          aria-label="Account"
+        >
+          <Link
+            className="auth-tab"
+            href="/register"
+          >
             Register
           </Link>
           {/* Already on Log In — a link would drop the ?type= slider state. */}
-          <span className="auth-tab auth-tab--active" aria-current="page">
+          <span
+            className="auth-tab auth-tab--active"
+            aria-current="page"
+          >
             Log In
           </span>
         </nav>
@@ -143,10 +156,17 @@ export function AuthPanel({ type }: { type: LoginType }) {
         <h1 className="auth-title">Welcome Back</h1>
         <p className="auth-subtitle">{subtitles[type]}</p>
 
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        <form
+          className="auth-form"
+          onSubmit={handleSubmit}
+          noValidate
+        >
           <div className="auth-field">
-            <label className="auth-field__label" htmlFor="auth-username">
-              User Name
+            <label
+              className="auth-field__label"
+              htmlFor="auth-username"
+            >
+              Email
             </label>
             <div className="auth-field__control">
               <input
@@ -154,7 +174,7 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 id="auth-username"
                 name="username"
                 type="text"
-                placeholder="User ID"
+                placeholder="Enter your email address"
                 autoComplete="username"
                 aria-invalid={errors.username ? "true" : undefined}
                 aria-describedby={
@@ -167,14 +187,20 @@ export function AuthPanel({ type }: { type: LoginType }) {
               />
             </div>
             {errors.username ? (
-              <p className="auth-field__error" id="auth-username-error">
+              <p
+                className="auth-field__error"
+                id="auth-username-error"
+              >
                 {errors.username}
               </p>
             ) : null}
           </div>
 
           <div className="auth-field">
-            <label className="auth-field__label" htmlFor="auth-password">
+            <label
+              className="auth-field__label"
+              htmlFor="auth-password"
+            >
               Password
             </label>
             <div className="auth-field__control">
@@ -197,7 +223,10 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 }}
               />
               {password === "" && !showPassword ? (
-                <span className="auth-field__dots" aria-hidden="true">
+                <span
+                  className="auth-field__dots"
+                  aria-hidden="true"
+                >
                   <i />
                   <i />
                   <i />
@@ -219,7 +248,10 @@ export function AuthPanel({ type }: { type: LoginType }) {
               </button>
             </div>
             {errors.password ? (
-              <p className="auth-field__error" id="auth-password-error">
+              <p
+                className="auth-field__error"
+                id="auth-password-error"
+              >
                 {errors.password}
               </p>
             ) : null}
@@ -233,29 +265,45 @@ export function AuthPanel({ type }: { type: LoginType }) {
                 name="remember_me"
                 defaultChecked
               />
-              <span className="auth-check__box" aria-hidden="true">
+              <span
+                className="auth-check__box"
+                aria-hidden="true"
+              >
                 {checkIcon}
               </span>
               <span className="auth-check__text">Remember Me</span>
             </label>
-            <Link className="auth-forgot" href="/forgot-password">
+            <Link
+              className="auth-forgot"
+              href="/forgot-password"
+            >
               Forgot Password
             </Link>
           </div>
 
-          <button className="auth-submit" type="submit" disabled={submitting}>
+          <button
+            className="auth-submit"
+            type="submit"
+            disabled={submitting}
+          >
             {submitting ? "Logging in…" : "Log In"}
           </button>
 
           <p className="auth-switch">
             New to TSOI?{" "}
-            <Link className="auth-switch__button" href="/register">
+            <Link
+              className="auth-switch__button"
+              href="/register"
+            >
               Create an Account
             </Link>
           </p>
 
           {formError ? (
-            <p className="auth-status" role="alert">
+            <p
+              className="auth-status"
+              role="alert"
+            >
               {formError}
             </p>
           ) : null}
@@ -264,11 +312,17 @@ export function AuthPanel({ type }: { type: LoginType }) {
         <div className="auth-legal">
           <p className="auth-legal__terms">
             By continuing, you agree to our{" "}
-            <Link className="auth-legal__link" href="/#policies">
+            <Link
+              className="auth-legal__link"
+              href="/#policies"
+            >
               Terms of Service
             </Link>{" "}
             and{" "}
-            <Link className="auth-legal__link" href="/#policies">
+            <Link
+              className="auth-legal__link"
+              href="/#policies"
+            >
               Policies
             </Link>
           </p>

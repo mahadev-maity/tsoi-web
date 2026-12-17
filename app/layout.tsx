@@ -5,10 +5,9 @@ import localFont from 'next/font/local';
 import { siteUrl } from '@/lib/config/site';
 import type { Metadata, Viewport } from 'next';
 import { AppToaster } from '@/components/layout/app-toaster';
-import { SiteFooter } from '@/components/layout/site-footer';
-import { SiteHeader } from '@/components/layout/site-header';
 import { OverlayScrollRoot } from '@/components/ui/overlay-scroll';
 import { AppProviders } from '@/components/providers/app-providers';
+import { AppShell } from '@/components/layout/app-shell';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -74,9 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className={`${plusJakarta.className} h-dvh overflow-hidden bg-white text-black`}>
         <OverlayScrollRoot>
           <AppProviders>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
+            <AppShell>{children}</AppShell>
           </AppProviders>
         </OverlayScrollRoot>
         <AppToaster />

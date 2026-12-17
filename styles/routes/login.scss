@@ -1,0 +1,627 @@
+/*
+ * /login — built from the Figma frame "01-Slider-Login" (1920 × 1100).
+ *
+ * Same convention as styles/routes/home.scss: the file is Tailwind-first and
+ * every declaration Tailwind can express is written with `@apply`. The only
+ * raw declarations are ones with no Tailwind utility (text-box-trim,
+ * background-image / background-size, font-family/font-size: inherit, and the
+ * scrollbar-gutter reset).
+ *
+ * Sizes are rem so they follow the fluid root font-size: 1rem = 10.2528px at
+ * the 1920px design width (Figma px / 10.2528 = rem), so the page is exact at
+ * 1920 and scales with the viewport at any other width — no breakpoints.
+ */
+
+@reference 'tailwindcss';
+@reference '../../app/theme.css';
+
+/* The design is full-bleed: drop the global scrollbar gutter on this route. */
+html:has(.auth-page),
+html:has(.auth-page) body {
+  scrollbar-gutter: auto;
+}
+
+/* ------------------------------------------------------------------ page -- */
+.auth-page {
+  @apply relative grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-[#010101];
+}
+
+@media (min-width: 1200px) {
+  .auth-page {
+    @apply grid-cols-[51.5625%_48.4375%];
+  }
+}
+
+/* --------------------------------------------------------------- promo ---- */
+.auth-promo {
+  @apply relative hidden min-w-0 flex-col overflow-hidden bg-[#010101];
+}
+
+@media (min-width: 1200px) {
+  .auth-promo {
+    @apply flex;
+  }
+}
+
+/* Photo band — Figma node 39:23: x -1, y 84, 1114 × 743 inside the 990 × 1100 panel. */
+.auth-promo__photo {
+  @apply absolute left-[-0.101%] top-[7.636%] z-[1] h-[67.545%] w-[112.525%] overflow-hidden;
+}
+
+.auth-promo__photo img {
+  @apply object-cover object-center;
+}
+
+/* The design's scrims are exported straight from Figma (nodes 39:25/26/27) so
+   their gradient angles and stops are exact. They are 1083px wide — wider than
+   the 990px panel — and get clipped by the panel's overflow. */
+.auth-promo__scrim {
+  @apply pointer-events-none absolute left-0 top-0 z-[2] w-[109.394%] bg-no-repeat;
+  background-size: 100% 100%;
+}
+
+.auth-promo__scrim--base {
+  @apply top-[6.818%] h-[93.182%];
+  background-image: url("/images/login/scrim-base.png");
+}
+
+.auth-promo__scrim--top {
+  @apply top-0 h-[48.091%];
+  background-image: url("/images/login/scrim-top.png");
+}
+
+.auth-promo__scrim--mid {
+  @apply top-[54.636%] h-[22.636%];
+  background-image: url("/images/login/scrim-mid.png");
+}
+
+/* Soft black blob (Figma ellipse 417 × 417 with a 130px layer blur, so the
+   export is 677 × 677 and overhangs the ellipse box by 130px on every side). */
+.auth-promo__shade {
+  @apply pointer-events-none absolute left-[-0.909%] top-[38.909%] z-[3] h-[61.545%] w-[68.384%] bg-no-repeat;
+  background-image: url("/images/login/scrim-shade.png");
+  background-size: 100% 100%;
+}
+
+.auth-promo__inner {
+  @apply relative z-[4] box-border flex flex-auto flex-col px-[7.12rem] pt-[7.12rem] pb-[3.7063rem];
+}
+
+/* ---------------------------------------------------------------- brand --- */
+.auth-promo__brand {
+  @apply relative h-[13.5573rem] w-[35.1124rem] flex-none;
+}
+
+.auth-promo__brand-glow {
+  @apply absolute left-0 top-0 h-[13.5573rem] w-[10.8263rem] rounded-full bg-[#ef6d30] blur-[30px];
+}
+
+.auth-promo__logo {
+  @apply absolute left-[1.0729rem] top-[0.8778rem] h-[11.4115rem] w-[8.4855rem] object-contain;
+}
+
+.auth-promo__wordmark {
+  @apply absolute left-[11.9967rem] top-[3.1211rem];
+}
+
+.auth-promo__wordmark-name {
+  @apply m-0 block text-[4.8767rem] leading-[3.924rem] font-extrabold tracking-[0rem] uppercase text-white;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-promo__wordmark-tagline {
+  @apply mt-[1.8532rem] block text-[1.9507rem] leading-[3.0236rem] font-bold italic whitespace-nowrap text-[#ef6d30];
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* ----------------------------------------------------------------- copy --- */
+/* Pushes the promo copy + feature row to the bottom of the panel. */
+.auth-promo__copy {
+  @apply mt-auto;
+}
+
+.auth-promo__badge {
+  @apply relative block h-[6.8274rem] w-[19.7019rem];
+}
+
+.auth-promo__badge img {
+  @apply block h-full w-full;
+}
+
+.auth-promo__badge-label {
+  @apply absolute left-[3.9014rem] top-[2.2433rem] text-[2.3408rem] leading-[2.9494rem] font-semibold whitespace-nowrap text-white;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-promo__headline {
+  @apply mt-[2.1458rem] ml-[1.5605rem] w-[50.2302rem] text-[7.3151rem] leading-[8.4855rem] font-bold tracking-[-0.1463rem] text-white;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-promo__subline {
+  @apply mt-[3.8038rem] ml-[1.5605rem] w-[51.6932rem] text-[2.1458rem] leading-[2.7037rem] font-medium text-white;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-promo__dots {
+  @apply mt-[4.0964rem] ml-[2.0482rem] flex gap-[0.5852rem];
+}
+
+.auth-promo__dot {
+  @apply h-[0.8778rem] w-[0.8778rem] rounded-full bg-[#595959] transition-opacity duration-200;
+}
+
+/* Slider dots rewrite ?type=; the pending buyers dot stays inert. */
+a.auth-promo__dot {
+  @apply cursor-pointer;
+}
+
+a.auth-promo__dot:hover {
+  @apply opacity-70;
+}
+
+.auth-promo__dot--active {
+  @apply bg-[#ef6d30];
+}
+
+/* ------------------------------------------------------------- features --- */
+.auth-promo__features {
+  @apply relative mt-[4.194rem] ml-[2.0482rem] h-[13.0696rem] w-[78.4176rem] list-none p-0;
+}
+
+.auth-promo__features::before,
+.auth-promo__features::after {
+  @apply absolute h-[11.8017rem] w-px content-[''] bg-[linear-gradient(180deg,rgba(239,109,48,0)_0%,#ef6d30_50%,rgba(239,109,48,0)_100%)];
+}
+
+.auth-promo__features::before {
+  @apply left-[24.7737rem] top-0;
+}
+
+.auth-promo__features::after {
+  @apply left-[52.4735rem] top-[1.2679rem];
+}
+
+.auth-feature {
+  @apply absolute top-0 m-0 h-full;
+}
+
+.auth-feature--1 {
+  @apply left-0 w-[24.286rem];
+}
+
+.auth-feature--2 {
+  @apply left-[27.9924rem] w-[24.4811rem];
+}
+
+.auth-feature--3 {
+  @apply left-[55.6921rem] w-[22.7255rem];
+}
+
+.auth-feature__icon {
+  @apply absolute left-0 object-contain;
+}
+
+.auth-feature__text {
+  @apply absolute m-0 text-[1.8274rem] leading-[2.3025rem] font-medium whitespace-pre-wrap text-white;
+}
+
+/* The bold lead run gets Figma's "auto" leading (126% of its own size), which
+   makes only the lines containing it taller. */
+.auth-feature__lead {
+  @apply text-[2.3257rem] leading-[1.26] font-bold text-[#ef6d30];
+}
+
+.auth-feature--1 .auth-feature__icon {
+  @apply top-[1.3655rem] h-[8.388rem] w-[8.388rem];
+}
+
+.auth-feature--1 .auth-feature__text {
+  @apply left-[10.4849rem] top-[1.8141rem] w-[13.7036rem];
+}
+
+.auth-feature--2 .auth-feature__icon {
+  @apply top-[2.4384rem] h-[7.9003rem] w-[8.6806rem];
+}
+
+.auth-feature--2 .auth-feature__text {
+  @apply left-[11.6066rem] top-[1.8532rem] w-[12.8745rem];
+}
+
+.auth-feature--3 .auth-feature__icon {
+  @apply top-[2.4384rem] h-[7.9003rem] w-[7.6077rem];
+}
+
+.auth-feature--3 .auth-feature__text {
+  @apply left-[9.7534rem] top-[1.7556rem] w-[12.9721rem];
+}
+
+/* ----------------------------------------------------------- form panel --- */
+.auth-panel {
+  @apply relative flex min-w-0 flex-col overflow-hidden bg-white;
+}
+
+@media (min-width: 1200px) {
+  .auth-panel {
+    @apply rounded-l-[7.8027rem];
+  }
+}
+
+/* Two blurred orange ellipses bleeding out of the panel (815 × 815, blur 150). */
+.auth-panel__glow {
+  @apply pointer-events-none absolute h-[74.091%] w-[87.634%] rounded-full bg-[rgba(239,109,48,0.15)] blur-[75px];
+}
+
+.auth-panel__glow--top {
+  @apply left-[27.204%] top-[-61.909%];
+}
+
+.auth-panel__glow--bottom {
+  @apply left-[32.151%] top-[86.091%];
+}
+
+.auth-panel__inner {
+  @apply relative z-[1] mx-auto box-border flex w-full max-w-[42.9151rem] flex-auto flex-col pt-[18.2389rem] pb-[4.4866rem];
+}
+
+@media (max-width: 767px) {
+  .auth-panel__inner {
+    @apply px-[2rem] pt-[6rem] pb-[4rem];
+  }
+}
+
+/* ----------------------------------------------------------------- tabs --- */
+.auth-tabs {
+  @apply mx-auto box-border flex h-fit w-[34.9173rem] max-w-full flex-none rounded-[1.1704rem] bg-[#fdefe9] p-[0.3901rem];
+}
+
+.auth-tab {
+  @apply inline-flex h-[3.9014rem] flex-1 cursor-pointer items-center justify-center rounded-[0.7803rem] border-0 bg-transparent px-[1.9507rem] text-[1.5605rem] leading-[1.9663rem] font-normal text-[#525252] no-underline transition-colors duration-200;
+  font-family: inherit;
+}
+
+.auth-tab:hover:not(.auth-tab--active) {
+  @apply text-[#111];
+}
+
+.auth-tab:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+}
+
+.auth-tab--active {
+  @apply bg-[#ef6d30] text-white;
+}
+
+/* ----------------------------------------------------------- headings ---- */
+.auth-title {
+  @apply mt-[6.5348rem] flex-none text-[4.9743rem] leading-[6.2676rem] font-semibold tracking-[-0.0995rem] text-center text-black;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-subtitle {
+  @apply mt-[2.6334rem] flex-none text-[1.5605rem] leading-[2.3408rem] font-normal text-center text-black;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* ---------------------------------------------------------------- form --- */
+.auth-form {
+  @apply mt-[8.4855rem] flex flex-none flex-col;
+}
+
+.auth-field {
+  @apply flex flex-col;
+}
+
+.auth-field + .auth-field {
+  @apply mt-[3.9014rem];
+}
+
+.auth-field__label {
+  @apply text-[1.9507rem] leading-[1.7556rem] font-medium text-black;
+}
+
+.auth-field__control {
+  @apply relative mt-[1.6581rem];
+}
+
+.auth-field + .auth-field .auth-field__control {
+  @apply mt-[1.1704rem];
+}
+
+.auth-field__input {
+  @apply box-border h-[5.8521rem] w-full rounded-[0.7803rem] border border-[#a3aed0] bg-white px-[2.3408rem] text-[1.7556rem] leading-none font-medium text-[#111] outline-none transition-[border-color,box-shadow] duration-200;
+  font-family: inherit;
+}
+
+.auth-field__control .auth-field__input {
+  @apply pr-[4.4866rem];
+}
+
+.auth-field__input::placeholder {
+  @apply text-[#8e96b0] font-medium opacity-100;
+}
+
+.auth-field__input:hover {
+  @apply border-[#8e96b0];
+}
+
+/* The design shows the user-name field in its focused state. */
+.auth-field:first-child .auth-field__input,
+.auth-field__input:focus {
+  @apply border-black shadow-[0_4px_8px_rgba(0,0,0,0.13)];
+}
+
+.auth-field:first-child .auth-field__input:hover,
+.auth-field__input:focus:hover {
+  @apply border-black;
+}
+
+.auth-field__input[aria-invalid="true"] {
+  @apply border-[#ff3d3d] shadow-none;
+}
+
+.auth-field__error {
+  @apply mt-[0.7803rem] text-[1.3655rem] leading-[1.7556rem] font-medium text-[#b91c1c];
+}
+
+/* Masked-password affordance shown while the field is empty. */
+.auth-field__dots {
+  @apply pointer-events-none absolute left-[2.2433rem] top-1/2 flex -translate-y-1/2 gap-[0.6827rem];
+}
+
+.auth-field__dots i {
+  @apply h-[0.7803rem] w-[0.7803rem] rounded-full bg-black;
+}
+
+.auth-field__toggle {
+  @apply absolute right-[2.5359rem] top-1/2 inline-flex h-[1.9507rem] w-[1.9507rem] -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[#86939e];
+}
+
+.auth-field__toggle:hover {
+  @apply text-[#25292f];
+}
+
+.auth-field__toggle:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+  border-radius: 0.3901rem;
+}
+
+.auth-field__toggle svg {
+  @apply h-[1.463rem] w-[1.9507rem];
+}
+
+/* ------------------------------------------------------------- options ---- */
+.auth-options {
+  @apply mt-[1.463rem] flex h-[1.463rem] flex-none items-center justify-between gap-[1.9507rem];
+}
+
+.auth-check {
+  @apply relative inline-flex cursor-pointer items-center gap-[1.5605rem];
+}
+
+.auth-check__input {
+  @apply absolute m-0 h-[1.8532rem] w-[1.8532rem] cursor-pointer opacity-0;
+}
+
+.auth-check__box {
+  @apply inline-flex h-[1.8532rem] w-[1.8532rem] flex-none cursor-pointer items-center justify-center rounded-[0.4877rem] border border-[#a3aed0] bg-white transition-colors duration-200;
+}
+
+.auth-check__box svg {
+  @apply h-[0.5852rem] w-[0.7803rem] opacity-0;
+}
+
+.auth-check__input:checked + .auth-check__box {
+  @apply border-black bg-black;
+}
+
+.auth-check__input:checked + .auth-check__box svg {
+  @apply opacity-100;
+}
+
+.auth-check__input:focus-visible + .auth-check__box {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+}
+
+.auth-check__text {
+  @apply text-[1.5605rem] leading-[1.9663rem] font-medium text-[#25292f];
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-forgot {
+  @apply text-[1.5605rem] leading-[1.9663rem] font-medium text-[#25292f] no-underline transition-colors duration-200;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-forgot:hover {
+  @apply text-[#ef6d30];
+}
+
+.auth-forgot:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+  border-radius: 0.3901rem;
+}
+
+/* -------------------------------------------------------------- submit --- */
+.auth-submit {
+  @apply mt-[5.8521rem] h-[6.3397rem] w-full flex-none cursor-pointer rounded-[9.7534rem] border-0 bg-[#ef6d30] px-[2.4384rem] text-[1.9507rem] leading-[2.5359rem] font-medium text-white transition-colors duration-200;
+  font-family: inherit;
+}
+
+.auth-submit:hover:not(:disabled) {
+  @apply bg-[#f8814a];
+}
+
+.auth-submit:active:not(:disabled) {
+  @apply bg-[#ea540b];
+}
+
+.auth-submit:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 3px;
+}
+
+.auth-submit:disabled {
+  @apply cursor-not-allowed opacity-70;
+}
+
+.auth-switch {
+  @apply mt-[2.6334rem] flex-none text-[1.9507rem] leading-[2.4579rem] font-normal text-center text-black;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-switch__button {
+  @apply cursor-pointer border-0 bg-transparent p-0 font-bold text-[#ef6d30];
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.auth-switch__button:hover {
+  @apply text-[#ea540b] underline;
+}
+
+.auth-switch__button:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+  border-radius: 0.3901rem;
+}
+
+/* --------------------------------------------------------------- legal ---- */
+/* `mt-auto` keeps the block pinned to the bottom on tall viewports; the
+   padding preserves the 121px rhythm from the design at 1920 × 1100. */
+.auth-legal {
+  @apply mt-auto flex-none pt-[11.8017rem] text-center;
+}
+
+.auth-legal__terms {
+  @apply m-0 text-[1.3655rem] leading-[1.7205rem] font-normal text-[#6f6f6f];
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.auth-legal__link {
+  @apply text-[#ef6d30] underline underline-offset-[0.1951rem] transition-colors duration-200;
+}
+
+.auth-legal__link:hover {
+  @apply text-[#ea540b];
+}
+
+.auth-legal__link:focus-visible {
+  outline: 2px solid #ef6d30;
+  outline-offset: 2px;
+  border-radius: 0.1951rem;
+}
+
+.auth-legal__copyright {
+  @apply mt-[2.0482rem] text-[1.3655rem] leading-[1.7205rem] font-normal text-black;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* --------------------------------------------------------- reader slide -- */
+/* Straight from Figma frame 02-Slider-Login. Every box in the reader frame
+   matches the writer frame except three right-panel text colours and the
+   badge label, which the designer parked 4px further left for "For Readers". */
+.auth-page[data-type="reader"] {
+  .auth-promo__badge-label {
+    @apply left-[3.5113rem];
+  }
+}
+
+/* Right-panel colours shared by the reader and buyer slides (frames 02/03). */
+.auth-page[data-type="reader"],
+.auth-page[data-type="buyer"] {
+  .auth-title {
+    @apply text-[#1f2937];
+  }
+
+  .auth-tab:not(.auth-tab--active) {
+    @apply text-[#424242];
+  }
+
+  .auth-legal__terms {
+    @apply text-[#707f8c];
+  }
+}
+
+/* ----------------------------------------------------------- buyer slide - */
+/* Figma frame 03-Slider Login. The photo is a different, taller crop
+   (1211 × 1174 at 0,-34), only two scrims remain and they move, the shade
+   blob rides 83px higher, the badge is wider for "For Industry Buyers", and
+   the whole copy block sits 62px higher with a roomier headline gap. */
+.auth-page[data-type="buyer"] {
+  .auth-promo__photo {
+    @apply left-0 top-[-3.0909%] h-[106.7273%] w-[122.3232%];
+  }
+
+  .auth-promo__scrim--base {
+    @apply top-[10.0909%] h-[89.9091%];
+    background-image: url("/images/login/scrim-base-buyer.png");
+  }
+
+  .auth-promo__scrim--top {
+    @apply top-[-1.1818%] h-[46.7273%];
+    background-image: url("/images/login/scrim-top-buyer.png");
+  }
+
+  /* Frame 03 dropped the third scrim entirely. */
+  .auth-promo__scrim--mid {
+    @apply hidden;
+  }
+
+  .auth-promo__shade {
+    @apply top-[31.3636%];
+  }
+
+  .auth-promo__badge {
+    @apply w-[27.9924rem];
+  }
+
+  .auth-promo__badge-label {
+    @apply left-[3.2193rem];
+  }
+
+  .auth-promo__headline {
+    @apply mt-[3.1211rem];
+  }
+
+  /* One-line subline, so the dots and features close the gap Figma leaves. */
+  .auth-promo__dots {
+    @apply mt-[6.8274rem];
+  }
+
+  .auth-promo__features {
+    @apply mt-[9.2663rem];
+  }
+
+  /* The buyer greeting wraps to two lines in Figma's 332px box, which would
+     otherwise shove the form down 24px — Figma keeps the form at y 466.
+     The fixed width kills the flex stretch, so re-center it by hand. */
+  .auth-subtitle {
+    @apply w-[32.3812rem] self-center;
+  }
+
+  .auth-form {
+    @apply mt-[6.1447rem];
+  }
+}
+
+/* --------------------------------------------------------- form status --- */
+.auth-status {
+  @apply mt-[1.5605rem] text-[1.463rem] leading-[2.1458rem] font-medium text-center text-[#b91c1c];
+}

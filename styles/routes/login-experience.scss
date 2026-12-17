@@ -1,0 +1,331 @@
+/*
+ * LoginExperience (components/auth/login-experience.tsx).
+ *
+ * Every style lives here — the markup only carries BEM class names, no inline
+ * styles and no utility classes. Same convention as styles/routes/home.scss:
+ * Tailwind via @reference + @apply, with the responsive variants from the
+ * markup expressed as min-width media queries.
+ */
+
+@reference 'tailwindcss';
+@reference '../../app/theme.css';
+
+/* ------------------------------------------------------------------ page -- */
+.login-exp {
+  @apply grid min-h-dvh w-full grid-cols-1 bg-white;
+}
+
+@media (min-width: 1200px) {
+  .login-exp {
+    @apply grid-cols-[61.458%_38.542%];
+  }
+}
+
+/* ----------------------------------------------------------------- hero --- */
+.login-exp__hero {
+  @apply relative hidden overflow-hidden bg-black text-white;
+}
+
+@media (min-width: 1200px) {
+  .login-exp__hero {
+    @apply block;
+  }
+}
+
+.login-exp__photo {
+  @apply object-cover;
+}
+
+.login-exp__scrim {
+  @apply absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.38)_58%,rgba(0,0,0,0.12)_100%),linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.10)_48%,rgba(0,0,0,0.82)_100%)];
+}
+
+/* ---------------------------------------------------------------- brand --- */
+.login-exp__brand {
+  @apply absolute top-[8.2rem] left-[6.9%] flex items-center gap-4;
+}
+
+.login-exp__brand-mark {
+  @apply relative block h-21.5 w-16.5 overflow-hidden;
+}
+
+/* The source logo is square; the design crops it inside the mark box. */
+.login-exp__brand-logo {
+  @apply absolute top-[-18.37%] left-[-37.75%] h-[137.2%] w-[175.79%] max-w-none;
+}
+
+.login-exp__brand-name {
+  @apply font-sans text-[4.8rem] leading-10 font-extrabold text-white;
+}
+
+.login-exp__brand-tagline {
+  @apply mt-1 text-[2.3rem] leading-6 font-semibold text-brand italic;
+}
+
+/* ----------------------------------------------------------------- copy --- */
+.login-exp__copy {
+  @apply absolute top-[48.6%] left-[6.9%];
+}
+
+.login-exp__badge {
+  @apply inline-flex h-10.5 items-center rounded-full border border-white/55 bg-black/25 px-7.5 text-[1.8rem] leading-5 font-medium;
+}
+
+.login-exp__headline {
+  @apply mt-9.5 max-w-[74rem] font-display text-[7.2rem] leading-[7.2rem] font-semibold text-white;
+}
+
+.login-exp__subline {
+  @apply mt-7.5 max-w-[52rem] text-[2.2rem] leading-7.5 text-white/92;
+}
+
+/* ----------------------------------------------------------------- dots --- */
+.login-exp__dots {
+  @apply absolute bottom-25 left-[6.9%] flex h-20 items-center gap-10;
+}
+
+.login-exp__dots-rule {
+  @apply h-px w-12.5 bg-white/55;
+}
+
+.login-exp__dot {
+  @apply size-2.5 rounded-full bg-accent-pale;
+}
+
+.login-exp__dot--active {
+  @apply bg-white;
+}
+
+/* ------------------------------------------------------------- features --- */
+.login-exp__features {
+  @apply absolute right-[6.9%] bottom-12.5 left-[6.9%] grid grid-cols-3 gap-12;
+}
+
+.login-exp__feature {
+  @apply flex items-center gap-4;
+}
+
+.login-exp__feature-icon {
+  @apply size-17.5 shrink-0 text-accent-pale;
+}
+
+.login-exp__feature-text {
+  @apply text-[1.8rem] leading-5.5;
+}
+
+.login-exp__feature-lead {
+  @apply block font-semibold text-accent-pale;
+}
+
+/* ------------------------------------------------------------ form panel -- */
+.login-exp__panel {
+  @apply relative flex min-h-dvh flex-col items-center bg-white px-6 py-8;
+}
+
+@media (min-width: 768px) {
+  .login-exp__panel {
+    @apply px-12;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-exp__panel {
+    @apply justify-center px-16 py-12;
+  }
+}
+
+/* ----------------------------------------------------------------- tabs --- */
+.login-exp__tabs {
+  @apply absolute top-12.5 right-12.5 flex items-center rounded-[1.2rem] bg-surface-warm p-1 text-[1.4rem] font-medium;
+}
+
+@media (min-width: 1200px) {
+  .login-exp__tabs {
+    @apply top-[18rem] right-12;
+  }
+}
+
+.login-exp__tab {
+  @apply px-5 py-2.5 text-accent-link;
+}
+
+.login-exp__tab--active {
+  @apply rounded-[0.8rem] bg-white px-5 py-2.5 text-text-primary shadow-sm;
+}
+
+/* ---------------------------------------------------------------- body ---- */
+.login-exp__body {
+  @apply mt-24 w-full max-w-[48rem];
+}
+
+@media (min-width: 1200px) {
+  .login-exp__body {
+    @apply mt-0 max-w-[41.4rem] translate-y-[3.5rem];
+  }
+}
+
+.login-exp__heading {
+  @apply text-center;
+}
+
+.login-exp__title {
+  @apply font-display text-[4rem] leading-[4.4rem] font-semibold text-black;
+}
+
+@media (min-width: 768px) {
+  .login-exp__title {
+    @apply text-[5.2rem] leading-[5.6rem];
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-exp__title {
+    @apply text-[4.8rem] leading-10;
+  }
+}
+
+.login-exp__subtitle {
+  @apply mt-3 text-[1.5rem] leading-6 text-text-muted;
+}
+
+@media (min-width: 768px) {
+  .login-exp__subtitle {
+    @apply text-[1.8rem];
+  }
+}
+
+/* ---------------------------------------------------------------- form ---- */
+.login-exp__form {
+  @apply mt-10 flex flex-col gap-6;
+}
+
+@media (min-width: 768px) {
+  .login-exp__form {
+    @apply mt-14;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-exp__form {
+    @apply mt-10;
+  }
+}
+
+.login-exp__field {
+  @apply flex flex-col gap-2 text-[1.5rem] font-medium text-text-primary;
+}
+
+.login-exp__input {
+  @apply h-12.5 w-full rounded-[0.8rem] border border-border-soft bg-white px-4 text-[1.5rem] text-black outline-none transition-colors;
+}
+
+@media (min-width: 768px) {
+  .login-exp__input {
+    @apply h-15;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-exp__input {
+    @apply h-12.5;
+  }
+}
+
+.login-exp__input::placeholder {
+  @apply text-text-muted;
+}
+
+.login-exp__input:focus {
+  @apply border-accent ring-2 ring-accent/20;
+}
+
+.login-exp__input-wrap {
+  @apply relative;
+}
+
+.login-exp__reveal {
+  @apply absolute top-1/2 right-4 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-text-muted outline-none;
+}
+
+.login-exp__reveal:hover {
+  @apply text-black;
+}
+
+.login-exp__reveal:focus-visible {
+  @apply ring-2 ring-accent;
+}
+
+.login-exp__reveal svg {
+  @apply size-5;
+}
+
+/* -------------------------------------------------------------- options --- */
+.login-exp__options {
+  @apply flex items-center justify-between gap-4 text-[1.3rem];
+}
+
+.login-exp__check {
+  @apply flex cursor-pointer items-center gap-2 text-text-body;
+}
+
+.login-exp__check-input {
+  @apply size-3.5 accent-accent;
+}
+
+.login-exp__forgot {
+  @apply font-medium text-accent-link;
+}
+
+.login-exp__forgot:hover {
+  @apply text-accent-legal;
+}
+
+/* -------------------------------------------------------------- submit --- */
+.login-exp__submit {
+  @apply mt-2 flex h-12.5 w-full cursor-pointer items-center justify-center rounded-[1.2rem] bg-accent px-6 font-sans text-[1.5rem] font-semibold text-white transition-colors;
+}
+
+@media (min-width: 768px) {
+  .login-exp__submit {
+    @apply h-15;
+  }
+}
+
+.login-exp__submit:hover {
+  @apply bg-accent-100;
+}
+
+.login-exp__submit:focus-visible {
+  @apply outline-none ring-2 ring-accent ring-offset-2;
+}
+
+/* ------------------------------------------------------ switch + legal ---- */
+.login-exp__switch {
+  @apply mt-7 text-center text-[1.4rem] leading-5 text-text-primary;
+}
+
+.login-exp__link {
+  @apply font-semibold text-accent-link;
+}
+
+.login-exp__link:hover {
+  @apply text-accent-legal;
+}
+
+.login-exp__legal {
+  @apply mt-12 text-center text-[1.1rem] leading-4 text-text-muted;
+}
+
+@media (min-width: 1200px) {
+  .login-exp__legal {
+    @apply mt-14;
+  }
+}
+
+.login-exp__legal-link {
+  @apply text-accent-legal underline underline-offset-2;
+}
+
+.login-exp__copyright {
+  @apply mt-2 text-center text-[1.1rem] leading-4 text-text-muted;
+}
